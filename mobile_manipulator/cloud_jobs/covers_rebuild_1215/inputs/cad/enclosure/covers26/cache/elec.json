@@ -1,0 +1,450 @@
+[
+[
+"harness_column",
+"W4 RF1 LMR-195 coax"
+],
+[
+"harness_column",
+"W4 end A: continues the base route Wi-Fi RF1"
+],
+[
+"harness_column",
+"W4 end B: SMA plug (LMR-195) on the Amphenol 242201 bulkhead in C4w (x 20..43.5) [E: x of the hole]"
+],
+[
+"harness_column",
+"W5 RF2 LMR-195 coax"
+],
+[
+"harness_column",
+"W5 end A: continues the base route Wi-Fi RF2"
+],
+[
+"harness_column",
+"W5 end B: SMA plug (LMR-195) on the second 242201 bulkhead in C4w [E]"
+],
+[
+"harness_column",
+"W33 +12V_LOOP feed (J21.2 > S1 NC in)"
+],
+[
+"harness_column",
+"W33 end A: A1 J21 JST-XH 2 (XHP-2 + 2 x SXH-001T-P0.6) [WG4 branch per the power sheet]"
+],
+[
+"harness_column",
+"W33 end B: S1 contact block screw terminals (ferrules 0.5 mm2) [E: block under the head]"
+],
+[
+"harness_column",
+"W33 ESTOP_LOOP sense (S1 NC out > WG4)"
+],
+[
+"harness_column",
+"W30 LIMIT_TOP signal (J19.1 > S4 NC)"
+],
+[
+"harness_column",
+"W30 end A: A1 J19 JST-XH 2 (XHP-2)"
+],
+[
+"harness_column",
+"W30 end B: S4 Omron V-156-1C25 6.3 mm quick-connect tabs (point +y, y -43..-33): 2 x FASTON 250 receptacles, insulated,"
+],
+[
+"harness_column",
+"W30 GND (J19.2 > S4 COM)"
+],
+[
+"harness_column",
+"W32 POT+ (J25.2 > RV1 +)"
+],
+[
+"harness_column",
+"W32 end A: A1 J25 JST-XH 4 (XHP-4, pin 1 empty)"
+],
+[
+"harness_column",
+"W32 end B: RV1 CWP-S1000 sensor lead (exits the sensor -x side at x -24): 3 butt splices in heat-shrink, 30 mm long, 34"
+],
+[
+"harness_column",
+"W32 WIPER (J25.3 > RV1 S)"
+],
+[
+"harness_column",
+"W32 GND (J25.4 > RV1 -)"
+],
+[
+"harness_column",
+"W31 LIMIT_BOTTOM signal (J20.1 > S5 NC)"
+],
+[
+"harness_column",
+"W31 end A: A1 J20 JST-XH 2 (XHP-2)"
+],
+[
+"harness_column",
+"W31 end B: S5 Omron V-156-1C25 tabs (point down, z 285..295): 2 x FASTON 250 receptacles pushed on upward"
+],
+[
+"harness_column",
+"W31 GND (J20.2 > S5 COM)"
+],
+[
+"harness_crown",
+"W51.1 S2_SW (J37.1 > MF pin 1)"
+],
+[
+"harness_crown",
+"W51 end A: A1 J37 JST-XH 6 (B6B-XH-A): XHP-6 + 4 x SXH-001T-P0.6, pins 1-4 used"
+],
+[
+"harness_crown",
+"W51 end B: crown lift-off joint W51: Micro-Fit 3.0 43025-0400 + 4 x 43030-0007 in the crown r3 W51 joint (SB-Y deck, alo"
+],
+[
+"harness_crown",
+"W51.2 GND (J37.2 > MF pin 2)"
+],
+[
+"harness_crown",
+"W51.3 S2_PWR LED+ (J37.3 > MF pin 3)"
+],
+[
+"harness_crown",
+"W51.4 GND LED- (J37.4 > MF pin 4)"
+],
+[
+"harness_crown",
+"W60 + (WG22 > X22 pin 1)"
+],
+[
+"harness_crown",
+"W60 end A: continues the base route W60 12 V"
+],
+[
+"harness_crown",
+"W60 end B: X22 Micro-Fit 3.0 2-way 43025-0200 + 2 x 43030-0007 in the crown r3 W60 joint (SB-Y deck, old W51 spot, x -70"
+],
+[
+"harness_crown",
+"W60 GND (WG2 > X22 pin 2)"
+],
+[
+"harness_crown",
+"W44 USB CSMUAX-2M (A-M at the column foot jack > A-F in the crown holder)"
+],
+[
+"harness_crown",
+"W44 end A: USB-A M (CSMUAX) into the A-F jack of CBL-UA-UJ2-1 from A7 J4 (mated pair at the column floor opening) [E: A7"
+],
+[
+"harness_crown",
+"W44 end B: USB-A F jack of the CSMUAX-2M (moulded) in the crown r3 USB-A joint (SB-Y deck, y -32 end) [E: end]"
+],
+[
+"harness_crown",
+"W29 +12V_LED (J22.1 > WG10)"
+],
+[
+"harness_crown",
+"W29 end A: A1 J22 JST-XH 4 (XHP-4, pin 3 empty)"
+],
+[
+"harness_crown",
+"W29 end B: WG10 - WG11 - WG12 WAGO 221-413 LED Y-splice bundle (crown r3 SB-Y deck, -x face): red > WG10, black > WG11,"
+],
+[
+"harness_crown",
+"W29 DATA (J22.2 > strip DIN)"
+],
+[
+"harness_crown",
+"W29 GND (J22.4 > WG11)"
+],
+[
+"harness_crown",
+"X20 CAM4 USB W2 L-com CSMUAB-3M (A7 J5 > CAM4 lap splice)"
+],
+[
+"harness_crown",
+"X20 end A: USB-A M moulded plug of the CSMUAB-3M (W2) into A7 J5 (base part; lead joins at the column floor opening) [E:"
+],
+[
+"harness_crown",
+"X20 end B: CAM4 ELP camera lead: CSMUAB-3M cut to length, lap splice in heat-shrink (soldered; no connector)"
+],
+[
+"harness_crown",
+"X21 CAM5 USB W3 L-com CSMUAB-3M (A7 J6 > CAM5 lap splice)"
+],
+[
+"harness_crown",
+"X21 end A: USB-A M moulded plug of the CSMUAB-3M (W3) into A7 J6 (base part; lead joins at the column floor opening) [E:"
+],
+[
+"harness_crown",
+"X21 end B: CAM5 ELP camera lead: CSMUAB-3M cut to length, lap splice in heat-shrink (soldered; no connector)"
+],
+[
+"car/tb",
+"TB top board (KiCad STEP)"
+],
+[
+"car/tbso",
+"TB standoff M3x10"
+],
+[
+"car/tbhead",
+"TB board-side screw head M3 x 6 ISO 7380"
+],
+[
+"car/tbso",
+"TB standoff M3x10"
+],
+[
+"car/tbhead",
+"TB board-side screw head M3 x 6 ISO 7380"
+],
+[
+"car/tbso",
+"TB standoff M3x10"
+],
+[
+"car/tbhead",
+"TB board-side screw head M3 x 6 ISO 7380"
+],
+[
+"car/tbso",
+"TB standoff M3x10"
+],
+[
+"car/tbhead",
+"TB board-side screw head M3 x 6 ISO 7380"
+],
+[
+"car/xtp",
+"mated XT30(2+2)-F + boot (plug to dz -50, HS boot + lap splices rigid to dz -20)"
+],
+[
+"car/xtp",
+"mated XT30(2+2)-F + boot (plug to dz -50, HS boot + lap splices rigid to dz -20)"
+],
+[
+"car/xhp",
+"mated JST-XH CAN plug XHP-4 + 22 AWG cores"
+],
+[
+"car/xhp",
+"mated JST-XH CAN plug XHP-4 + 22 AWG cores"
+],
+[
+"car/xhp",
+"mated JST-XH XHP-2 + 22 AWG cores (J11 12 V W9d to the power plate J1)"
+],
+[
+"car/xt60v",
+"mated XT60 female (vertical) + 14 AWG, arm 24 V in"
+],
+[
+"car/xt60v",
+"mated XT60 female (vertical) + 14 AWG, arm 24 V in"
+],
+[
+"car/tie",
+"cable tie 3.6 x 1.0 through the d4.2 tie hole (x -35), head on top, tail cut flush"
+],
+[
+"car/tie",
+"cable tie 3.6 x 1.0 through the d4.2 tie hole (x 45), head on top, tail cut flush"
+],
+[
+"car/tie",
+"cable tie 3.6 x 1.0 through the d4.2 tie hole (x 95), head on top, tail cut flush"
+],
+[
+"car/apso",
+"PI M2.5 x 6 F-F hex standoff (bought; no inserts)"
+],
+[
+"car/apso",
+"PI M2.5 x 6 F-F hex standoff (bought; no inserts)"
+],
+[
+"car/apso",
+"PI M2.5 x 6 F-F hex standoff (bought; no inserts)"
+],
+[
+"car/apso",
+"PI M2.5 x 6 F-F hex standoff (bought; no inserts)"
+],
+[
+"car/pi",
+"PI Raspberry Pi 5 (official STEP, simplified)"
+],
+[
+"car/cool",
+"PI Active Cooler (envelope)"
+],
+[
+"car/sd",
+"PI microSD access zone (keep 20 mm clear)"
+],
+[
+"car/rj45",
+"RJ45 field-termination plug + boot, mated in the host RJ45 (60 mm beyond the jack face, 17 x 15) [E]"
+],
+[
+"car/usbc",
+"USB-C right-angle plug (exit +x) + strain relief, mated in the Pi USB-C [E]"
+],
+[
+"car/pip",
+"PI USB-A plug A-1 mated (40 x 16 x 8, slim where stacked) [E]"
+],
+[
+"car/pip",
+"PI USB-A plug B-1 mated (40 x 16 x 8, slim where stacked) [E]"
+],
+[
+"car/pip",
+"PI USB-A plug B-2 mated (40 x 16 x 9, slim where stacked) [E]"
+],
+[
+"car/ib",
+"IB USB VBUS injector (KiCad STEP, turned 180 deg: IN to the front)"
+],
+[
+"car/ibso",
+"IB standoff M3x10 nylon 6/6 F-F (main 2026-12-07)"
+],
+[
+"car/ibso",
+"IB standoff M3x10 nylon 6/6 F-F (main 2026-12-07)"
+],
+[
+"car/ibso",
+"IB standoff M3x10 nylon 6/6 F-F (main 2026-12-07)"
+],
+[
+"car/ibso",
+"IB standoff M3x10 nylon 6/6 F-F (main 2026-12-07)"
+],
+[
+"car/ibp",
+"IB USB-A plug, mated, OUT 1 (J4) (40 x 16.5 x 9) [E]"
+],
+[
+"car/ibp",
+"IB USB-A plug, mated, OUT 2 (J5) (40 x 16.5 x 9) [E]"
+],
+[
+"car/ibp",
+"IB USB-A plug, mated, OUT 3 (J6) (40 x 16.5 x 9) [E]"
+],
+[
+"car/ibp",
+"IB J7 12 V IN XH 2-pin (r1.7), mated XHP-2 from above (5.75 x 7.4 x 9.8)"
+],
+[
+"car/ibp",
+"IB USB-A plugs, mated, 3 IN (40 x 16 x 9 each) [E]"
+],
+[
+"car/cable:",
+"cable: chain Ethernet CFBUS (7.0)"
+],
+[
+"car/cable:",
+"cable: chain CAN left (6.0, 22 AWG STP)"
+],
+[
+"car/cable:",
+"cable: chain CAN right (6.0, 22 AWG STP)"
+],
+[
+"car/cable:",
+"cable: chain 24 V quad (arm L + R pairs, 4 x 14 AWG, d10)"
+],
+[
+"car/cable:",
+"cable: chain 12 V pair (2 x 14 AWG twisted, d8)"
+],
+[
+"car/cable:",
+"cable: chain bundle in the keel (8 conductors in 5 cables, spiral wrap, d23)"
+],
+[
+"car/cable:rj45,carrier",
+"cable: chain tail: Ethernet -> host RJ45 (field-terminated plug)"
+],
+[
+"car/cable:tb,xhp",
+"cable: chain tail: CAN left -> TB J2 (XH)"
+],
+[
+"car/cable:tb,xhp",
+"cable: chain tail: CAN right -> TB J3 (XH)"
+],
+[
+"car/cable:tb,xt60v",
+"cable: chain tail: 24 V arm L pair -> TB J1 (XT60 vertical)"
+],
+[
+"car/cable:tb,xt60v",
+"cable: chain tail: 24 V arm R pair -> TB J10 (XT60 vertical)"
+],
+[
+"car/cable:tb",
+"cable: chain tail: 12 V pair -> TB J6"
+],
+[
+"car/cable:usbc,ib,ibp",
+"cable: USB-C 5 A power pigtail (RA plug, 2 x 20 AWG twisted, d4.0) W10: Pi USB-C -> injector J9 (MKDS 5.08, r1.7)"
+],
+[
+"car/cable:pi,pip,ib,ibp",
+"cable: USB A-A 1: Pi port B-2 (stereo) -> IB IN ch 1"
+],
+[
+"car/cable:pi,pip,ib,ibp",
+"cable: USB A-A 2: Pi port B-1 (wrist R) -> IB IN ch 2"
+],
+[
+"car/cable:pi,pip,ib,ibp",
+"cable: USB A-A 3: Pi port A-1 (wrist L) -> IB IN ch 3"
+],
+[
+"car/cable:ib,ibp",
+"cable: USB: IB OUT ch 1 -> stereo (mast foot)"
+],
+[
+"car/cable:xtp,tb,h0col",
+"cable: H0 L robot lead (4 x 16 AWG + CAN TP, CNC Tech 3132, FIT-221-3/8 sleeved, C12 max d7.95, calc/h0_r19 bundle table) TB J4 -> collar axis (252.5, 50)"
+],
+[
+"car/cable:xtp,tb,h0col",
+"cable: H0 R robot lead (4 x 16 AWG + CAN TP, CNC Tech 3132, FIT-221-3/8 sleeved, C12 max d7.95, calc/h0_r19 bundle table) TB J5 -> collar axis (252.5, -50)"
+],
+[
+"car/cable:ib,ibp",
+"cable: U0 L wrist lead (igus CFBUS.065 d5.5, fixed R 27.5 = 5 x d) r1.11: A6 J6 OUT3 USB-A plug end -> 5 straight -> riser -> collar U0 pocket (below)"
+],
+[
+"car/cable:ib,ibp",
+"cable: U0a L wrist USB lead above the collar, in the G0 bushing, to the break-out dz >= 30 (d5.09)"
+],
+[
+"car/cable:ib,ibp",
+"cable: U0 R wrist lead (igus CFBUS.065 d5.5, fixed R 27.5 = 5 x d) r1.11: A6 J5 OUT2 USB-A plug end -> 5 straight -> riser -> collar U0 pocket (below)"
+],
+[
+"car/cable:ib,ibp",
+"cable: U0a R wrist USB lead above the collar, in the G0 bushing, to the break-out dz >= 30 (d5.09)"
+],
+[
+"car/carrier",
+"EC1 carrier PROPOSED (spacing delta on the read-only EC1 STEP + M17 tie bar)"
+]
+]
