@@ -1,0 +1,79 @@
+1. M5 PROP SCREWS (ISO 7380-2 M5 x 10 10.9, PBC 304 .125 taps, B2c d6.4)
+   engagement: full PBC thickness 3.175 - 0.40 tap entry = 2.775 mm (tip protrudes 2.08 nominal, 1.78 at -0.3 length >= 2 P 1.6)
+   T 3.5 N.m: F_V 2632..4947 N; embedding 8 um x 222 N/um -> F_res 857; strip 8573 N / 4947 = 1.73 (need 1.5); head on 5052 min bearing d9.99 on d6.4: 107 MPa (p_G 215 -> 2.01); 10.9 reduced ultimate 11.4 kN -> 2.30
+   T 3.5 N.m: F_V 2632..4947 N; embedding 9 um x 222 N/um -> F_res 635; strip 8573 N / 4947 = 1.73 (need 1.5); head on 5052 min bearing d9.99 on d6.4: 107 MPa (p_G 215 -> 2.01); 10.9 reduced ultimate 11.4 kN -> 2.30
+   T 4.0 N.m: F_V 3008..5653 N; embedding 8 um x 222 N/um -> F_res 1233; strip 8573 N / 5653 = 1.52 (need 1.5); head on 5052 min bearing d9.99 on d6.4: 122 MPa (p_G 215 -> 1.76); 10.9 reduced ultimate 11.4 kN -> 2.02
+   T 4.0 N.m: F_V 3008..5653 N; embedding 9 um x 222 N/um -> F_res 1011; strip 8573 N / 5653 = 1.52 (need 1.5); head on 5052 min bearing d9.99 on d6.4: 122 MPa (p_G 215 -> 1.76); 10.9 reduced ultimate 11.4 kN -> 2.02
+   CHOSEN 4.0 N.m (3.5 N.m kept the friction hold below 1.2, see 2)
+
+2. PBC FRICTION HOLD, eccentric (Astra r9 #3): group centroid (121.20, 132.00), prop point (123.25, 137.70), lever to the prop line 5.99 mm
+   R 160 N: torque 959 N.mm, worst screw 98.0 N; hold mu 0.15 x F_res 1233 (8 um) = 185 N -> 1.89 (need 1.2)
+   R 160 N: torque 959 N.mm, worst screw 98.0 N; hold mu 0.15 x F_res 1011 (9 um) = 152 N -> 1.55 (need 1.2)
+   R 180 N: torque 1079 N.mm, worst screw 110.2 N; hold mu 0.15 x F_res 1233 (8 um) = 185 N -> 1.68 (need 1.2)
+   R 180 N: torque 1079 N.mm, worst screw 110.2 N; hold mu 0.15 x F_res 1011 (9 um) = 152 N -> 1.38 (need 1.2)
+   (R 180 covers the largest prop force in section 3 incl. a pre-loaded contact g -0.02: 174 N; check uses Astra r9 elastic group sharing method;
+    Astra r9 got 117.4 N at R 160 for the r9 layout (lever 8.45 x 2.25 offset); r10 moved the screws up 2.75 / in to cut the lever)
+
+3. POST B (post_r9.py model, T 5.9 N.m +-6 %, K 0.15..0.25), prop Lp 38.19: design gap g <= 0.02 (0.02 mm feeler must NOT enter at the contact after all
+   torques; redo push if it does), kp swept 5..40 kN/mm (FEA T3K extracts it). Need: neck S >= 1.5, thread S_D >= 1.5, seat VM <= 90 % Rp.
+   kp     g     corner                       R  neck S thr S_D   slip   u um mode
+   40000  0.00  LO K0.25 -6% fZ 11         145   19.99    3.71   0.51    1.8 SLIP
+   40000  0.00  LO K0.25 -6% fZ 8          139   15.00   20.96   0.85    0.6 SLIP
+   40000  0.00  HI K0.15 +6% fZ 0          137    5.45   18.75   3.33    0.0 stick
+   40000  0.02  LO K0.25 -6% fZ 11         124   16.47    2.33   0.44    2.8 SLIP
+   40000  0.02  LO K0.25 -6% fZ 8          109   17.21    6.10   0.70    1.4 SLIP
+   40000  0.02  HI K0.15 +6% fZ 0          104    3.45   12.08   2.70    0.0 stick
+   40000  0.03  LO K0.25 -6% fZ 11         114   10.80    1.94   0.41    3.3 SLIP
+   40000  0.03  LO K0.25 -6% fZ 8           96   14.14    4.35   0.65    1.8 SLIP
+   40000  0.03  HI K0.15 +6% fZ 0           88    2.91   10.26   2.46    0.0 stick
+   40000  0.05  LO K0.25 -6% fZ 11          96    6.15    1.44   0.36    4.4 SLIP
+   40000  0.05  LO K0.25 -6% fZ 8           74    8.58    2.62   0.57    2.8 SLIP
+   40000  0.05  HI K0.15 +6% fZ 0           54    2.19    7.88   2.10    0.0 stick
+   20000  0.00  LO K0.25 -6% fZ 11         141   20.49    3.39   0.50    2.0 SLIP
+   20000  0.00  LO K0.25 -6% fZ 8          134   15.55   14.91   0.82    0.7 SLIP
+   20000  0.00  HI K0.15 +6% fZ 0          132    4.99   17.19   3.20    0.0 stick
+   20000  0.02  LO K0.25 -6% fZ 11         121   14.28    2.20   0.43    3.0 SLIP
+   20000  0.02  LO K0.25 -6% fZ 8          106   16.52    5.55   0.68    1.5 SLIP
+   20000  0.02  HI K0.15 +6% fZ 0          100    3.30   11.57   2.63    0.0 stick
+   20000  0.03  LO K0.25 -6% fZ 11         112    9.81    1.85   0.40    3.5 SLIP
+   20000  0.03  LO K0.25 -6% fZ 8           93   13.36    4.06   0.64    1.9 SLIP
+   20000  0.03  HI K0.15 +6% fZ 0           84    2.81    9.94   2.42    0.0 stick
+   20000  0.05  LO K0.25 -6% fZ 11          94    5.84    1.40   0.36    4.5 SLIP
+   20000  0.05  LO K0.25 -6% fZ 8           72    8.22    2.52   0.56    2.9 SLIP
+   20000  0.05  HI K0.15 +6% fZ 0           52    2.16    7.76   2.08    0.0 stick
+   10000  0.00  LO K0.25 -6% fZ 11         134   22.46    2.89   0.47    2.3 SLIP
+   10000  0.00  LO K0.25 -6% fZ 8          125   16.64    9.82   0.77    1.0 SLIP
+   10000  0.00  HI K0.15 +6% fZ 0          122    4.32   14.97   3.00    0.0 stick
+   10000  0.02  LO K0.25 -6% fZ 11         115   11.34    1.99   0.41    3.3 SLIP
+   10000  0.02  LO K0.25 -6% fZ 8           99   15.00    4.72   0.66    1.7 SLIP
+   10000  0.02  HI K0.15 +6% fZ 0           93    3.05   10.76   2.53    0.0 stick
+   10000  0.03  LO K0.25 -6% fZ 11         107    8.34    1.71   0.39    3.7 SLIP
+   10000  0.03  LO K0.25 -6% fZ 8           88   12.00    3.60   0.62    2.2 SLIP
+   10000  0.03  HI K0.15 +6% fZ 0           78    2.66    9.43   2.34    0.0 stick
+   10000  0.05  LO K0.25 -6% fZ 11          90    5.33    1.32   0.35    4.7 SLIP
+   10000  0.05  LO K0.25 -6% fZ 8           68    7.61    2.36   0.55    3.1 SLIP
+   10000  0.05  HI K0.15 +6% fZ 0           48    2.10    7.56   2.04    0.0 stick
+   5000   0.00  LO K0.25 -6% fZ 11         122   15.38    2.27   0.43    2.9 SLIP
+   5000   0.00  LO K0.25 -6% fZ 8          110   17.36    6.26   0.70    1.4 SLIP
+   5000   0.00  HI K0.15 +6% fZ 0          106    3.54   12.39   2.73    0.0 stick
+   5000   0.02  LO K0.25 -6% fZ 11         106    8.20    1.69   0.39    3.8 SLIP
+   5000   0.02  LO K0.25 -6% fZ 8           89   12.30    3.70   0.62    2.1 SLIP
+   5000   0.02  HI K0.15 +6% fZ 0           81    2.72    9.66   2.38    0.0 stick
+   5000   0.03  LO K0.25 -6% fZ 11          99    6.55    1.49   0.37    4.2 SLIP
+   5000   0.03  LO K0.25 -6% fZ 8           80    9.94    2.99   0.59    2.5 SLIP
+   5000   0.03  HI K0.15 +6% fZ 0           68    2.44    8.70   2.23    0.0 stick
+   5000   0.05  LO K0.25 -6% fZ 11          83    4.61    1.21   0.34    5.1 SLIP
+   5000   0.05  LO K0.25 -6% fZ 8           63    6.70    2.11   0.53    3.4 SLIP
+   5000   0.05  HI K0.15 +6% fZ 0           42    2.00    7.26   1.99    0.0 stick
+   worst of neck / thread over g <= 0.02 per kp: kp 40000 2.33, kp 20000 2.20, kp 10000 1.99, kp 5000 1.69
+
+4. LOAD SWEEP 0 -> 377.4 N (monotonic, 20 steps), kp 10 kN/mm, g 0.02: stress extrema along the path vs the endpoints
+   LO fZ 11  neck sigma min 66.8 max 105.0 (endpoints 66.8 / 101.9); thread sigma min 56.8 max 116.7 (endpoints 56.8 / 116.7) -> INTERMEDIATE EXTREMUM
+   HI        neck sigma min 457.0 max 539.6 (endpoints 457.0 / 539.6); thread sigma min 388.4 max 399.4 (endpoints 388.4 / 399.4) -> endpoints govern
+
+5. FRETTING: LO-corner seat micro-slip (Astra r9: stabilised travel ~2.9 um at g 0.03, reverse slip on unload). Fretting fatigue knock-down 0.5 on the
+   neck endurance (the neck undercut is next to the slipping seat); the thread is 6 mm away in PBT and is not knocked down.
+   kp 40000 g 0.02 LO fZ 11: neck S 16.47 -> with fretting 0.5: 8.23 (need 1.5)
+   kp 10000 g 0.02 LO fZ 11: neck S 11.34 -> with fretting 0.5: 5.67 (need 1.5)
+   kp  5000 g 0.02 LO fZ 11: neck S 8.20 -> with fretting 0.5: 4.10 (need 1.5)
+   Prop line contact (Astra r9 Hertz ~119 MPa at 160 N on the laser bore) is far below 304 / alloy steel fretting thresholds; inspect bore + shoulder at service.

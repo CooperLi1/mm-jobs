@@ -1,0 +1,56 @@
+BUILT lift_PBC_304_125_qty2_r10      bbox x 104.200..137.800 y -33.250..-30.075 z 124.000..162.500  V 3821.90  solids 1  valid True  md5 8d3f85f65f527907089099e2b81ec25c
+BUILT lift_B2c_5052_187_qty1_r10     bbox x -44.070..308.070 y -38.000..19.150 z 118.130..206.270  V 190326.29  solids 1  valid True  md5 0ba67abd9f774bb99cdb949da6457006
+BUILT lift_B2c_R_5052_187_qty1_r10   bbox x -44.070..308.070 y -19.150..38.000 z 118.130..206.270  V 190326.29  solids 1  valid True  md5 af4af0988a4243505166674057cc70b1
+PBC HOLESET intended == STEP: True  [(4.32, 110.0, 132.0), (4.32, 132.4, 132.0), (8.2, 123.25, 137.7)]
+PBC FULLCIRC d4.32 at (110.00, 132.00) area ratio 1.0000 probe 0.00000 -> OK
+PBC FULLCIRC d8.20 at (123.25, 137.70) area ratio 1.0000 probe 0.00000 -> OK
+PBC FULLCIRC d4.32 at (132.40, 132.00) area ratio 1.0000 probe 0.00000 -> OK
+PBC OPENINGS inner wires per sheet face [3, 3] intended 3 -> OK
+PBC WEB clear d8.20 at (123.25, 137.70) to outline 9.60 (need 1.59) OK
+PBC WEB tap d4.32 at (110.00, 132.00) to outline 3.64 (need 3.17) OK
+PBC WEB tap d4.32 at (132.40, 132.00) to outline 3.24 (need 3.17) OK
+PBC WEB d8.20@(123.25, 137.7) - d4.32@(110.0, 132.0) 8.16 (need 3.17) OK
+PBC WEB d8.20@(123.25, 137.7) - d4.32@(132.4, 132.0) 4.52 (need 3.17) OK
+PBC WEB d4.32@(110.0, 132.0) - d4.32@(132.4, 132.0) 18.08 (need 3.17) OK
+PBC size 33.6 x 38.5 vs SCS tapping minimum 25.4 x 38.1 -> OK
+B2c OPENINGS outer wall face inner wires r1 21 -> r10 22 (expected +2 d6.4, -1 d8.2 merged into the slot = +1) OK
+B2c solids 1 valid True, volume removed 509.81 mm3
+B2c FULLCIRC d6.4 at (110.0, 132.0) faces 1 ratio 1.0000 -> OK
+B2c FULLCIRC d6.4 at (132.4, 132.0) faces 1 ratio 1.0000 -> OK
+B2c WEB d6.4 at (110.0, 132.0) to the nearest other wall edge 6.52 (need 0.5 t 2.375) OK
+B2c WEB d6.4 at (132.4, 132.0) to the nearest other wall edge 2.88 (need 0.5 t 2.375) OK
+B2c notch: post d7.987 to the B2c wall 0.706 radial (need >= 0.30 position + 0.12 deflection + 0.064 laser = 0.48 at nominal: notch half-width 4.70)
+B2c_R OPENINGS outer wall face inner wires r1 21 -> r10 22 (expected +2 d6.4, -1 d8.2 merged into the slot = +1) OK
+B2c_R solids 1 valid True, volume removed 509.81 mm3
+B2c_R FULLCIRC d6.4 at (110.0, 132.0) faces 1 ratio 1.0000 -> OK
+B2c_R FULLCIRC d6.4 at (132.4, 132.0) faces 1 ratio 1.0000 -> OK
+B2c_R WEB d6.4 at (110.0, 132.0) to the nearest other wall edge 6.52 (need 0.5 t 2.375) OK
+B2c_R WEB d6.4 at (132.4, 132.0) to the nearest other wall edge 2.88 (need 0.5 t 2.375) OK
+B2c_R notch: post d7.987 to the B2c wall 0.706 radial (need >= 0.30 position + 0.12 deflection + 0.064 laser = 0.48 at nominal: notch half-width 4.70)
+
+ORDER SET (same hand, 18 parts): B2c / PBC r10, PBT r9 (304), B2u / PBS r8
+INTERSECT B1     x B2c    vol 0.00000 mm3 OK
+INTERSECT B2c    x B2u    vol 0.00000 mm3 OK
+INTERSECT B2c    x B3c    vol 0.00000 mm3 OK
+INTERSECT B2c    x B3u    vol 0.00000 mm3 OK
+INTERSECT B2c    x BRP    vol 0.00000 mm3 OK
+INTERSECT B2c    x PBC    vol 0.00000 mm3 OK
+INTERSECT B2c    x PBS    vol 0.00000 mm3 OK
+INTERSECT B2c    x PBT    vol 0.00000 mm3 OK
+INTERSECT B2c    x RET    vol 0.00000 mm3 OK
+INTERSECT B2c    x SPP    vol 0.00000 mm3 OK
+INTERSECT B2u    x PBC    vol 0.00000 mm3 OK
+INTERSECT pairwise: 34 pairs, worst 0.00000 mm3 -> OK
+CLEAR PBC nearest: B2c 0.000, B2u 1.120, PBS 36.525, PBT 42.875, B1 57.480, RET 79.417  (B2c = contact face, intended)
+POST vs B2c    dist 0.706 vol 0.0000 OK
+POST vs B2u    dist 1.450 vol 0.0000 OK
+POST vs PBC    dist 0.106 vol 0.0000 OK
+POST vs PBS    dist 0.000 vol 0.0000 (seat / thread: intended)
+POST vs PBT    dist 0.000 vol 36.0769 (seat / thread: intended)
+POST vs CV2_in.step dist 1.154; head at ISO 7379 l +0.25: dist 1.090 intersect 0.0000 mm3
+POST vs CV2_out.step dist 13.245; head at ISO 7379 l +0.25: dist 57.214 intersect 0.0000 mm3
+PROP SCREWS vs B2u    dist 4.100
+PROP SCREWS vs post 0.887
+PROP SCREW HEADS vs CV2_in.step dist 1.650 intersect 0.0000
+PROP SCREW HEADS vs CV2_out.step dist 40.224 intersect 0.0000
+SVG written

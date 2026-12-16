@@ -1,0 +1,9 @@
+# T3K: raw solver files are large; summaries, logs, .dat, .cvg and meta are committed
+out/jobs/*/*.frd
+out/jobs/*/*.inp
+out/jobs/*/*.12d
+out/jobs/*/spooles.out
+out/jobs/*/*.npy
+out/mesh/*.npz
+out/geom/
+__pycache__/
