@@ -1,0 +1,87 @@
+{
+ "SB_base": {
+  "valid": true,
+  "solids": 1,
+  "volume_mm3": 86136.8,
+  "mass_g_PETG": 109.4,
+  "bbox": [
+   159.8,
+   -90.0,
+   -32.5,
+   292.0,
+   90.0,
+   6.0
+  ],
+  "faces": 469,
+  "md5_step": "7341baffc771fb0384a4ad63a12e50e4",
+  "md5_stl": "39b4d630eca05e9ec01717d21f41500f"
+ },
+ "SB_tray_INpY": {
+  "valid": true,
+  "solids": 1,
+  "volume_mm3": 5450.1,
+  "mass_g_PETG": 6.9,
+  "bbox": [
+   161.8,
+   -6.0,
+   -29.1,
+   171.8,
+   25.0,
+   7.2
+  ],
+  "faces": 32,
+  "md5_step": "2476c353a193dd36497b24b0ccc7a5be",
+  "md5_stl": "11a31a22f96297f9ac22c9e5f15eea23"
+ },
+ "SB_tray_INmY": {
+  "valid": true,
+  "solids": 1,
+  "volume_mm3": 5450.1,
+  "mass_g_PETG": 6.9,
+  "bbox": [
+   161.8,
+   -6.0,
+   -29.1,
+   171.8,
+   25.0,
+   7.2
+  ],
+  "faces": 32,
+  "md5_step": "bd6defb91584671c4105072b0d504fb2",
+  "md5_stl": "5c86eba4f9ce633f22e41bbe7ef31b0f"
+ },
+ "assembly": {
+  "file": "SB_rack_asm_carriage.step",
+  "md5": "028800e69494e0e7580b570d3f37fa5e",
+  "placements": {
+   "tray0": {
+    "part": "SB_tray_INpY",
+    "dx": 0.0
+   },
+   "tray1": {
+    "part": "SB_tray_INpY",
+    "dx": 20.0
+   },
+   "tray2": {
+    "part": "SB_tray_INpY",
+    "dx": 40.0
+   },
+   "tray3": {
+    "part": "SB_tray_INmY",
+    "dx": 60.0
+   }
+  }
+ },
+ "overlap_mm3": {
+  "SB_base/tray0": 0.0,
+  "SB_base/tray1": 0.0,
+  "SB_base/tray2": 0.0,
+  "SB_base/tray3": 0.0,
+  "tray0/tray1": 0.0,
+  "tray0/tray2": 0.0,
+  "tray0/tray3": 0.0,
+  "tray1/tray2": 0.0,
+  "tray1/tray3": 0.0,
+  "tray2/tray3": 0.0
+ }
+}
