@@ -1,0 +1,612 @@
+{
+ "rev": "arm rev 7.1b (J1 = RS04; required firmware torque limits: J1 80, J5 24 N.m; no J1 hard stop)",
+ "units": "m, kg, kg.m^2, rad",
+ "frame_convention": "Rev 7 -> out/kinematics.json: URDF-ready joint table for the simulation agent (LEFT arm; the right arm is the mirror image y -> -y).\nLink frames: all axes parallel to the robot frame at q = 0 (x forward along the arm, y left / outboard, z up); frame i sits ON joint i's axis.\nUnits: m, kg, kg.m^2, rad (deg also given). Inertia: about the link CoM, in the link frame (every body's own inertia tensor from its solid at\nuniform density + parallel-axis; fasteners / harness / payload-free claw as point masses at their CoM).",
+ "mount": {
+  "parent": "lift carriage / crossbar",
+  "link0_origin": "J1 axis on the crossbar TOP face",
+  "xyz_robot_m": [
+   0.299,
+   0.238,
+   "bar_top_z = J2_z - 0.1622"
+  ],
+  "right_arm": "rev 7.1d: the MIRROR IMAGE of the left arm (mirrored links / inertias, y -> -y) mounted at y = -J1_Y; the same q gives the mirror-image pose. Spring inboard and side plates outboard on both arms. The actuators are the same parts, re-clocked; their connectors sit up to 18 deg from the exact mirror position",
+  "J2_z_travel_m": [
+   0.5467,
+   1.3467
+  ],
+  "J2_above_bar_top_m": 0.16219999999999998
+ },
+ "joints": {
+  "J1": {
+   "parent": "link0",
+   "child": "link1",
+   "type": "revolute",
+   "origin_xyz_m": [
+    0.0,
+    0.0,
+    0.05538
+   ],
+   "origin_rpy": [
+    0,
+    0,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "limit_deg": [
+    -90,
+    170
+   ],
+   "limit_rad": [
+    -1.5708,
+    2.9671
+   ],
+   "hard_stop_deg": null,
+   "actuator": "RS04",
+   "effort_peak_Nm": 120.0,
+   "effort_limit_REQUIRED_Nm": 80.0,
+   "effort_rated_Nm": 40.0,
+   "effort_stall_continuous_Nm": 28.5,
+   "actuator_mass": 1.42
+  },
+  "J2": {
+   "parent": "link1",
+   "child": "link2",
+   "type": "revolute",
+   "origin_xyz_m": [
+    0.0,
+    0.0,
+    0.10682
+   ],
+   "origin_rpy": [
+    0,
+    0,
+    0
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "limit_deg": [
+    -15,
+    185
+   ],
+   "limit_rad": [
+    -0.2618,
+    3.2289
+   ],
+   "hard_stop_deg": [
+    -16.0,
+    186.0
+   ],
+   "actuator": "RS04",
+   "effort_peak_Nm": 120.0,
+   "effort_limit_REQUIRED_Nm": 120.0,
+   "effort_rated_Nm": 40.0,
+   "effort_stall_continuous_Nm": 28.5,
+   "actuator_mass": 1.42
+  },
+  "J3": {
+   "parent": "link2",
+   "child": "link3",
+   "type": "revolute",
+   "origin_xyz_m": [
+    0.264,
+    0.0,
+    0.0
+   ],
+   "origin_rpy": [
+    0,
+    0,
+    0
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "limit_deg": [
+    -180,
+    5
+   ],
+   "limit_rad": [
+    -3.1416,
+    0.0873
+   ],
+   "hard_stop_deg": [
+    -181.5,
+    6.5
+   ],
+   "actuator": "RS04",
+   "effort_peak_Nm": 120.0,
+   "effort_limit_REQUIRED_Nm": 120.0,
+   "effort_rated_Nm": 40.0,
+   "effort_stall_continuous_Nm": 28.5,
+   "actuator_mass": 1.42
+  },
+  "J4": {
+   "parent": "link3",
+   "child": "link4",
+   "type": "revolute",
+   "origin_xyz_m": [
+    0.245,
+    0.0,
+    0.13
+   ],
+   "origin_rpy": [
+    0,
+    0,
+    0
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "limit_deg": [
+    -100,
+    90
+   ],
+   "limit_rad": [
+    -1.7453,
+    1.5708
+   ],
+   "hard_stop_deg": [
+    -102.0,
+    92.0
+   ],
+   "actuator": "RS03",
+   "effort_peak_Nm": 60.0,
+   "effort_limit_REQUIRED_Nm": 45.0,
+   "effort_rated_Nm": 20.0,
+   "effort_stall_continuous_Nm": 13.0,
+   "actuator_mass": 0.88
+  },
+  "J5": {
+   "parent": "link4",
+   "child": "link5",
+   "type": "revolute",
+   "origin_xyz_m": [
+    0.086,
+    0.0,
+    0.0
+   ],
+   "origin_rpy": [
+    0,
+    0,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "limit_deg": [
+    -90,
+    90
+   ],
+   "limit_rad": [
+    -1.5708,
+    1.5708
+   ],
+   "hard_stop_deg": [
+    null,
+    null
+   ],
+   "actuator": "RS06",
+   "effort_peak_Nm": 36.0,
+   "effort_limit_REQUIRED_Nm": 24.0,
+   "effort_rated_Nm": 11.0,
+   "effort_stall_continuous_Nm": 8.0,
+   "actuator_mass": 0.621
+  },
+  "J6": {
+   "parent": "link5",
+   "child": "link6",
+   "type": "revolute",
+   "origin_xyz_m": [
+    0.07135,
+    0.0,
+    0.0
+   ],
+   "origin_rpy": [
+    0,
+    0,
+    0
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "limit_deg": [
+    -120,
+    120
+   ],
+   "limit_rad": [
+    -2.0944,
+    2.0944
+   ],
+   "hard_stop_deg": [
+    null,
+    null
+   ],
+   "actuator": "RS05",
+   "effort_peak_Nm": 5.5,
+   "effort_limit_REQUIRED_Nm": 3.5,
+   "effort_rated_Nm": 1.6,
+   "effort_stall_continuous_Nm": 1.1,
+   "actuator_mass": 0.191
+  }
+ },
+ "links": {
+  "link0": {
+   "mass": 2.3385,
+   "com_m": [
+    0.00479,
+    0.00035,
+    0.02494
+   ],
+   "inertia_com_kgm2": {
+    "ixx": 0.003591,
+    "iyy": 0.003815,
+    "izz": 0.006024,
+    "ixy": 3.8e-05,
+    "ixz": 0.000185,
+    "iyz": 1.9e-05
+   },
+   "bodies": [
+    "JB J1 bracket (flat plate on the bar top, 4 x M8 on the slot centrelines)",
+    "J1 RS04",
+    "TW J1 bearing tower (printed)",
+    "ICL J1 bearing inner clamp (.063)",
+    "J1BI J1 bearing inner ring (ThriftyBot TTB-0329)",
+    "SO JB spacer blocks (.375, 2, full bar width)",
+    "JF JB front legs (.250 angle, 2, into the bar front slot)"
+   ]
+  },
+  "link1": {
+   "mass": 2.9662,
+   "com_m": [
+    0.00247,
+    -0.00278,
+    0.08052
+   ],
+   "inertia_com_kgm2": {
+    "ixx": 0.011108,
+    "iyy": 0.011669,
+    "izz": 0.006843,
+    "ixy": 0.000324,
+    "ixz": -0.000309,
+    "iyz": 0.001221
+   },
+   "bodies": [
+    "J1BO J1 bearing outer ring (ThriftyBot TTB-0329)",
+    "SKT J1 bearing skirt (printed, turns with the turret)",
+    "ORT J1 bearing outer retainer (.125, turns with the turret)",
+    "SP1 J1 drive disc (output pins, 0.2 float)",
+    "TR turret ring (.250, carries the J1 bearing)",
+    "T2 turret (base + inboard cheek with a rear return flange)",
+    "T2E J2 ear plate (.250, bolted to the T2 stub, bushing for the shoulder screw)",
+    "CD cheek doubler (.250, inside)",
+    "R2 J2 stator ring (PETG + 10 sleeves)",
+    "J2 RS04",
+    "P2F J2 stop pad",
+    "P2R J2 stop pad",
+    "PA balancer post A (M8 + d16 sleeve, on the cheek)",
+    "SPR balancer spring (Century Spring 81179CS)",
+    "cover mass TS (arm_v2)"
+   ]
+  },
+  "link2": {
+   "mass": 3.4804,
+   "com_m": [
+    0.18907,
+    0.00169,
+    -4e-05
+   ],
+   "inertia_com_kgm2": {
+    "ixx": 0.005845,
+    "iyy": 0.034363,
+    "izz": 0.03513,
+    "ixy": 0.00064,
+    "ixz": -0.000405,
+    "iyz": -1.7e-05
+   },
+   "bodies": [
+    "SP2 J2 output spacer",
+    "BM upper arm",
+    "SD shoulder plate (.500, outside the outboard wall)",
+    "CB upper-arm cover",
+    "R3 J3 stator ring (PETG + 10 sleeves)",
+    "RC3D RC3 doubler (.125, inside the outboard wall at J3)",
+    "BMS upper-arm web shear plate (.125, under the web across the cable slot)",
+    "BMB upper-arm J2-end bulkhead (.125, 3 flanges, cable notch open to the top)",
+    "BMA upper-arm J3-end angle (.125, under BMS and up the inboard wall outside)",
+    "RC3 J3 support ring (printed, on the outboard wall)",
+    "J3 RS04",
+    "P3F J3 stop pad",
+    "P3R J3 stop pad",
+    "PB balancer post B (M10 + d16 sleeve, slides in the wall slot)",
+    "SLD balancer slide plate",
+    "SPR spring (arm half)",
+    "cover mass UA2 (arm_v2)",
+    "cover mass SB (arm_v2)"
+   ]
+  },
+  "link3": {
+   "mass": 2.3752,
+   "com_m": [
+    0.13102,
+    0.01515,
+    0.11186
+   ],
+   "inertia_com_kgm2": {
+    "ixx": 0.007155,
+    "iyy": 0.035474,
+    "izz": 0.031633,
+    "ixy": 0.003943,
+    "ixz": -0.005939,
+    "iyz": 0.001317
+   },
+   "bodies": [
+    "SP3A J3 output spacer (printed + 9 sleeves)",
+    "EP elbow plate",
+    "SHF elbow plate shim (one plate)",
+    "FA forearm",
+    "FAD forearm inboard doubler (.125, outside, over the web-notch end)",
+    "CF forearm cover",
+    "SH4 J4 stator shim",
+    "RC4 J4 support cup (printed, on the inboard wall)",
+    "J4 RS03",
+    "P4D J4 stop pad",
+    "P4U J4 stop pad",
+    "cover mass FA2 (arm_v2)"
+   ]
+  },
+  "link4": {
+   "mass": 1.4076,
+   "com_m": [
+    0.0695,
+    0.01373,
+    0.06131
+   ],
+   "inertia_com_kgm2": {
+    "ixx": 0.002956,
+    "iyy": 0.003772,
+    "izz": 0.00366,
+    "ixy": 0.00074,
+    "ixz": -0.000847,
+    "iyz": 0.000353
+   },
+   "bodies": [
+    "SPB J4 output shim (.125)",
+    "SPA J4 output spacer (printed + 6 sleeves)",
+    "W1 wrist hub plate (.313, J4 output)",
+    "W1C J5 frame (.250 bent: shelf + inboard wall + bridge)",
+    "W1K J5 frame clips (2 x .250 angle, tapped)",
+    "J5 RS06",
+    "cover mass WR1 (arm_v2)",
+    "cover mass WR2 (arm_v2)"
+   ]
+  },
+  "link5": {
+   "mass": 0.3315,
+   "com_m": [
+    0.03446,
+    -0.00209,
+    0.01
+   ],
+   "inertia_com_kgm2": {
+    "ixx": 0.000223,
+    "iyy": 0.000324,
+    "izz": 0.000253,
+    "ixy": 1.1e-05,
+    "ixz": 0.000106,
+    "iyz": -2e-06
+   },
+   "bodies": [
+    "SP6 J5 output spacer",
+    "W2 wrist bracket (J6 flange)",
+    "J6 RS05"
+   ]
+  },
+  "link6": {
+   "mass": 1.25,
+   "com_m": [
+    0.05991,
+    9e-05,
+    0.00935
+   ],
+   "inertia_com_kgm2": {
+    "ixx": 0.003743,
+    "iyy": 0.0032,
+    "izz": 0.005166,
+    "ixy": -0.0,
+    "ixz": 3e-05,
+    "iyz": 0.0
+   },
+   "bodies": [
+    "claw (cad/claw variant C)"
+   ]
+  }
+ },
+ "total_mass": 14.149,
+ "tool": {
+  "parent": "link6",
+  "grip_centre_xyz_m": [
+   0.1279,
+   0.0,
+   0.0
+  ],
+  "fingertip_xyz_m": [
+   0.1694,
+   0.0,
+   0.0
+  ],
+  "tool_axis": [
+   1,
+   0,
+   0
+  ],
+  "jaw_axis_at_q6_0": [
+   0,
+   1,
+   0
+  ],
+  "camera_side_at_q6_0": [
+   0,
+   0,
+   1
+  ],
+  "claw": "cad/claw variant C, 1.250 kg (in link6)"
+ },
+ "lengths_mm": {
+  "L1": 264.0,
+  "L2": 245.0,
+  "RISE": 130.0,
+  "D45": 86.0,
+  "L56": 71.35,
+  "grip": 127.9,
+  "reach_J2_grip": 794.25,
+  "J2_above_J1_output": 106.82
+ },
+ "poses_deg": {
+  "park": [
+   0.0,
+   186.0,
+   -181.5,
+   92.0,
+   0.0,
+   0.0
+  ],
+  "park_commanded": [
+   0.0,
+   185,
+   -180,
+   90,
+   0.0,
+   0.0
+  ],
+  "park_note": "park = every joint resting on its own printed stop by gravity, power off (J2 186, J3 -181.5, J4 92: 1-2 deg past the firmware limits on purpose). The controller drives to park_commanded (the firmware limits), then releases torque and the arm settles about 1-2 deg onto the stops.",
+  "stowed": [
+   0.0,
+   186.0,
+   -181.5,
+   92.0,
+   0.0,
+   0.0
+  ],
+  "folded": [
+   0.0,
+   186.0,
+   -181.5,
+   92.0,
+   0.0,
+   0.0
+  ],
+  "forward_reach": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "overhead": [
+   0,
+   90,
+   0,
+   0,
+   0,
+   0
+  ],
+  "floor_pick": [
+   90.0,
+   11.95,
+   -147.37,
+   45.42,
+   0.0,
+   0.0
+  ],
+  "floor_ahead": [
+   -12.56,
+   12.57,
+   -145.95,
+   43.38,
+   0.0,
+   0.0
+  ],
+  "table_top": [
+   -27.23,
+   105.57,
+   -151.92,
+   -43.65,
+   0.0,
+   0.0
+  ],
+  "sideways": [
+   90,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "fold_back": [
+   150,
+   0,
+   -30,
+   0,
+   0,
+   0
+  ],
+  "bimanual": [
+   -18.21,
+   100.96,
+   -132.33,
+   1.37,
+   0.0,
+   0.0
+  ],
+  "yam_rest": [
+   0,
+   180,
+   -180,
+   0,
+   0,
+   0
+  ]
+ },
+ "q_sign": "q2/q3/q4 + = tool up (rotation about the link -y axis); q2 0 = upper arm horizontal forward, 180 = pointing back; q3 0 = straight, -180 = folded (forearm stacked); q1 + = toward +y (left)",
+ "coupled_limits": "out/checks_keepout.json / .log (coarse self-collision grid) - enforce in the controller",
+ "J2_balancer": {
+  "note": "one extension spring between a post on link1 (cheek) and a post sliding in a slot on link2; adds torque about J2 toward +q2 (lifting); ZERO (slack) for q2 >= ~45 deg; rule: 1.1 x spring <= gravity in every pose (unpowered arm never springs up) incl. park. Its mass is in link1 / link2 above.",
+  "torque_Nm_vs_q2_deg": {
+   "-25": 13.458,
+   "-20": 14.834,
+   "-15": 15.944,
+   "-10": 16.763,
+   "-5": 17.27,
+   "0": 17.447,
+   "5": 17.282,
+   "10": 16.764,
+   "15": 15.892,
+   "20": 14.668,
+   "25": 13.101,
+   "30": 11.208,
+   "35": 9.012,
+   "40": 6.545,
+   "45": 3.849,
+   "50": 0.0,
+   "55": 0.0,
+   "60": 0.0
+  },
+  "spring": "Century Spring 81179CS"
+ }
+}

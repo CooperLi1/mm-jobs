@@ -1,0 +1,41 @@
+{
+ "tets": 24411,
+ "cases": {
+  "rear centre pushed forward": {
+   "disp_mm_at_50N": 0.92,
+   "vm_MPa": 3.8,
+   "at": [
+    -115.5,
+    -21.8,
+    -18.1
+   ]
+  },
+  "lower rear edge pushed forward": {
+   "disp_mm_at_50N": 6.93,
+   "vm_MPa": 13.8,
+   "at": [
+    -114.0,
+    23.6,
+    -203.7
+   ]
+  },
+  "lower side pushed in": {
+   "disp_mm_at_50N": 7.51,
+   "vm_MPa": 16.3,
+   "at": [
+    114.3,
+    151.0,
+    -115.0
+   ]
+  },
+  "leaning on the rim": {
+   "disp_mm_at_50N": 0.81,
+   "vm_MPa": 7.2,
+   "at": [
+    135.8,
+    -133.0,
+    -111.0
+   ]
+  }
+ }
+}

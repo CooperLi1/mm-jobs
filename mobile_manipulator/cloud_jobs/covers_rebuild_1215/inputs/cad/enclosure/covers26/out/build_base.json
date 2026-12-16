@@ -1,0 +1,271 @@
+{
+ "base_FL": {
+  "mat": "PETG white",
+  "bed": "deck down",
+  "ok": true,
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 813.9,
+  "size": [
+   268.6,
+   331.6,
+   268.1
+  ],
+  "volume_light_cm3": 812.3,
+  "same_as_light": true,
+  "fits": {
+   "H2S": 21.2,
+   "P1P": null
+  },
+  "mesh_closed": true,
+  "s": 20
+ },
+ "base_ML": {
+  "mat": "PETG white",
+  "bed": "deck down",
+  "ok": true,
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 714.7,
+  "size": [
+   315.0,
+   314.5,
+   268.0
+  ],
+  "volume_light_cm3": 713.8,
+  "same_as_light": true,
+  "fits": {
+   "H2S": 5.5,
+   "P1P": null
+  },
+  "mesh_closed": true,
+  "s": 22
+ },
+ "base_RL": {
+  "mat": "PETG white",
+  "bed": "deck down",
+  "ok": true,
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 844.9,
+  "size": [
+   268.6,
+   331.6,
+   266.2
+  ],
+  "volume_light_cm3": 846.3,
+  "same_as_light": true,
+  "fits": {
+   "H2S": 16.4,
+   "P1P": null
+  },
+  "mesh_closed": true,
+  "s": 41
+ },
+ "guard_L": {
+  "mat": "PETG white",
+  "bed": "face down, diagonal",
+  "ok": true,
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 141.4,
+  "size": [
+   361.0,
+   29.5,
+   76.3
+  ],
+  "volume_light_cm3": 141.5,
+  "same_as_light": true,
+  "fits": {
+   "H2S": 20.7,
+   "P1P": -53.2
+  },
+  "mesh_closed": true,
+  "s": 1
+ },
+ "dome_L": {
+  "mat": "PETG white",
+  "bed": "roof down",
+  "ok": true,
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 829.0,
+  "size": [
+   260.0,
+   195.2,
+   267.6
+  ],
+  "fits": {
+   "H2S": 81.6,
+   "P1P": null
+  },
+  "mesh_closed": true,
+  "s": 16
+ },
+ "base_FR": {
+  "mat": "PETG white",
+  "bed": "deck down",
+  "ok": true,
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 928.7,
+  "size": [
+   268.6,
+   322.3,
+   268.1
+  ],
+  "volume_light_cm3": 917.8,
+  "same_as_light": true,
+  "fits": {
+   "H2S": 28.0,
+   "P1P": null
+  },
+  "mesh_closed": true,
+  "s": 19
+ },
+ "base_MR": {
+  "mat": "PETG white",
+  "bed": "deck down",
+  "ok": true,
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 776.6,
+  "size": [
+   315.0,
+   314.5,
+   269.0
+  ],
+  "volume_light_cm3": 773.3,
+  "same_as_light": true,
+  "fits": {
+   "H2S": 5.5,
+   "P1P": null
+  },
+  "mesh_closed": true,
+  "s": 18
+ },
+ "base_RR": {
+  "mat": "PETG white",
+  "bed": "deck down",
+  "ok": true,
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 815.2,
+  "size": [
+   268.6,
+   322.3,
+   269.1
+  ],
+  "volume_light_cm3": 814.6,
+  "same_as_light": true,
+  "fits": {
+   "H2S": 20.3,
+   "P1P": null
+  },
+  "mesh_closed": true,
+  "s": 49
+ },
+ "guard_R": {
+  "mat": "PETG white",
+  "bed": "face down, diagonal",
+  "ok": true,
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 141.4,
+  "size": [
+   361.0,
+   29.5,
+   76.3
+  ],
+  "volume_light_cm3": 141.5,
+  "same_as_light": true,
+  "fits": {
+   "H2S": 20.7,
+   "P1P": -53.2
+  },
+  "mesh_closed": true,
+  "s": 2
+ },
+ "dome_R": {
+  "mat": "PETG white",
+  "bed": "roof down",
+  "ok": true,
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 829.0,
+  "size": [
+   259.6,
+   194.7,
+   267.5
+  ],
+  "fits": {
+   "H2S": 81.6,
+   "P1P": null
+  },
+  "mesh_closed": true,
+  "s": 18
+ },
+ "pc_cap": {
+  "mat": "PETG white",
+  "bed": "roof down",
+  "ok": true,
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 54.4,
+  "size": [
+   181.0,
+   87.5,
+   13.1
+  ],
+  "volume_light_cm3": 54.3,
+  "same_as_light": true,
+  "fits": {
+   "H2S": 159.0,
+   "P1P": 75.0
+  },
+  "mesh_closed": true,
+  "s": 2
+ },
+ "well_tray": {
+  "mat": "PETG white",
+  "bed": "on its side",
+  "ok": true,
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 315.6,
+  "size": [
+   286.0,
+   320.4,
+   96.5
+  ],
+  "volume_light_cm3": 317.2,
+  "same_as_light": true,
+  "fits": {
+   "H2S": 111.7,
+   "P1P": null
+  },
+  "mesh_closed": true,
+  "s": 4
+ },
+ "cb1_hood": {
+  "mat": "PETG white",
+  "bed": "flange down",
+  "ok": true,
+  "valid": true,
+  "solids": 1,
+  "volume_cm3": 20.0,
+  "size": [
+   25.4,
+   52.0,
+   95.5
+  ],
+  "volume_light_cm3": 20.0,
+  "same_as_light": true,
+  "fits": {
+   "H2S": 244.5,
+   "P1P": 160.5
+  },
+  "mesh_closed": true,
+  "s": 2
+ }
+}

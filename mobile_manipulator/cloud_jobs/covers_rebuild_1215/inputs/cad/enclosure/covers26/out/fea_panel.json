@@ -1,0 +1,20 @@
+{
+ "panel: 50 N on the middle": {
+  "disp_mm": 0.24,
+  "vm_MPa": 6.9,
+  "at": [
+   111.0,
+   105.4,
+   1204.1
+  ]
+ },
+ "bracket: 25 N at one panel screw": {
+  "disp_mm": 2.86,
+  "vm_MPa": 61.7,
+  "at": [
+   50.5,
+   79.1,
+   146.4
+  ]
+ }
+}
