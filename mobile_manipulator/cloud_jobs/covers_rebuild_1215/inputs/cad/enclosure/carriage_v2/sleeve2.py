@@ -679,11 +679,7 @@ def camera_kit():
         yl = sy * c['base'] / 2
         board = board.union(W().workplane(offset=so + bt).center(yl, bc).rect(13.1, 13.1).extrude(c['depth'] - bt - 5.0))
         board = board.union(W().workplane(offset=so + c['depth'] - 5.0).center(yl, bc).circle(7.0).extrude(5.0))
-    stand = None
-    for sy in (-1, 1):
-        for su in (-1, 1):
-            s1 = W().workplane(offset=2.0).center(sy * c['holes'][0] / 2, bc + su * c['holes'][1] / 2).polygon(6, 5.5 / math.cos(math.pi / 6)).extrude(so - 2.0)   # on the hood flange
-            stand = s1 if stand is None else stand.union(s1)
+    # 2026-12-16 (main / mechanical reviewer): no loose spacers any more: 4 spacer bosses d6.0 printed on the hood flange (below, in the hood)
     usb = W().workplane(offset=-10.0).center(0.0, bc - 19.5).rect(13.0, 9.0).extrude(19.0)   # 12-15 REVIEW_bs1_s2: CONSERVATIVE right-angle USB-C head envelope y +-6.5 (13 = max head that passes the 16 metal slot at 1.5 a side), u 11..20, w -10..9 (a real head sticks out past the board back to w ~8.9); buy spec: C end, up/down angle, head <= 13 wide, <= 8 thick
     # 2026-12-04: the lead proxy follows the DOCUMENTED route (was a straight rod inside the channel from dz -30: it ran through the solid crossbar top
     #   under the deck, and the real route crossed MB / TI behind the web): up the web REAR face from dz -27, through the TI notch, through the web slot
@@ -702,9 +698,11 @@ def camera_kit():
     # hood: printed shell round the board, front open; walls 2 mm, 4 mm off the board edges, front edge 3 mm behind the lens fronts
     hw, hh, hd = c['board'][0] / 2 + 6.0, c['board'][1] / 2 + 6.0, so + c['depth'] - 3.0
     hood = W().workplane(offset=0.05).center(0, bc).rect(2 * hw, 2 * hh).extrude(hd).cut(W().workplane(offset=-0.01).center(0, bc).rect(2 * hw - 4.0, 2 * hh - 4.0).extrude(hd + 1))
-    hood = hood.union(W().workplane(offset=0.05).center(0, bc).rect(2 * hw, 2 * hh).extrude(1.95).cut(W().workplane(offset=-1).center(0, bc).rect(c['board'][0] - 6.0, c['board'][1] - 4.0).extrude(4)))   # back flange (clamped under the standoffs)
-    for sy in (-1, 1):
-        for su in (-1, 1): hood = hood.cut(W().workplane(offset=-1).center(sy * c['holes'][0] / 2, bc + su * c['holes'][1] / 2).circle(1.7).extrude(4))
+    hood = hood.union(W().workplane(offset=0.05).center(0, bc).rect(2 * hw, 2 * hh).extrude(1.95).cut(W().workplane(offset=-1).center(0, bc).rect(c['board'][0] - 6.0, c['board'][1] - 4.0).extrude(4)))   # back flange (its 4 spacer bosses clamped under the board)
+    for sy in (-1, 1):      # 2026-12-16: 4 spacer bosses d6.0 from the flange back (w 0.05) to the board back (w so = 6.0); they close the window-corner notches (Onshape 'hb boss')
+        for su in (-1, 1): hood = hood.union(W().workplane(offset=0.05).center(sy * c['holes'][0] / 2, bc + su * c['holes'][1] / 2).circle(3.0).extrude(so - 0.05))
+    for sy in (-1, 1):      # bores d3.4 through flange + boss (M3x12 clearance; Onshape 'hb bore')
+        for su in (-1, 1): hood = hood.cut(W().workplane(offset=-1).center(sy * c['holes'][0] / 2, bc + su * c['holes'][1] / 2).circle(1.7).extrude(so + 2.0))
     hood = hood.cut(W().workplane(offset=-1).center(0.0, bc - 17.0).rect(16.0, 10.0).extrude(4))      # 12-15 S2: y 0, 16 wide (= bracket slot)
     hood = hood.cut(W().workplane(offset=-1).center(0.0, bc - 17.0).rect(20.0, 12.0).extrude(11.5))   # cable notch in the hood's bottom wall (12-15 S2-1: y +-10, up to w 10.5; Onshape tail 's2b hood')
     try: hood = hood.faces(cq.selectors.DirectionMinMaxSelector(n, True)).edges().fillet(0.9)          # 2026-11-30: tidy rounded mouth lip (no pane)
@@ -724,7 +722,7 @@ def camera_kit():
         for su in (-1, 1): mask = mask.cut(W().workplane(offset=so + bt - 1).center(sy * c['holes'][0] / 2, bc + su * c['holes'][1] / 2).circle(1.7).extrude(mt + 2))
     # 2026-12-01 smoothing audit: the 14 mm square deck-top boot (sharp top edges, 0.3 / 0.9 gap) is replaced by the FLUSH TPU mast boot MB
     #   (mast_boot(), a sleeve part): the deck stays one continuous surface round the mast.
-    kit = dict(mast=ma, bracket=bracket, standoffs=stand, camera=board, hood=hood, mask=mask, usb=usb.union(cab))   # 2026-12-01: no gussets / angles
+    kit = dict(mast=ma, bracket=bracket, camera=board, hood=hood, mask=mask, usb=usb.union(cab))   # 2026-12-01: no gussets / angles
     if G.PS11['on']: kit.update(ps11_carrier())                                             # 2026-12-04 r4: psbase, ps11, psscrews
     kit.update(rg)                                                                          # 2026-12-04: regbase, reglid, reg, regscrews
     return kit

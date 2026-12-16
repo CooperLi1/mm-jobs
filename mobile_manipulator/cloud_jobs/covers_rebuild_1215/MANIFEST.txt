@@ -122,7 +122,7 @@ d4a82612b7dd40ef3e84fbe2ca09c1f6 cad/enclosure/carriage_v2/pair_overlap2.py
 333cc67c42531240acc666341276ce61 cad/enclosure/carriage_v2/render2.py
 d0ac20e575a344ff20b05a231bebb984 cad/enclosure/carriage_v2/scene2.py
 76f3a3304ee7997102fd63814e2cab78 cad/enclosure/carriage_v2/seams2.py
-af4d6bce09e599fd550cc8f423272600 cad/enclosure/carriage_v2/sleeve2.py
+85cd3a35dd12ae4aae63d42c94c7809a cad/enclosure/carriage_v2/sleeve2.py
 b48c4c6e558b1508356842ff1342f34d cad/enclosure/carriage_v2/sleeve2_before.py
 27e9cffd7d2865fb55101100225d99c5 cad/enclosure/carriage_v2/sweep2.py
 431c3a8154f2f58b05701a0174b3801e cad/enclosure/carriage_v2/underside2.py
@@ -308,7 +308,7 @@ eb27d4bb649f7764945242ac26487b44 cad/enclosure/covers26/out/m_carriage_deck_guar
 7df6c15ff5819bb95cac34ff7b78d03a cad/enclosure/covers26/out/m_column_crown_onshape.npz
 9fad734b455cabf29d67e8119e7526b9 cad/enclosure/covers26/out/m_column_shroud_front_onshape.npz
 de51fb1786440e9de8d2d09f052886da cad/enclosure/covers26/out/m_column_shroud_rear_onshape.npz
-050fbdb24a846d1b0cf61b6aa82de776 cad/enclosure/covers26/out/slice/summary.json
+220094acb9f56fc9c1d8b1304091d11b cad/enclosure/covers26/out/slice/summary.json
 65589a34554b03701c464a0449ef9f24 cad/enclosure/covers26/port_covers26.py
 1723a08774c0bcc1d7eb7151e4cdebde cad/enclosure/covers26/prims.py
 8523e1eaba3693a3d9780e6f9c72861e cad/enclosure/covers26/print_files.py
@@ -316,6 +316,7 @@ e4552f04bb603243177a5a6d38d4bff1 cad/enclosure/covers26/risers.py
 4d8c5cb55d51b44384c0f08f97e2ff30 cad/enclosure/covers26/sheet.py
 f445455bfaa875a93c7a585209465412 cad/enclosure/covers26/slice_all.py
 5b5e30e6c1171ce85594db741a41177f cad/enclosure/covers26/splash.py
+12aaf251d3ee60c3720df92ad9d3edf2 cad/enclosure/covers26/stage_splash.sh
 e13c6cc23cde3b3b25ed37ae0e4f5a3c cad/enclosure/covers26/svc_low.py
 2b04ac4b840a6658f34e5b91a295f096 cad/enclosure/covers26/svc_sweep.py
 41626446d18b4eb36dea64e03423a48c cad/enclosure/covers26/tables.py

@@ -104,3 +104,7 @@ The log viewer cuts each message at about 1400 characters.
   - g2.py 4a6cfbb7;
   - print_files.py 8523e1ea;
   - exact.py ddb80e12.
+
+## r5 (2026-12-16, covers)
+- r4 (cse_01TPfLdiBYxw77KrvSCr9R4p) ended rc 1: build_column and check_column crashed in exact.py srcsum() on the missing covers26/stage_splash.sh (LESSONS C-IMPORTCLOSURE2). sleeve2, sleeve2_valid, build_ok, clip_guard (13 rebuilt meshes), conn, print_files and draw were rc 0.
+- inputs/ now adds covers26/stage_splash.sh, the current carriage_v2/sleeve2.py (md5 85cd3a35: camera spacers are bosses on the hood, 12-16) and the current covers26/out/slice/summary.json (crown + shrouds re-sliced 12-16). MANIFEST.txt has 388 entries, all md5s checked. Nothing else changed; same command, same pass table.
