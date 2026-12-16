@@ -1,0 +1,4 @@
+b7ec89ef907f554296b7829ad2d6fbc3 inputs/cad/v2_arm/gripper_v2/out/gv2_closed.step
+9665872483fe80575a14e2aab578ec15 inputs/cad/v2_arm_r14/arm_v2b.py
+d43fc5e86409e7316cca68d11830ea8e inputs/cad/v2_arm_r14/diag/carriage_static_j1L.npz
+7c56aeca9631a54bbbed5d3c88057b45 inputs/cad/v2_arm_r14/diag/ss4_park/ss4_park.py
