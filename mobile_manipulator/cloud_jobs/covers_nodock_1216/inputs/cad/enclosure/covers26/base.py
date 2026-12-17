@@ -118,7 +118,7 @@ def slot_s1():
     r = math.sqrt(2); a, b = 412 * r, 432 * r; uh = S1_UHI * r; return Prism([(318.4, a - 318.4), ((a + uh) / 2, (a - uh) / 2), ((b + uh) / 2, (b - uh) / 2), (318.4, b - 318.4)], 'z', 91.9, 232.1)      # front end square to the face at u = (x - y)/sqrt2 = S1_UHI (12-16: was slanted 381 -> 387, u 118.8 at the face: an 8.8 mm ring beside the pod flange, inspection item 5). The pod still goes in along the face normal (fitting.py)
 S1_UHI = 116.2      # 12-16: pod body in the wall reaches u 115.2 (Main asm cache), its proud flange u 17.4..110.2 covers the low edge (u 24.3); 1.0 clear
 MZ = (-144.5, 192.75)                                                             # the middle shell stops at x -144.5 for |y| < 192.75 (rear shell's well wall, dome above)
-SIDE_ZZ = (226.0, 125.0)                                                          # two screws per side seam
+SIDE_ZZ = (226.0, 125.0) if OPT.SCREWS == 'all' else (226.0,)                      # 12-16 night simplify: one screw per side seam (z 226); was two
 BAND = 5.0                                                                        # skins grow 5 inward below the roll: 8 thick, printed as two skins with sparse infill (a lone 3 mm skin moved 30 to 300 mm at 50 N)
 FRONT_Z, REAR_Z = 120.0, 212.0                                     # seam screws
 DOME_PAD, DOME_REAR = (-152.2, 166.0), (130.0, 258.0)
@@ -214,7 +214,7 @@ def shell(seg, side, raw=False):
     if seg in 'FR':                                                               # F3: capillary-break groove under the middle shell's deck flap
         q = 1 if seg == 'F' else -1; cut.append(Box(*sorted((q * 154.0, q * 155.5)), WO if seg == 'F' else (193.0 if side > 0 else 288.0), FLAP_Y1, DECK - 1.0, DECK + 1.0))
         cut.append(Box(*sorted((q * 152.5, q * (157.5 + FLAP_GAP))), WO if seg == 'F' else (193.0 if side > 0 else 288.0), FLAP_Y1 + FLAP_GAP, DECK - FLAP_GAP, DECK + 0.01) - Cyl('z', (165.0, 200.0), DECK - 2, DECK + 2, 13.6 + 6.0 - 2 * FLAP_GAP) - Cyl('z', (-145.0, 278.0), DECK - 2, DECK + 2, M8['bore'] + 6.0 - 2 * FLAP_GAP))      # 12-13: deck top 0.5 down under the middle shell's flap (was 0 gap face to face: static fit rule; FEA bonded there). Reaches 0.5 past the flap's outer edge / outer end / post holes, and the flap starts 0.5 later (deck_flap), so no edge touches either; a straight ray can't pass the 0.5 x 5 slot, and it ends in the groove / the 45 deg scarf seam (0.35 normal, as before)
-    if seg == 'R' and side < 0:                                                   # F5: 2 pilots and a boss for the CB1 flap (above the rear panel top flange z 193.6)
+    if seg == 'R' and side < 0 and OPT.HOOD == 'separate':                        # F5: 2 pilots and a boss for the CB1 flap (above the rear panel top flange z 193.6)
         for y, z in CB1_SCREWS: inner.append(Box(-394.6, -390.5, -y - 6.0, -y + 6.0, z - 5.5, z + 5.5)); cut.append(Cyl('x', (-y, z), -403.0, -391.0, PILOT))
     if relief: inner[0] = inner[0] - usum(relief)
     if raw: return (((OUT - CAV) + (usum(inner) & OUT)) - win + fill if fill is not None else ((OUT - CAV) + (usum(inner) & OUT)) - win) + (usum(posts) & OUT) - usum(cut)
@@ -254,12 +254,14 @@ CB1_HOOD, CB1_SCREWS = (-405.7, -402.8, -94.0, -42.0, 112.0, 207.5), [(-82.0, 20
 # (front plate x -405.7..-402.7 = the hood flange plane, 1.72 clear of the tip, side walls on the hood wall lines) runs from the hem to z 111.5 (0.5 under the hood walls).
 CB1_WIN = (-402.71, -399.0, 44.5, 91.5, -INF, 190.0)                 # modelled at +y (base_RR is mirrored)
 CB1_SKIRT = (-405.7, -399.6, 42.0, 94.0, HEM, 111.5)
-def cb1_hood():
+def cb1_hood(merged=False):
     """F5 (PETG, user 12-12: no TPU on the base): hood over the breaker window, 25 deep, closed on top, front and sides, open below:
     reach up from below to work the breaker. 3 thick flange, 2 x M4x12 into base_RR pilots above the rear opening"""
     x0, x1, y0, y1, z0, z1 = CB1_HOOD; xf = -428.0
     w = Box(x0, x1, y0, y1, 190.0, z1) + Prism([(x1, 190.0), (x1, 192.5), (xf, 186.0), (xf, 183.5)], 'y', y0, y1)
     w = w + usum([Prism([(x1, z0), (x1, 192.0), (xf, 185.5), (xf, z0)], 'y', a, b) for a, b in ((y0, y0 + 2.0), (y1 - 2.0, y1))]) + Box(xf, xf + 2.0, y0, y1, z0, 185.5)
+    if merged:      # 12-16 night: no screws; flange and side walls grown 1.0 into the shell wall (outer face x -402.5) so it prints as one body
+        xm = -401.5; return w + Box(x1 - 0.01, xm, y0, y1, 190.0, z1) + usum(Box(x1 - 0.01, xm, a, b, z0, 192.0) for a, b in ((y0, y0 + 2.0), (y1 - 2.0, y1)))
     return w - usum(Cyl('x', (y, z), x0 - 1, x1 + 1, HOLE) for y, z in CB1_SCREWS)
 PC_DAM = [(-220.7, -212.8), (-62.8, -212.8), (-62.8, -268.7), (-139.2, -268.7), (-139.2, -266.7), (-220.7, -266.7)]       # F3: deck opening grown 1.2: a 3 high PETG dam round it
 PC_GROOVE = [(-220.9, -212.6), (-62.6, -212.6), (-62.6, -268.9), (-139.4, -268.9), (-139.4, -266.9), (-220.9, -266.9)]    # the cap wall's groove over the dam (labyrinth, no gasket)
@@ -304,7 +306,8 @@ def parts():
     if OPT.STRIPS == 'none': P = {k: v for k, v in P.items() if not k.startswith('strip')}
     if OPT.TRAY == 'separate':
         P['well_tray'] = dict(s=tray(), mat='PETG white', bed='on its side')
-    P['cb1_hood'] = dict(s=cb1_hood(), mat='PETG white', bed='flange down')
+    if OPT.HOOD == 'separate': P['cb1_hood'] = dict(s=cb1_hood(), mat='PETG white', bed='flange down')
+    else: P['base_RR'] = dict(P['base_RR'], s=P['base_RR']['s'] + cb1_hood(merged=True))      # 12-16 night simplify (main item 1): hood printed onto the rear right shell
     return P
 def screws():
     """[(name, joins, screw key, (x, y, z) of the head seat, unit vector pointing into the joint)]
@@ -320,7 +323,7 @@ def screws():
         for x, y, zt in TABS if OPT.TRAY == 'separate' else []: add(f'tray {x:g},{q*y:g}', 'tray > base_F', 'M4x10', (x, q * y, zt), (0, 0, -1))
         for y in STRIP_Y if OPT.STRIPS == 'separate' else []: add(f'strip {q*y:g}', 'strip > base_F', 'M4x12', (406.1, q * y, STRIP_Z), (-1, 0, 0))
     for x, y in CAP_SCREWS: add(f'PC cap {x:g},{y:g}', 'pc_cap > base_' + ('M' if x > -XS else 'R'), 'M4x10', (x, y, DECK + CAP_SEAL + 2.5), (0, 0, -1))
-    for y, z in CB1_SCREWS: add(f'CB1 hood {y:g}', 'cb1_hood > base_RR', 'M4x10', (CB1_HOOD[0], y, z), (1, 0, 0))
+    for y, z in CB1_SCREWS if OPT.HOOD == 'separate' else (): add(f'CB1 hood {y:g}', 'cb1_hood > base_RR', 'M4x10', (CB1_HOOD[0], y, z), (1, 0, 0))
     add('front centre seam', 'base_FR > base_FL lap', 'M4x10', (402.5, -4.5, FRONT_Z), (-1, 0, 0)); add('rear centre seam', 'base_RR > base_RL lap', 'M4x10', (-402.5, -4.5, REAR_Z), (1, 0, 0))
     # Codex V04 12-13: both join heads face inside dome_L (driver line meets the dome_L wall at y 142.5..147.75 / 183.5..188.75): driven on the BENCH, domes upside down
     add('dome roof joint (bench)', 'dome_L > dome_R', 'M4x12', (-285.0, 6.0, 502.5), (0, -1, 0)); add('dome front joint (bench)', 'dome_L > dome_R', 'M4x12', (-155.5, 6.0, 312.5), (0, -1, 0)); return R

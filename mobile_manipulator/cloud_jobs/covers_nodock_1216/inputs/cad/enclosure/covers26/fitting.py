@@ -120,8 +120,8 @@ class Rig:
             if best is None or len(R) < len(best[2]): best = (bar, way, R, W)
             if not R: break
         bar, way, R, W = best; s.bad += len(R); s.show(f'service [{what}] take off {name} (bar {bar:g}, way {way[1:]})', R, W); s.log.append(dict(step=f'service [{what}] {name}', bar=bar, way=way, gone=list(gone), hits=[list(k) for k in R], wires=sorted(W)))
-BMAX = 1184.0; UP = [(0, 0, 260), (0, 0, 0)]; POD = ('SP1S inlet pod',); PODS = ('S1 inlet hardware',); FOOT = [(330, 0, 180), (40, 0, 180), (40, 0, 0), (0, 0, 0)]; PANEL = [(330, 0, 130), (35, 0, 130), (35, 0, 0), (0, 0, 0)]; DOWN = [(0, 0, 195), (0, 0, 0)]; DWP = [(0, -14, 195), (0, -14, 20), (0, 0, 20), (0, 0, 0)]; TRAY = [(90, 0, 260), (90, 0, 140), (0, 0, 140), (0, 0, 0)]; RISE = 16.0
-TIER = [(-340, 0, RISE), (0, 0, RISE), (0, 0, 0)]; SHF, SHR = [(200, 0, 16), (0, 0, 16), (0, 0, 0)], [(-200, 0, 20), (0, 0, 20), (0, 0, 0)]; COL = [(-340, 0, -33.5), (0, 0, -33.5), (0, 0, 0)]; RAIL = [(0, 0, 130), (0, 0, 0)]
+BMAX = 1184.0; UP = [(0, 0, 260), (0, 0, 0)]; POD = ('SP1S inlet pod',); PODS = ('S1 inlet hardware',); FOOT = [(330, 0, 180), (40, 0, 180), (40, 0, 0), (0, 0, 0)]; PANEL = [(330, 0, 130), (35, 0, 130), (35, 0, 0), (0, 0, 0)]; DOWN = [(0, 0, 195), (0, 0, 0)]; DWP = [(0, -14, 195), (0, -14, 20), (0, 0, 20), (0, 0, 0)]; TRAY = [(90, 0, 260), (90, 0, 115), (0, 0, 115), (0, 0, 0)]; RISE = 16.0
+TIER = [(-340, 0, RISE), (0, 0, RISE), (0, 0, 0)]; SHF, SHR = [(200, 0, 16), (0, 0, 16), (0, 0, 0)], [(-200, 0, 20), (0, 0, 20), (0, 0, 0)]; COL = [(-340, 0, -33.5), (0, 0, -33.5), (0, 0, 0)]; RAIL = [(0, 0, 130), (0, 0, 0)]      # 12-17: TRAY slides in at 115 (was 140): at 140 its rear lip crossed the skirt's front wall (1.2 deep, r3); 115 is clear (local test on the r3 meshes); a 2.5 forward offset hit the front shells
 LID = [(0, 0, 440), (0, 0, 0)]; BACK = [(-60, 0, 0), (0, 0, 0)]
 def shell(q): return [(0, 360 * q, -11.5), (0, 0, -11.5), (0, 0, 0)]
 def build(r):
@@ -131,12 +131,12 @@ def build(r):
     for k in ('base_RL', 'base_RR', 'base_FL', 'base_FR', 'base_ML', 'base_MR'): r.fit([k], BMAX, UP)      # the middle shells go on last, on top
     r.fit([], BMAX, [(90, 90, 0), (0, 0, 0)], ride=POD); r.off_bodies -= set(POD + PODS)
     r.fit(['dome_L', 'dome_R'], BMAX, UP); r.fit(['pc_cap'], BMAX, UP)      # Codex V04 12-13: the 2 dome join M4x12 heads face inside dome_L (no key reaches them in place): domes joined on the bench, lowered as one unit
-    r.fit(['cb1_hood'], BMAX, BACK)      # F5: PETG hood over the breaker window, 2 M4 from behind
+    if 'cb1_hood' in r.PP: r.fit(['cb1_hood'], BMAX, BACK)      # 12-16 night: merged into base_RR by default (OPT.HOOD). F5: PETG hood over the breaker window, 2 M4 from behind
     for k, q in (('strip_L', 1), ('strip_R', -1)) if 'strip_L' in r.PP else ():
         for z_, (a, b) in STRIP_WAY.items(): r.fit([f'{k} {z_}'], BMAX, [(a, q * b, 0), (0, 0, 0)])
         r.on = [n for n in r.on if not n.startswith(k + ' ')] + [k]
     r.fit(['foot_bracket'], BMAX, FOOT, skip=('hw_fixed_heads', 'hw_fixed_shanks'))      # its own 2 M8 are out
-    r.fit(['tier_1', 'skirt'], 500.0, [(-340, 0, 236), (0, 0, 236), (0, 0, 0)])
+    r.fit(['tier_1', 'skirt'], 500.0, [(-340, 0, 262), (0, 0, 262), (0, 0, 0)])      # 12-17 (r3 fitting): up 262, was 236: the skirt's lower edge (20 below tier 1) met the domes (top 516) and 3 carriage cable ties (511.5); 262 clears them by 8 / 12.5 (local test on the r3 meshes)
     r.fit(['collar'], 830.0, COL)
     r.fit(['tier_2'], 580.0, TIER); r.fit(['tier_3'], 580.0, TIER)
     r.fit(['led_rail_+Y'], 385.0, RAIL, skip=('coax', 'SMA plug')); r.fit(['led_rail_-Y'], 385.0, RAIL)      # the 2 coax plugs go on after the rail
@@ -175,7 +175,7 @@ def service(r):
     g += ['estop_frame', 'estop_blank', 'led_rail_+Y', 'led_rail_-Y', 'shroud_rear', 'shroud_front']
     for k, b in (('tier_3', 580.0), ('tier_2', 580.0)): r.remove('lift from behind, panel and carriage covers on', k, T(TIER, b, 385.0), tuple(g), skip=(CI,)); g.append(k)
     r.remove('collar', 'collar', T(COL, 830.0, 1000.0), tuple(g) + ('lid', 'mast_boot', 'curtain_L', 'curtain_R', 'shell_L', 'shell_R') + DG); g += ['collar', 'lid', 'mast_boot', 'curtain_L', 'curtain_R', 'shell_L', 'shell_R'] + list(DG)
-    r.remove('lift foot', 'tier_1', T([(-340, 0, 236), (0, 0, 236), (0, 0, 0)], 500.0), tuple(g), also=('skirt',)); g += ['tier_1', 'skirt', 'front_panel']      # 12-16: the skirt is screwed to tier 1 on the bench, on and off with it
+    r.remove('lift foot', 'tier_1', T([(-340, 0, 262), (0, 0, 262), (0, 0, 0)], 500.0), tuple(g), also=('skirt',)); g += ['tier_1', 'skirt', 'front_panel']      # 12-16: the skirt is screwed to tier 1 on the bench, on and off with it
     r.remove('lift foot', 'foot_bracket', T(FOOT, BMAX), tuple(g) + ('well_tray',), skip=('hw_fixed_heads', 'hw_fixed_shanks'))
 if __name__ == '__main__':
     r = Rig(); build(r); a = r.bad; print('fitting: pairs in the way', a, 'in', len(r.log), 'moves, covers fitted', len(r.on), 'of', sum(m != 'lift' for m, v in r.PP.values()), flush=True)

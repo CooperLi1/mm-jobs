@@ -54,7 +54,7 @@ def carriage_ctx():
         if g.startswith('car/') and not ctx.v1_arm_lead(n): yield f'{g} {n}', z[f'P{i}'].astype(float), z[f'T{i}']      # V1 arm H0/U0a leads left out (electrical 12-12, ctx.v1_arm_lead)
 
 
-PATH = dict(shell_L=((0, 1, 0), -11.5), shell_R=((0, -1, 0), -11.5), collar=((-1, 0, 0), -33.5), lid=((0, 0, 1), 0.0), mast_boot=((0, 0, 1), 0.0), curtain=((0, 0, 1), 0.0), deck_guard_L=((0, 0, 1), 0.0), deck_guard_R=((0, 0, 1), 0.0), tier_1=((-1, 0, 0), 236.0), skirt=((-1, 0, 0), 236.0), tier_2=((-1, 0, 0), 0.0), tier_3=((-1, 0, 0), 0.0))
+PATH = dict(shell_L=((0, 1, 0), -11.5), shell_R=((0, -1, 0), -11.5), collar=((-1, 0, 0), -33.5), lid=((0, 0, 1), 0.0), mast_boot=((0, 0, 1), 0.0), curtain=((0, 0, 1), 0.0), deck_guard_L=((0, 0, 1), 0.0), deck_guard_R=((0, 0, 1), 0.0), tier_1=((-1, 0, 0), 262.0), skirt=((-1, 0, 0), 262.0), tier_2=((-1, 0, 0), 0.0), tier_3=((-1, 0, 0), 0.0))
 
 
 LOWER = ('base_RL', 'base_RR', 'base_FL', 'base_FR', 'base_ML', 'base_MR', 'well_tray', 'pc_cap')

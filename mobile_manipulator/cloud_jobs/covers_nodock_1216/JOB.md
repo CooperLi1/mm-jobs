@@ -109,3 +109,10 @@ apt-get update -qq && apt-get install -y -qq libgl1 libglu1-mesa libxrender1 lib
 
 ## r3 (12-16 night)
 - column.py d0a6f3a0: + estop_plate (Ext part, 1.0 mm, in the old ring's plane under the same nut). ctx.py dde58e82: the lift context no longer includes `estop_ring` (replaced). run.sh CP list + estop_plate. Nothing else changed.
+
+## r4 (12-17)
+- r3 (run 49992916350) result: base 11/11, check sweeps 0 bad, fea_base 28/28; build_column_ok failed only on estop_plate (no print_files.DOWN entry -> KeyError). Fitting: the skirt's lower edge met the domes + 3 carriage cable ties on tier 1's lift-out (236) and the well tray's rear lip on its way in (140).
+- Fixes: print_files.DOWN['estop_plate'] (tilted plate, face-normal turn); estop_plate recentred on the Onshape ring (-99.415, 70.0, 1301.025), bore 22.4; fitting/light: tier 1 + skirt lift 262, tray slides in at 115 (both clear in a local test on the r3 meshes).
+- Simplify (user "can u also simplify cover geometry", main approved items 1-3), options.py defaults HOOD=merged, SCREWS=fewer: CB1 hood printed onto base_RR (base parts 11 -> 10, no hood screws); one M4 per base side seam (z 226); one M4 per side per tier seam (x 82).
+- New gate fea_joint_ok: x_export.py + fea_joint.py with one seam screw (gating: every 'near the front edge' case touches at >= 25 N, bracket <= 128 MPa) and with two (fea_joint_all.json, info). 12-13 baseline: 29.7 / 27.2 N.
+- Expected: build_base 10 parts (no cb1_hood), build_column 17 incl. estop_plate ok, fitting 'OTHER hits' 0 apart from the base_ML/base_RL, base_MR/base_RR seam laps (as r3).

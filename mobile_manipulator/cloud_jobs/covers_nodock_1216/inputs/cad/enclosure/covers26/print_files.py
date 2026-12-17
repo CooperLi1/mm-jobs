@@ -8,6 +8,7 @@ DOWN = dict(base_FL='+z', base_FR='+z', base_ML='+z', base_MR='+z', base_RL='+z'
             tier_1='-z', skirt='-z', tier_2='-z', tier_3='-z', crown='-z', shroud_front='+x', shroud_rear='-y', estop_frame='-x', collar='+z', shell_L='+x', shell_R='+x', lid='+z')
 DOWN['led_rail_+Y'], DOWN['led_rail_-Y'] = '+y', '-y'
 DOWN['guard_L'], DOWN['guard_R'] = '+y', '-y'      # outer face down
+DOWN['estop_plate'] = (-0.7071068, 0.0, 0.7071068)      # 12-16 night: the tilted e-stop face plate, its outer face down (flat 1 mm plate)
 DOWN.update(mic_disc='-z', cb1_hood='+x', estop_blank='-x', mast_boot='+z', curtain='+z', deck_guard_L='+z', deck_guard_R='+z')      # 12-14 LT notch: guards roof down, the grommet (part curtain) is now a flat plate      # splash parts 12-12: hood flange down, blank flat, boot top down, curtains flat
 ONSHAPE_MASTER = ('crown', 'shroud_front', 'shroud_rear', 'guard_L', 'guard_R')      # 12-16: window guards trimmed to the rear corner in Onshape (tail features gc trim / gc skin), out/guard_*_onshape.step
 _OM_1215 = ('crown', 'shroud_front', 'shroud_rear')      # 12-15 night: shrouds too (B1-B3 landed in Onshape on the final bodies, ci7_shroud.py; out/shroud_*_onshape.step)      # 12-15 (covers + main): crown printed from the Onshape export out/crown_onshape.step (part R1FD); the CadQuery crown differs only inside the rear bay (pre-existing, accepted 12-06) and in the #m5Med handle holes
@@ -16,6 +17,8 @@ SPARSE = dict(tier=0.47, base=0.78)      # printed weight / solid weight where w
 # (the +Y side wall: cable-tie groove inside, 1.5 outward step outside). cm3 = solid volume of the tier inside the zone (fea_wallvar5 split of the p1 solids; [E] recompute if the tier changes).
 SOLID_ZONES = dict(tier_1=723.0, tier_2=722.0, tier_3=792.0)
 def turn(P, d):
+    if not isinstance(d, str):      # 12-16: a tilted part (estop_plate): d = the face normal that goes down, as a vector
+        n = -np.asarray(d, float) / np.linalg.norm(d); u = np.cross(n, [0, 1.0, 0] if abs(n[1]) < .9 else [1.0, 0, 0]); u /= np.linalg.norm(u); v = np.cross(n, u); return P @ np.array([u, v, n]).T
     a = 'xyz'.index(d[1]); q = 1 if d[0] == '-' else -1; n = np.zeros(3); n[a] = q; u = np.roll(abs(n), 1); v = np.cross(n, u); return P @ np.array([u, v, n]).T      # proper rotation, n is up
 def fit(P, bed):
     xy = P[:, :2]; h = np.ptp(P[:, 2]); best = None

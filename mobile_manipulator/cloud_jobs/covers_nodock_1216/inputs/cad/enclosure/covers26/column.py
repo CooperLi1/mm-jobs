@@ -18,7 +18,7 @@ REC = dict(d=10.6, dep=2.5)                                          # head rece
 # +Y side: the chain cables and their ties ride with the carriage between the gusset and this wall, up to y 140 (ties 142.5 at x -38..-32): found 12-11, the electronics had been missing from the travel check
 THIN, YT, TIEG, ZCAB = (-62.0, 62.0), 142.3, (-42.0, -28.0, 144.0), 1212.0      # x range and inner y of the thin +Y wall; groove for the tie heads; cables end below ZCAB at the hard stop
 NEAR = (62.0, 91.0, 136.0)                                           # +Y x 62..91: cables to 134
-PADS = {1: {-74.0: 131.5, 82.0: 135.2}, -1: {-40.0: 131.5, 82.0: 131.5}}      # seam screws: side -> x: inner |y| of the tongue pad. On +Y the rear one sits behind the cables, the front one is a flat M4x10 (its tip stays 2 clear)
+PADS = {1: {-74.0: 131.5, 82.0: 135.2}, -1: {-40.0: 131.5, 82.0: 131.5}} if OPT.SCREWS == 'all' else {1: {82.0: 135.2}, -1: {82.0: 131.5}}      # 12-16 night simplify: one screw per side per tier seam (x 82)      # seam screws: side -> x: inner |y| of the tongue pad. On +Y the rear one sits behind the cables, the front one is a flat M4x10 (its tip stays 2 clear)
 LO = (131.5, 139.7); CSK = (1, 82.0)
 SMA_DHOLE = (6.6, 6.2)   # review 12-14: flat 6.0 -> 6.2 (std bulkhead flats ~5.8-5.97 + print undersize); file round if the BOOBRIE part has no flats                                                # Wi-Fi bulkhead D-hole on the +Y rail bracket: d, flat-to-far-edge (std panel hole 0.256 / 0.235 in + 0.1 for print)
 # +Y wall stiffening (12-12, FEA_NOTES_1212 'p1'; user gate 25 N touch to the gusset screw heads): inner face stepped in where the swept cables allow
@@ -99,12 +99,12 @@ def skirt():
     return w + usum(add) - usum(cut)
 
 
-ESTOP_C, ESTOP_N, ESTOP_E1 = (-99.26, 70.11, 1301.15), (-0.7071068, 0.0, 0.7071068), (-0.7071068, 0.0, -0.7071068)      # ring centre / face normal / down-rear in-plane axis (lift estop_ring mesh, 12-16)
-ESTOP_PLATE = dict(e1=(-39.0, 23.0), e2=(-29.0, 29.0), t=1.0, bore=22.0, r=3.0)
+ESTOP_C, ESTOP_N, ESTOP_E1 = (-99.415, 70.0, 1301.025), (-0.7071068, 0.0, 0.7071068), (-0.7071068, 0.0, -0.7071068)      # ring centre (mid of its 2 faces in the Onshape lift asm; the mesh mean was 0.2 off) / face normal / down-rear in-plane axis
+ESTOP_PLATE = dict(e1=(-39.0, 23.0), e2=(-29.0, 29.0), t=1.0, bore=22.4, r=3.0)      # bore = the ring's d22.4
 _EP = {}
 def estop_plate_cq():
     """12-16 night, USER-approved via main ("u can replace the yellow ring ... i dont care abt yellow"): replaces the frozen lift's 1.0 yellow printed e-stop ring (OD 48)
-    with a 1.0 face plate over the visible e-stop bracket face (60 x 65 between its bends, inset 1 from them), same d22 bore, under the same e-stop nut:
+    with a 1.0 face plate over the visible e-stop bracket face (60 x 65 between its bends, inset 1 from them), same d22.4 bore, under the same e-stop nut:
     the stack stays 4.75 + 1.0 (<= 6). Single colour, black until the body scheme is picked. Region check 12-16: only the bracket face behind and the e-stop body at the bore touch it (as the ring)."""
     import cadquery as cq
     E = ESTOP_PLATE; c = cq.Vector(*ESTOP_C); n = cq.Vector(*ESTOP_N); e2 = cq.Vector(0, 1, 0)

@@ -236,7 +236,7 @@ c4ec360ff0d577624da470d6ccd1cf9b cad/enclosure/column_v2/render_hero.py
 3903d7edcf002da2e3cbf2e170763f83 cad/enclosure/column_v2/tool_sweep.py
 338a7d9400e6f748f4ab60d2a27fc53e cad/enclosure/column_v2/vol_scan_lift.py
 1039f9bff2a09a87748c08fb4b1b1d16 cad/enclosure/covers26/arm_b0.py
-386339b76a3cb7b4207204a2f82392f4 cad/enclosure/covers26/base.py
+e7d77f57cf1c3523659e7597165ea4fc cad/enclosure/covers26/base.py
 0d5e73ba0af2cf818ea8809de8c31c82 cad/enclosure/covers26/cache/elec.json
 d1240a18feb9e3ef6d9d1f4c7ea9cb6a cad/enclosure/covers26/cache/elec.npz SPLIT 4 parts
 016a92b02ea33fbc4b441f11c8c94bd5 cad/enclosure/covers26/cache/lt_102.npz
@@ -244,7 +244,7 @@ d1240a18feb9e3ef6d9d1f4c7ea9cb6a cad/enclosure/covers26/cache/elec.npz SPLIT 4 p
 e8cbbbab0da3210178522e98a645f019 cad/enclosure/covers26/carriage.py
 808a9d842cb10f9ec2aba235901a1fe8 cad/enclosure/covers26/carriage.s5prep.py
 bfe15c9ec0bd3bbf65e0a31f092b57e6 cad/enclosure/covers26/collar_fit.py
-d0a6f3a048ac2ebb1d9a78504cce311b cad/enclosure/covers26/column.py
+51260910b4fedf391f728d4d1d39f569 cad/enclosure/covers26/column.py
 cb20a59781b90c399babbc31da15418a cad/enclosure/covers26/conn.py
 dde58e82552cf0f3a60d190ddcf51e9d cad/enclosure/covers26/ctx.py
 7c61eae2ee34b67d18e860dbbd1ae75d cad/enclosure/covers26/draw.py
@@ -263,7 +263,7 @@ cd571a568c33f2ab7873361d957dd48d cad/enclosure/covers26/fea_wallvar3.py
 14816b268ef64e5eb80b6c5694fbb5b1 cad/enclosure/covers26/fea_wallvar4.py
 9d5d0cac89c4108e7bbbe7f290c9e53b cad/enclosure/covers26/fea_wallvar5.py
 e5352db523fa900fbc2032e985f8bf11 cad/enclosure/covers26/fea_zone.py
-219a41c9b40e6712b17a7d578a9e0e70 cad/enclosure/covers26/fitting.py
+edaf0e3ad7ce5c02532bcf087b93597d cad/enclosure/covers26/fitting.py
 9dee1b423086324426de9b6a37c08544 cad/enclosure/covers26/gap.py
 07627941917a40afacac0d28d2e33ef4 cad/enclosure/covers26/gaps.py
 7d2cafd994c8436e4d751a1056eaeafc cad/enclosure/covers26/gate_onshape.py
@@ -271,10 +271,10 @@ e5352db523fa900fbc2032e985f8bf11 cad/enclosure/covers26/fea_zone.py
 4622dd1f0f3bfd191ff960383689b79e cad/enclosure/covers26/joints.py
 1490374f3110ceed535ce048a29f124d cad/enclosure/covers26/lead_sweep.py
 9f6088c55aa734c66aca1d03c0607a32 cad/enclosure/covers26/leads.py
-f3735de9d1ccb2c1ce0d648d8df4d39c cad/enclosure/covers26/light.py
+4f45470e0a728d83a5ce1fdfb934720e cad/enclosure/covers26/light.py
 27aa16ea20de5a7bac47f6b492d58400 cad/enclosure/covers26/lint.py
 7af7166c6df5c3c27d9a765c73fb0ce4 cad/enclosure/covers26/mesh_ctx.py
-d64e20c8b517abe8e76d3e70cc160371 cad/enclosure/covers26/options.py
+67610049cdf7076b9d582884f37b3914 cad/enclosure/covers26/options.py
 e82901968ec84040a9081014e1a929d5 cad/enclosure/covers26/out/m_carriage_collar.npz
 9f10f94681dc0eca2b8dbbbd0c8027e8 cad/enclosure/covers26/out/m_carriage_curtain.npz
 eb27d4bb649f7764945242ac26487b44 cad/enclosure/covers26/out/m_carriage_deck_guard_L.npz
@@ -289,7 +289,7 @@ de51fb1786440e9de8d2d09f052886da cad/enclosure/covers26/out/m_column_shroud_rear
 f7c0c7677c16ea03d1d341ac07829114 cad/enclosure/covers26/out/slice/summary.json
 65589a34554b03701c464a0449ef9f24 cad/enclosure/covers26/port_covers26.py
 1723a08774c0bcc1d7eb7151e4cdebde cad/enclosure/covers26/prims.py
-ee8f07b2e7e9d57209d139f304750d87 cad/enclosure/covers26/print_files.py
+5352250936b5a7e7eb4e45f3d93878f4 cad/enclosure/covers26/print_files.py
 e4552f04bb603243177a5a6d38d4bff1 cad/enclosure/covers26/risers.py
 4d8c5cb55d51b44384c0f08f97e2ff30 cad/enclosure/covers26/sheet.py
 f445455bfaa875a93c7a585209465412 cad/enclosure/covers26/slice_all.py
