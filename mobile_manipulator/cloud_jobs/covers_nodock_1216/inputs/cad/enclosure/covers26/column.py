@@ -99,6 +99,25 @@ def skirt():
     return w + usum(add) - usum(cut)
 
 
+ESTOP_C, ESTOP_N, ESTOP_E1 = (-99.26, 70.11, 1301.15), (-0.7071068, 0.0, 0.7071068), (-0.7071068, 0.0, -0.7071068)      # ring centre / face normal / down-rear in-plane axis (lift estop_ring mesh, 12-16)
+ESTOP_PLATE = dict(e1=(-39.0, 23.0), e2=(-29.0, 29.0), t=1.0, bore=22.0, r=3.0)
+_EP = {}
+def estop_plate_cq():
+    """12-16 night, USER-approved via main ("u can replace the yellow ring ... i dont care abt yellow"): replaces the frozen lift's 1.0 yellow printed e-stop ring (OD 48)
+    with a 1.0 face plate over the visible e-stop bracket face (60 x 65 between its bends, inset 1 from them), same d22 bore, under the same e-stop nut:
+    the stack stays 4.75 + 1.0 (<= 6). Single colour, black until the body scheme is picked. Region check 12-16: only the bracket face behind and the e-stop body at the bore touch it (as the ring)."""
+    import cadquery as cq
+    E = ESTOP_PLATE; c = cq.Vector(*ESTOP_C); n = cq.Vector(*ESTOP_N); e2 = cq.Vector(0, 1, 0)
+    pl = cq.Plane(origin=c - n * (E['t'] / 2), xDir=e2, normal=n)      # local x = +y, local y = n x e2 = ESTOP_E1
+    a0, a1 = E['e1']; b0, b1 = E['e2']
+    w = cq.Workplane(pl).center((b0 + b1) / 2, (a0 + a1) / 2).rect(b1 - b0, a1 - a0).extrude(E['t']).edges(cq.selectors.ParallelDirSelector(n)).fillet(E['r'])
+    return w.cut(cq.Workplane(pl).circle(E['bore'] / 2).extrude(E['t']))
+def estop_plate():
+    if 'm' not in _EP:
+        v, t = estop_plate_cq().val().tessellate(0.05); _EP['m'] = (np.array([[p.x, p.y, p.z] for p in v]), np.array(t))
+    return Ext(estop_plate_cq, _EP['m'])
+
+
 def bore(z0, z1):
     """inside of the tier wall: 9 at the sides and front, 7 at the rear (gussets and drag chain reach x -98.5)"""
     b = rrect(X0 + WR, X1 - WT, HY - WT, RR - WT, RF - WT, z0, z1) - Box(*THICK, z0 - 1, z1 + 1).mir() - Box(NEAR[0], NEAR[1], NEAR[2], 140.0, z0 - 1, z1 + 1) + both(Box(-99.8, -85.0, 112.0, 129.1, z0, z1))      # + groove for the gusset corners
@@ -300,6 +319,7 @@ def parts():
     P['shroud_rear'] = dict(s=Ext(lambda: _bores(_col().shroud('rear').union(_col().rear_plug()), 'rear'), _mesh('C2r')), mat='PETG black', bed='as today')
     P['estop_frame'] = dict(s=estop_frame(), mat='PETG black', bed='cheek down, with support')
     P['estop_blank'] = dict(s=estop_blank(), mat='PETG black', bed='flat')
+    P['estop_plate'] = dict(s=estop_plate(), mat='PETG black (body scheme later)', bed='flat')      # 12-16 night: replaces the lift's yellow e-stop ring (user-approved)
     P['mic_disc'] = dict(s=mic_disc(), qty=4, mat='PETG white', bed='flat, step up')      # 4 identical; modelled once at port (+33, +33)
     if OPT.SHROUDS == 'in_crown':
         f, r, c = P.pop('shroud_front')['s'], P.pop('shroud_rear')['s'], P['crown']['s']

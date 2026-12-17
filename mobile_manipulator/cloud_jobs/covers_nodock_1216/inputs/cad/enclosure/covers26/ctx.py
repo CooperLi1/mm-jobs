@@ -9,7 +9,7 @@ def lift():
     out = []; P = P.astype(float)
     for s in range(len(part)):
         t = T[S == s]
-        if len(t): out.append((str(names[part[s]]), bool(mov[s]), P, t))
+        if len(t) and str(names[part[s]]) != 'estop_ring': out.append((str(names[part[s]]), bool(mov[s]), P, t))      # 12-16 night (user-approved): the lift's yellow e-stop ring is replaced by the covers estop_plate (column.py)
     return out
 def basis(f):
     z = np.load(os.path.join(ENC, 'base_v2/cache', f)); P, T, S, B = z['P'], z['T'], z['S'], z['B']; o = np.argsort(S, kind='stable'); c = np.searchsorted(S[o], np.arange(len(B) + 1))

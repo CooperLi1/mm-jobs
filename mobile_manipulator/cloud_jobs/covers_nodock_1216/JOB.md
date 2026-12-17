@@ -25,7 +25,7 @@ apt-get update -qq && apt-get install -y -qq libgl1 libglu1-mesa libxrender1 lib
 3. `exact.py build base` → gate `build_ok` (all 11 base parts present, every row `ok` and `valid`).
 4. `exact.py check base` (boolean pairs on the STEPs, light static + sweep on the built solids).
 5. **New in r2:** `exact.py build column` → gate `build_column_ok`:
-   - every part of `column.parts()` + `column.internals()` is in out/build_column.json (16: tier_1/2/3, **skirt** (new 12-16, z 262..281.6 under tier 1), front_panel, foot_bracket, C4_+Y, C4_-Y, crown, shroud_front, shroud_rear, estop_frame, estop_blank, mic_disc, led_rail_+Y, led_rail_-Y);
+   - every part of `column.parts()` + `column.internals()` is in out/build_column.json (17: tier_1/2/3, **skirt** (new 12-16, z 262..281.6 under tier 1), **estop_plate** (r3, 12-16 night: 1.0 face plate replacing the lift's yellow e-stop ring, user-approved; ctx.lift() drops estop_ring), front_panel, foot_bracket, C4_+Y, C4_-Y, crown, shroud_front, shroud_rear, estop_frame, estop_blank, mic_disc, led_rail_+Y, led_rail_-Y);
    - every row `ok` and `valid`; `skirt` is in column.parts();
    - every built part has a fresh `out/m_column_<part>.npz` (fitting.py silently falls back to a voxel model when a mesh is missing, so a missing mesh fails here). C4_+Y / C4_-Y are existing metal parts (Ext, no build fn): ok with no mesh, as before.
 6. **New in r2:** `exact.py check column` (boolean pairs on the column STEPs; light static + slide + sweep on the built solids, with the fresh base meshes as context).
@@ -105,3 +105,7 @@ apt-get update -qq && apt-get install -y -qq libgl1 libglu1-mesa libxrender1 lib
 ## Key source md5s (all also in MANIFEST.txt)
 - base.py 386339b7; column.py b04895ab; options.py d64e20c8; fitting.py 219a41c9; light.py f3735de9; print_files.py ee8f07b2; gaps.py 07627941; tools.py 7319bf4c;
 - exact.py ddb80e12; fea_base.py b469a103; draw.py 7c61eae2; col.py b550cadf; fea_core.py d69021c6.
+
+
+## r3 (12-16 night)
+- column.py d0a6f3a0: + estop_plate (Ext part, 1.0 mm, in the old ring's plane under the same nut). ctx.py dde58e82: the lift context no longer includes `estop_ring` (replaced). run.sh CP list + estop_plate. Nothing else changed.

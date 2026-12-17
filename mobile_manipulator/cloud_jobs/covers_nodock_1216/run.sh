@@ -25,7 +25,7 @@ BP="base_FL base_ML base_RL base_FR base_MR base_RR dome_L dome_R pc_cap well_tr
 for p in $BP; do rm -f out/m_base_$p.npz out/$p.step out/$p.stl renders/part_${p}_a.png renders/part_${p}_b.png; done
 rm -rf out/build_base.json out/check_base.json out/check_base.log out/fitting.json out/fitting.log out/fea_base.json out/print renders/base_*.png
 # same for the column (r2): every built column mesh / STEP / STL and the column build / check results go; only the 3 Onshape print masters (m_column_*_onshape.npz, from inputs/) stay
-CP="tier_1 tier_2 tier_3 skirt front_panel foot_bracket crown shroud_front shroud_rear estop_frame estop_blank mic_disc led_rail_+Y led_rail_-Y"
+CP="tier_1 tier_2 tier_3 skirt estop_plate front_panel foot_bracket crown shroud_front shroud_rear estop_frame estop_blank mic_disc led_rail_+Y led_rail_-Y"
 for f in out/m_column_*.npz; do case "$f" in *_onshape.npz) ;; *) rm -f "$f";; esac; done
 for p in $CP; do rm -f out/$p.step out/$p.stl; done; rm -f out/x_tube.step out/build_column.json out/check_column.json out/check_column.log
 # 2. variant + toolchain preflight
