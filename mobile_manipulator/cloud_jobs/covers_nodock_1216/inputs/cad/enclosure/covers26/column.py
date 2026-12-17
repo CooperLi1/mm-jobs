@@ -18,7 +18,7 @@ REC = dict(d=10.6, dep=2.5)                                          # head rece
 # +Y side: the chain cables and their ties ride with the carriage between the gusset and this wall, up to y 140 (ties 142.5 at x -38..-32): found 12-11, the electronics had been missing from the travel check
 THIN, YT, TIEG, ZCAB = (-62.0, 62.0), 142.3, (-42.0, -28.0, 144.0), 1212.0      # x range and inner y of the thin +Y wall; groove for the tie heads; cables end below ZCAB at the hard stop
 NEAR = (62.0, 91.0, 136.0)                                           # +Y x 62..91: cables to 134
-PADS = {1: {-74.0: 131.5, 82.0: 135.2}, -1: {-40.0: 131.5, 82.0: 131.5}} if OPT.SCREWS == 'all' else {1: {82.0: 135.2}, -1: {82.0: 131.5}}      # 12-16 night simplify: one screw per side per tier seam (x 82)      # seam screws: side -> x: inner |y| of the tongue pad. On +Y the rear one sits behind the cables, the front one is a flat M4x10 (its tip stays 2 clear)
+PADS = {1: {-74.0: 131.5, 82.0: 135.2}, -1: {-40.0: 131.5, 82.0: 131.5}} if OPT.TIERSCREWS == 'two' else {1: {82.0: 135.2}, -1: {82.0: 131.5}}      # 12-16 night simplify: one screw per side per tier seam (x 82)      # seam screws: side -> x: inner |y| of the tongue pad. On +Y the rear one sits behind the cables, the front one is a flat M4x10 (its tip stays 2 clear)
 LO = (131.5, 139.7); CSK = (1, 82.0)
 SMA_DHOLE = (6.6, 6.2)   # review 12-14: flat 6.0 -> 6.2 (std bulkhead flats ~5.8-5.97 + print undersize); file round if the BOOBRIE part has no flats                                                # Wi-Fi bulkhead D-hole on the +Y rail bracket: d, flat-to-far-edge (std panel hole 0.256 / 0.235 in + 0.1 for print)
 # +Y wall stiffening (12-12, FEA_NOTES_1212 'p1'; user gate 25 N touch to the gusset screw heads): inner face stepped in where the swept cables allow
@@ -80,6 +80,19 @@ def tier(i):
             cut.append(both(Cyl('y', (x, z), 110, 150, HOLE)) + Cyl('y', (x, z), CY + 3.1, 150, REC['d']) + Cyl('y', (x, z), 117.4, 150, REC['d']).mir())
         for y in LINK_Y: cut += [Cyl('x', (y - 0.9, LINK_Z), X0 - 1, X0 + T + 1, HOLE), Cyl('x', (y + 0.9, LINK_Z), X0 - 1, X0 + T + 1, HOLE), Box(X0 - 1, X0 + T + 1, y - 0.9, y + 0.9, LINK_Z - HOLE / 2, LINK_Z + HOLE / 2)]      # slots: the tier must not push on the camera shroud
     return w + usum(add) - usum(cut)
+
+
+def tier1_seat_tool():
+    """12-17 Onshape port only: what the 12-16 skirt change cuts from tier 1 (its seat for the skirt tongue, 45 deg above, and the 2 skirt screw holes + recesses).
+    The live Onshape tier_1 predates the skirt; the port builds this as a tool body and subtracts it (tier_1 old - tool == tier_1 new, checked)."""
+    z0, z1 = Z[0]; off = lambda d, a, b: rrect(X0 + d, X1 - d, HY - d, RR - d, max(RF - d, 0.0), a, b)
+    t = usum([Box(THIN[0] - 0.4, THIN[1] + 0.4, 140.0, TONGY[1] - 0.75 * k, z0 - 1, z0 + TONG + GAP + 0.75 * k) for k in range(4)])
+    t = t + usum([off(MID - 0.2, z0 - 1, z0 + TONG + GAP)] + [off(MID - 0.2 - 0.15 * k, z0 - 1, z0 + 0.15 * (5 - k)) for k in range(1, 5)] + [off(MID - 0.2 + 0.75 * k, z0, z0 + TONG + GAP + 0.75 * k) for k in range(1, 14)])
+    for q, x in [(q, x) for q in SKIRT_PADS for x in SKIRT_PADS[q]]:
+        sd = (lambda n: n) if q > 0 else (lambda n: n.mir())
+        t = t + sd(Cyl('y', (x, z0 + 7.5), HY - MID - 1, HY + OUTY[2] + 1, HOLE) + Cyl('y', (x, z0 + 7.5), HY - REC['dep'], HY + OUTY[2] + 1, REC['d']))
+    pads = usum(both(Prism([(144.5, z - 9), (142.5, z - 9), (142.5, z + 9), (144.5, z + 11.3)], 'x', EAR_X - 10, EAR_X + 10)) for z in EAR_Z)      # tier() adds the ear pads after the seat cut
+    return (t - pads) & Box(X0 - 2, X1 + 2, -HY - 2, HY + 2, z0 - 0.5, z0 + 40.0)      # trimmed to tier 1's foot (the 45 deg steps stop inside the wall)
 
 
 def skirt():
@@ -187,7 +200,8 @@ def estop_frame():
     w = w - Box(-117.0, -112.0, 39.3, 100.7, 1258.0, 1280.0)      # room to lower it past the lift's e-stop bracket (review 2)
     w = w + Box(-104.6, -98.4, 26.0, 113.0, 1231.0, 1251.4)
     w = w - Box(-64.1, -58.0, 31.0, 37.2, 1249.0, 1343.0) - Box(-64.1, -58.0, 107.8, 114.0, 1249.0, 1343.0)      # the crown's corner radii; 12-13 gaps.py: notches 1.0 bigger, the crown lowers past the frame: 0.19 -> 0.54 (sliding fit >= 0.5), crown untouched
-    return w - usum(Cyl('x', (y, LINK_Z), -106, -97, PILOT) for y in LINK_Y) - usum(Cyl('x', (y, z), -117.0, -105.0, PILOT) for y, z in BLANK_SCREWS)
+    w = w - usum(Cyl('x', (y, LINK_Z), -106, -97, PILOT) for y in LINK_Y)
+    return w - usum(Cyl('x', (y, z), -117.0, -105.0, PILOT) for y, z in BLANK_SCREWS) if OPT.SPLASH == 'full' else w      # 12-17: no blank -> no pilots
 
 
 EAR_PAD_Y = 142.5      # tier_1 ear pad face (12-13 gaps.py: 0.5 off the foot bracket ear at 142.0); fea_joint / fea_tube tie here
@@ -310,6 +324,7 @@ def internals():
 
 def parts():
     P = {f'tier_{i + 1}': dict(s=tier(i), mat='PETG white', bed='standing') for i in range(3)}
+    if os.environ.get('COVERS_PORT_TOOL') == '1': P['tier1_seat_tool'] = dict(s=tier1_seat_tool(), mat='tool', bed='-')      # 12-17: Onshape port helper only
     P['skirt'] = dict(s=skirt(), mat='PETG white', bed='flat, tongue up')      # 12-16
     P['front_panel'] = dict(s=panel(), mat='5052 .187 powder coat dark charcoal satin', bed=None)
     P['foot_bracket'] = dict(s=foot(), mat='5052 .187 powder coat dark charcoal satin', bed=None)
@@ -318,7 +333,7 @@ def parts():
     P['shroud_front'] = dict(s=Ext(lambda: _col().shroud('top').cut(Box(XP - 0.4, X1 + 0.5, -90.0, 90.0, 1230.0, ZT + 0.4).cq()), _mesh('C2f')), mat='PETG black', bed='as today')
     P['shroud_rear'] = dict(s=Ext(lambda: _bores(_col().shroud('rear').union(_col().rear_plug()), 'rear'), _mesh('C2r')), mat='PETG black', bed='as today')
     P['estop_frame'] = dict(s=estop_frame(), mat='PETG black', bed='cheek down, with support')
-    P['estop_blank'] = dict(s=estop_blank(), mat='PETG black', bed='flat')
+    if OPT.SPLASH == 'full': P['estop_blank'] = dict(s=estop_blank(), mat='PETG black', bed='flat')      # 12-17: F8 dropped by default (rear opening, rain / side splash only)
     P['estop_plate'] = dict(s=estop_plate(), mat='PETG black (body scheme later)', bed='flat')      # 12-16 night: replaces the lift's yellow e-stop ring (user-approved)
     P['mic_disc'] = dict(s=mic_disc(), qty=4, mat='PETG white', bed='flat, step up')      # 4 identical; modelled once at port (+33, +33)
     if OPT.SHROUDS == 'in_crown':
@@ -344,7 +359,7 @@ def screws():
         for x in (-8.0, 48.0): add(f'LED rail base {x:g} {q:+d}', 'led_rail > C4 tap', 'M3x12 existing', (x, q * 115.1, 1275.5), (0, -q, 0))
     for z in (1288.0, 1318.0): add(f'Wi-Fi bracket {z:g}', 'led_rail_+Y > C4 tap', 'M4x10 existing', (28.0, 114.6, z), (0, -1, 0))
     for y in LINK_Y: add(f'shroud link y {y:g}', 'tier_3 > estop_frame', 'M4x10', (X0, y, LINK_Z), (1, 0, 0))
-    for y, z in BLANK_SCREWS: add(f'e-stop blank y {y:g}', 'estop_blank > estop_frame cheek', 'M4x10', (ESTOP_BLANK[0], y, z), (1, 0, 0))
+    for y, z in (BLANK_SCREWS if OPT.SPLASH == 'full' else ()): add(f'e-stop blank y {y:g}', 'estop_blank > estop_frame cheek', 'M4x10', (ESTOP_BLANK[0], y, z), (1, 0, 0))
     import cams
     for n, p, d in cams.screws(): add(n, 'shroud > camera board > standoff on the lift strip', 'M2x8 existing', p, d)
     return R

@@ -31,7 +31,7 @@ def off_bond(p, t, vid, r=6.0):
     d, _ = cKDTree(p[:, sh].T).query(p[:, t].mean(1).T); return d > r
 SIDES = [('', ['base_FL', 'base_ML', 'base_RL'], 1), ('-Y ', ['base_FR', 'base_MR', 'base_RR'], -1)]      # 12-13: both sides; +Y keys unchanged, -Y keys prefixed '-Y ' (same loads mirrored)
 SIDES = [S_ for S_ in SIDES if all(os.path.exists(os.path.join(H, 'out', PRE + k + '.step')) for k in S_[1]) or print('SKIP side', S_[0] or '+Y', ': no', PRE + S_[1][0] + '.step', flush=True)]
-SEAM = [s for s in B.screws() if s[0].startswith('side seam') and s[3][1] > 0]; assert len(SEAM) == 4, SEAM      # +Y half only (FL, ML, RL)
+SEAM = [s for s in B.screws() if s[0].startswith('side seam') and s[3][1] > 0]; assert len(SEAM) == 2 * len(B.SIDE_ZZ), SEAM      # +Y half only (FL, ML, RL): front + rear seam, one screw per SIDE_ZZ height (12-17: 1 with OPT.SCREWS fewer, 2 with all)
 W = 2 ** .5; D_ = (1 / W, 1 / W, 0); E_ = (-1 / W, 1 / W, 0)      # 45 deg corner faces, plan offset 426: nothing stands behind them, so they count
 CASE = [('front corner, low', (341.2, 261.2, 60), D_, (-35.36, -35.36, 0)), ('rear corner, low', (-341.2, 261.2, 60), E_, (35.36, -35.36, 0)),
         ('side, middle', (0, 322.5, 190), Y, (0, -50, 0)), ('side above the shoe window', (-60, 322.5, 112), Y, (0, -50, 0)), ('side hem, middle shell', (100, 322.5, 45), Y, (0, -50, 0)), ('side hem, front shell', (230, 322.5, 45), Y, (0, -50, 0)),

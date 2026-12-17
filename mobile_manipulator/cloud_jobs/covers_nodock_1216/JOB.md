@@ -116,3 +116,14 @@ apt-get update -qq && apt-get install -y -qq libgl1 libglu1-mesa libxrender1 lib
 - Simplify (user "can u also simplify cover geometry", main approved items 1-3), options.py defaults HOOD=merged, SCREWS=fewer: CB1 hood printed onto base_RR (base parts 11 -> 10, no hood screws); one M4 per base side seam (z 226); one M4 per side per tier seam (x 82).
 - New gate fea_joint_ok: x_export.py + fea_joint.py with one seam screw (gating: every 'near the front edge' case touches at >= 25 N, bracket <= 128 MPa) and with two (fea_joint_all.json, info). 12-13 baseline: 29.7 / 27.2 N.
 - Expected: build_base 10 parts (no cb1_hood), build_column 17 incl. estop_plate ok, fitting 'OTHER hits' 0 apart from the base_ML/base_RL, base_MR/base_RR seam laps (as r3).
+
+## r5 (12-17)
+- Same as r4, plus options.py SPLASH=spill (default). User 12-16 late: "dont need to worry abt rain, but maybe spill" (main: keep spill features from the tray and the top, drop rain / side-splash-only ones).
+- Dropped: the CB1 hood (F5, incl. the r4 merge into base_RR) and the e-stop blank (F8), plus its 2 pilots in the e-stop frame. Base 10 parts, column 14; screws base 30, column 40 (local).
+- Kept (spill paths from the tray and the top, or dust too): F1 base louvers, F2 well tray pan / dams, F3 deck shingle + PC dam, F7 crown louvers + mic drip rings, F10 lid skirts + lead grommets, F11 mast rim + boot, F12 lid lap ring, F13 carriage exhaust louvers, lid drip lip under the tray notch.
+- Expected: build_base 10 (no cb1_hood), build_column without estop_blank, fitting / fea gates as r4.
+- r4 (run 50011048997) read: everything passed except fea_joint_ok and fea_base.
+  - fea_joint: the r4 gate modelled all-sparse tiers (E x 0.6 everywhere), not the 12-13 baseline method, which puts the 100 % infill zone at E x 1.0 via fea_zone.py. On that sparse model even 2 screws give 20.6 / 17.4 N, matching DESIGN_NOTES' "18-21 N with 15 % infill". 1 screw is ~20 % softer (16.4 / 13.8 N), which predicts ~22 N on the printed model, below 25.
+  - Decision: tier seams keep 2 M4 per side (options TIERSCREWS two; Onshape already has them). The r5 gate runs the printed-zone model (FJ_TIER=x_tierA2_r FJ_ZONE=x_tierA2_z), with the all-sparse run kept as info.
+  - fea_base asserted 4 +Y side-seam screws; it now expects 2 x len(SIDE_ZZ) (base side seams: 1 M4 each, OPT.SCREWS fewer). fea_cases / fea_limits now get their input.
+- Expected r5: fea_joint_ok near-front cases at >= 25 N (about 29.7 / 27.2 as 12-13 unless the 12-16 skirt seat changed tier 1), fea_base 28/28 with 1 side-seam screw, base 10 parts, column 14.

@@ -306,7 +306,8 @@ def parts():
     if OPT.STRIPS == 'none': P = {k: v for k, v in P.items() if not k.startswith('strip')}
     if OPT.TRAY == 'separate':
         P['well_tray'] = dict(s=tray(), mat='PETG white', bed='on its side')
-    if OPT.HOOD == 'separate': P['cb1_hood'] = dict(s=cb1_hood(), mat='PETG white', bed='flange down')
+    if OPT.SPLASH != 'full': pass      # 12-17 (user: rain is not a worry, spills are): no CB1 hood; the breaker window faces back on a vertical wall, away from the tray / top spill paths
+    elif OPT.HOOD == 'separate': P['cb1_hood'] = dict(s=cb1_hood(), mat='PETG white', bed='flange down')
     else: P['base_RR'] = dict(P['base_RR'], s=P['base_RR']['s'] + cb1_hood(merged=True))      # 12-16 night simplify (main item 1): hood printed onto the rear right shell
     return P
 def screws():
@@ -323,7 +324,7 @@ def screws():
         for x, y, zt in TABS if OPT.TRAY == 'separate' else []: add(f'tray {x:g},{q*y:g}', 'tray > base_F', 'M4x10', (x, q * y, zt), (0, 0, -1))
         for y in STRIP_Y if OPT.STRIPS == 'separate' else []: add(f'strip {q*y:g}', 'strip > base_F', 'M4x12', (406.1, q * y, STRIP_Z), (-1, 0, 0))
     for x, y in CAP_SCREWS: add(f'PC cap {x:g},{y:g}', 'pc_cap > base_' + ('M' if x > -XS else 'R'), 'M4x10', (x, y, DECK + CAP_SEAL + 2.5), (0, 0, -1))
-    for y, z in CB1_SCREWS if OPT.HOOD == 'separate' else (): add(f'CB1 hood {y:g}', 'cb1_hood > base_RR', 'M4x10', (CB1_HOOD[0], y, z), (1, 0, 0))
+    for y, z in CB1_SCREWS if OPT.HOOD == 'separate' and OPT.SPLASH == 'full' else (): add(f'CB1 hood {y:g}', 'cb1_hood > base_RR', 'M4x10', (CB1_HOOD[0], y, z), (1, 0, 0))
     add('front centre seam', 'base_FR > base_FL lap', 'M4x10', (402.5, -4.5, FRONT_Z), (-1, 0, 0)); add('rear centre seam', 'base_RR > base_RL lap', 'M4x10', (-402.5, -4.5, REAR_Z), (1, 0, 0))
     # Codex V04 12-13: both join heads face inside dome_L (driver line meets the dome_L wall at y 142.5..147.75 / 183.5..188.75): driven on the BENCH, domes upside down
     add('dome roof joint (bench)', 'dome_L > dome_R', 'M4x12', (-285.0, 6.0, 502.5), (0, -1, 0)); add('dome front joint (bench)', 'dome_L > dome_R', 'M4x12', (-155.5, 6.0, 312.5), (0, -1, 0)); return R

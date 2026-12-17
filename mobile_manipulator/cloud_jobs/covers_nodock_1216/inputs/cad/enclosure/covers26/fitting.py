@@ -142,7 +142,7 @@ def build(r):
     r.fit(['led_rail_+Y'], 385.0, RAIL, skip=('coax', 'SMA plug')); r.fit(['led_rail_-Y'], 385.0, RAIL)      # the 2 coax plugs go on after the rail
     r.fit(['front_panel'], 385.0, PANEL)
     r.fit([], 385.0, DOWN, ride=(MAST,), skip=('hw_carriage_heads', 'hw_carriage_shanks')); r.off_bodies -= {MAST}      # 4 M8; the panel path goes through its place
-    r.fit(['estop_frame'], 385.0, SHR); r.fit(['estop_blank'], 385.0, BACK)      # F8: blank over the frame's rear cut-out, from behind
+    r.fit(['estop_frame'], 385.0, SHR); (r.fit(['estop_blank'], 385.0, BACK) if 'estop_blank' in r.PP else None)      # F8: blank over the frame's rear cut-out, from behind
     r.fit(['shroud_front', 'shroud_rear'], 385.0, DOWN, ride=CAMS, skip=('hw_fixed_heads',)); r.off_bodies -= set(CAMS)      # one unit made on the bench: strip, 2 cameras, 2 shrouds (6 M2); 4 M4 into the cap
     r.off_bodies -= {CI}      # crown internals go in after the camera unit: the bracket strip lies under the mic board (LESSONS A33)
     r.fit([f'mic_disc {i + 1}' for i in range(len(C.MIC_PORTS))], 385.0, [(0, 0, 40), (0, 0, 0)])      # laid on their foam rings (vent up) before the crown (README)
