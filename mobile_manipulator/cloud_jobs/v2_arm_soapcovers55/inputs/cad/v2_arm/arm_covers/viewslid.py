@@ -1,0 +1,116 @@
+"""Job 52 pictures (views50.py of job 50 + frame fit for the whole-arm pose pictures and the single parts; no CV4_top: the wrist has 4 parts from rev 14), with plain VTK (no render package needed): the arm with every cover STEP of <src> on its link, at home / park / reach,
+close-ups per link group, and each part alone. Also writes two meshes for local pictures later: covers_home.stl and arm_home.stl.
+The fit code is NEW in job 52 and never ran (the rest ran in job 50): crashes here may be fixed freely; this script builds no cover and gates nothing.
+Run: xvfb-run -a python3 -u views52.py <src out/soap> <dst folder>   (must sit in cad/v2_arm/arm_covers, like soap_all.py)"""
+import os, sys, time
+import numpy as np
+import vtk
+HERE = os.path.dirname(os.path.abspath(__file__)); src, dst = sys.argv[1], sys.argv[2]; os.makedirs(dst, exist_ok=True)
+ARM = os.path.normpath(os.path.join(HERE, '..', '..', 'v2_arm_r14', 'arm_v2b.py')); LOOPS = os.path.join(os.path.dirname(ARM), 'out_loops')
+ALT_LT = os.path.normpath(os.path.join(HERE, '..', '..', 'assembly', 'onshape_param', 'armv2p', 'ref', 'loops_fbfa5453', 'LT_L.step'))
+os.environ['LIB'] = '1'; g = {'__file__': ARM, '__name__': 'arm_lib'}; t0 = time.time()
+try: exec(compile(open(ARM).read(), ARM, 'exec'), g)
+except SystemExit: pass
+cq = g['cq']; P = g['P']; posed_one = g['posed_one']; GRIP_REAL = g['GRIP_REAL']
+print('arm loaded', round(time.time() - t0), 's', flush=True)
+COVERS = dict(CV1_hub=1, CV1_front=1, CV1_rear=1, CV1_cheek=1, CV2_in=2, CV2_out=2, CV2_knuckle=2, CV3_in=3, CV3_out=3, CV3_lid=3, CV4_in=4, CV4_out=4, CV5_L=5, CV5_R=5)
+GROUPS = dict(shoulder=('CV1_hub', 'CV1_front', 'CV1_rear', 'CV1_cheek'), upperarm=('CV2_in', 'CV2_out', 'CV2_knuckle'), forearm=('CV3_in', 'CV3_out'),
+              wrist=('CV3_lid', 'CV4_in', 'CV4_out', 'CV5_L', 'CV5_R'))
+COL = dict(screw=(0.25, 0.25, 0.27), bracket=(0.55, 0.57, 0.6), motor=(0.16, 0.16, 0.18), rotor=(0.35, 0.35, 0.38), proxy=(0.62, 0.66, 0.72),
+           bought=(0.8, 0.62, 0.35), spring=(0.55, 0.62, 0.2), print=(0.22, 0.22, 0.24))
+WHITE = (0.95, 0.95, 0.93); LOOPC = (0.85, 0.3, 0.25)
+imp = lambda p: cq.importers.importStep(p).val()
+cv = {}
+for nm, li in COVERS.items():
+    p = os.path.join(src, nm + '.step')
+    if os.path.exists(p): cv[nm] = (imp(p), li)
+    else: print('MISSING', nm, flush=True)
+EXTRA = []
+for f, li in ((ALT_LT if os.path.exists(ALT_LT) else os.path.join(LOOPS, 'LT_L.step'), 0), (os.path.join(LOOPS, 'LD_L.step'), 1)):
+    if os.path.exists(f): EXTRA.append((imp(f), li))
+def poly(shape, tol=0.3):
+    vs, ts = shape.tessellate(tol)
+    pts = vtk.vtkPoints(); pts.SetNumberOfPoints(len(vs))
+    for i, v in enumerate(vs): pts.SetPoint(i, v.x, v.y, v.z)
+    cells = vtk.vtkCellArray()
+    for a, b, c in ts:
+        cells.InsertNextCell(3); cells.InsertCellPoint(a); cells.InsertCellPoint(b); cells.InsertCellPoint(c)
+    pd = vtk.vtkPolyData(); pd.SetPoints(pts); pd.SetPolys(cells); return pd
+def metal_items(q):
+    it = []
+    for k, (s_, li, kind) in P.items():
+        if k == 'GRIP' or kind == 'capenv' or k.startswith('h_CVsk'): continue
+        try: it.append((poly(posed_one(s_, li, q)), COL.get(kind, COL['bracket'])))
+        except Exception as e: print('skip', k, repr(e), flush=True)
+    try: it.append((poly(posed_one(GRIP_REAL, 6, q), 0.5), COL['proxy']))
+    except Exception as e: print('skip gripper', repr(e), flush=True)
+    for s_, li in EXTRA: it.append((poly(posed_one(s_, li, q)), LOOPC))
+    return it
+def cover_items(q, names=None, tol=0.1): return [(poly(posed_one(s_, li, q), tol), WHITE) for nm, (s_, li) in cv.items() if names is None or nm in names]
+def scene(items, size=(1800, 1200)):
+    ren = vtk.vtkRenderer(); ren.SetBackground(1, 1, 1)
+    for pd, col in items:
+        nrm = vtk.vtkPolyDataNormals(); nrm.SetInputData(pd); nrm.SetFeatureAngle(40.0); nrm.SplittingOn(); nrm.ConsistencyOn()
+        mp = vtk.vtkPolyDataMapper(); mp.SetInputConnection(nrm.GetOutputPort()); mp.ScalarVisibilityOff()
+        ac = vtk.vtkActor(); ac.SetMapper(mp); pr = ac.GetProperty(); pr.SetColor(*col); pr.SetAmbient(0.25); pr.SetDiffuse(0.75); pr.SetSpecular(0.05)
+        ren.AddActor(ac)
+    w = vtk.vtkRenderWindow(); w.SetOffScreenRendering(1); w.SetSize(*size); w.AddRenderer(ren); return ren, w
+def shot(sc, d, path, focal, scale):
+    ren, w = sc; cam = ren.GetActiveCamera(); cam.ParallelProjectionOn(); f = np.array(focal, float); d = np.asarray(d, float); d = d / np.linalg.norm(d)
+    cam.SetFocalPoint(*f); cam.SetPosition(*(f + 3000.0 * d)); cam.SetViewUp(0, 0, 1); cam.SetParallelScale(float(scale)); ren.ResetCameraClippingRange()
+    ren.RemoveAllLights(); lt = vtk.vtkLight(); lt.SetLightTypeToCameraLight(); lt.SetPosition(0.3, 0.6, 1.0); ren.AddLight(lt)
+    w.Render(); wi = vtk.vtkWindowToImageFilter(); wi.SetInput(w); wi.ReadFrontBufferOff(); wi.Update()
+    wr = vtk.vtkPNGWriter(); wr.SetFileName(path); wr.SetInputConnection(wi.GetOutputPort()); wr.Write(); print('wrote', os.path.basename(path), flush=True)
+def bounds(items):
+    b = np.array([pd.GetBounds() for pd, _ in items]); lo = np.array([b[:, 0].min(), b[:, 2].min(), b[:, 4].min()]); hi = np.array([b[:, 1].max(), b[:, 3].max(), b[:, 5].max()])
+    return (lo + hi) / 2.0, float(np.linalg.norm(hi - lo))
+def fit(items, d, size=(1800, 1200), margin=1.08):
+    """parallel scale (half the picture height) that holds every item's bounding box for view direction d, and the box centre: nothing is cropped"""
+    b = np.array([pd.GetBounds() for pd, _ in items]); lo = np.array([b[:, 0].min(), b[:, 2].min(), b[:, 4].min()]); hi = np.array([b[:, 1].max(), b[:, 3].max(), b[:, 5].max()])
+    d = np.asarray(d, float); d = d / np.linalg.norm(d); up = np.array([0.0, 0.0, 1.0]); rt = np.cross(up, d); rt = rt / np.linalg.norm(rt); up2 = np.cross(d, rt)
+    C = np.array([[x, y, z] for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]) - (lo + hi) / 2.0
+    return (lo + hi) / 2.0, float(max(np.abs(C @ up2).max(), np.abs(C @ rt).max() * size[1] / size[0]) * margin)
+def write_stl(items, path):
+    ap = vtk.vtkAppendPolyData()
+    for pd, _ in items: ap.AddInputData(pd)
+    ap.Update(); wr = vtk.vtkSTLWriter(); wr.SetFileTypeToBinary(); wr.SetFileName(path); wr.SetInputData(ap.GetOutput()); wr.Write()
+    print('wrote', os.path.basename(path), os.path.getsize(path), 'bytes', flush=True)
+def step(name, fn):
+    try: fn(); print('STEP ok', name, round(time.time() - t0), 's', flush=True)
+    except Exception:
+        import traceback; traceback.print_exc(); print('STEP FAILED', name, flush=True)
+VIEWS = (('iso_front', (1, -1.3, 0.8)), ('iso_out', (0.9, 1.3, 0.7)), ('side_in', (0.001, -1, 0.001)), ('side_out', (0.001, 1, 0.001)), ('top', (0.001, -0.001, 1)),
+         ('below', (0.4, -0.6, -1)), ('iso_rear', (-1, -1.2, 0.7)), ('iso_rear_out', (-1, 1.2, 0.7)))
+HOME = {}
+def s_home():
+    met = metal_items(HOME); cov = cover_items(HOME)
+    write_stl(cov, os.path.join(dst, 'covers_home.stl')); write_stl(met, os.path.join(dst, 'arm_home.stl'))
+    c, dg = bounds(met + cov); sc = scene(met + cov)
+    for vn, d in VIEWS: shot(sc, d, os.path.join(dst, f'ALL_home_{vn}.png'), c, dg * 0.36)
+    sc = scene(met)
+    for vn, d in VIEWS[:2]: shot(sc, d, os.path.join(dst, f'ALL_home_bare_{vn}.png'), c, dg * 0.36)
+    sc = scene(cov)
+    for vn, d in VIEWS[:4]: shot(sc, d, os.path.join(dst, f'ALL_home_coversonly_{vn}.png'), c, dg * 0.36)
+    sc = scene(met + cov, (2000, 1500))                             # close-ups, same scene, camera on each link group's covers
+    for gn, names in GROUPS.items():
+        its = cover_items(HOME, names, 0.5)
+        if not its: continue
+        cg, dgg = bounds(its)
+        for vn, d in VIEWS: shot(sc, d, os.path.join(dst, f'CLOSE_{gn}_{vn}.png'), cg, dgg * 0.42)
+def s_pose(tag, q, nv):
+    def f():
+        its = metal_items(q) + cover_items(q); sc = scene(its)
+        for vn, d in VIEWS[:nv]: c, ps = fit(its, d); shot(sc, d, os.path.join(dst, f'ALL_{tag}_{vn}.png'), c, ps)
+    return f
+def s_alone():
+    for nm, (s_, li) in cv.items():
+        its = [(poly(s_, 0.05), WHITE)]; sc = scene(its, (1400, 1000))
+        for vn, d in (('a', (1, -1.3, 0.8)), ('b', (-1, 1.3, 0.8)), ('c', (0.6, 1.0, -0.9)), ('d', (-0.6, -1.0, -0.9))):
+            c, ps = fit(its, d, (1400, 1000)); shot(sc, d, os.path.join(dst, f'PART_{nm}_{vn}.png'), c, ps)
+step('home', s_home)
+step('park', s_pose('park', {2: 186, 3: -181.5, 4: 85}, 4))
+step('reach', s_pose('reach', {2: 60, 3: -80, 4: 20, 5: 30}, 4))
+step('wrist_bent', s_pose('wristbent', {4: -60, 5: 45, 6: 90}, 4))
+step('wrist_yaw', s_pose('wristyaw', {5: -75}, 4))
+step('alone', s_alone)
+print('VIEWS52 done', len([f for f in os.listdir(dst) if f.endswith('.png')]), 'png', round(time.time() - t0), 's', flush=True)
