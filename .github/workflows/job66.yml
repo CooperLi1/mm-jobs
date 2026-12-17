@@ -1,0 +1,40 @@
+name: job66-forearm-band-rev13
+on:
+  workflow_dispatch:
+    inputs:
+      mmjobs_ref:
+        description: mm-jobs commit
+        default: 9ef63ff
+jobs:
+  wrist:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [H]
+    runs-on: ubuntu-latest
+    timeout-minutes: 140
+    steps:
+      - uses: actions/checkout@v4
+      - name: get job bundle
+        run: |
+          git clone -q https://github.com/CooperLi1/mm-jobs.git mmjobs
+          git -C mmjobs checkout -q ${{ inputs.mmjobs_ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libgl1 libglu1-mesa libxrender1 libxcursor1 libxft2 libxinerama1 libxi6 libxkbcommon0 xvfb >/dev/null
+          python3 -m pip install -q "cadquery==2.8.0" numpy scipy
+      - name: run part
+        run: PART=${{ matrix.part }} bash jobs/run66.sh
+      - name: summary
+        if: always()
+        run: cat out/SUMMARY.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: covers66${{ matrix.part }}
+          path: out
+          retention-days: 7
