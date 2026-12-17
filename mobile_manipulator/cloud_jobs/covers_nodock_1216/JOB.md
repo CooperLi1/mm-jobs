@@ -1,9 +1,13 @@
-# Cloud job covers_nodock_1216 r7 (self-contained): rebuild and check the covers26 BASE and COLUMN covers, robot #1 "no dock" variant
+# Cloud job covers_nodock_1216 r7b (self-contained): rebuild and check the covers26 BASE and COLUMN covers, robot #1 "no dock" variant
 
 **Owner:** covers session, for main. Date: 2026-12-16 evening (r2 late evening: column folded in, so main runs ONE job).
 - Runs from a clone of the job repo: the clone root holds `mobile_manipulator/cloud_jobs/covers_nodock_1216/`. No other mirror content is needed.
 - **Self-contained:** everything the steps read is in `inputs/`: 365 files (384 on disk, because 5 files are split into 9 MB parts), 217 MB. No file on disk is over 9 MB. MANIFEST.txt lists every file's md5 (for a split file, the md5 of the joined file); run.sh checks all of them before anything runs.
 - Change no design sources. Write only under `mobile_manipulator/` of the clone. Outputs go to this folder's `out/`.
+
+## r7b (2026-12-17): one fix after r7
+- r7 fitting (run 50125231789) had 2 new OTHER hits: base_ML / base_FL in fit and in service. The lowered deck flap kept its bottom 0.5 over the front shell's post-collar island at (165, 200); the clearance holes started 1 below the deck top. Both sides had it (6.7 mm3 each).
+- `base.py` deck_flap: the 2 holes now start below the lowered flap. Local exact check: base_ML/FL and base_MR/FR intersections are empty. Expect fitting OTHER hits back to r6's 4.
 
 ## r7 (2026-12-17, covers session): smoothing (user "1-3 is fine") + e-stop blank kept
 Same command, steps and gates as r6. Source changes (4 files, md5s in MANIFEST.txt):

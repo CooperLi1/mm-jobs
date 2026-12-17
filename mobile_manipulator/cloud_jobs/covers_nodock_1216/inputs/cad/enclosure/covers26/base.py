@@ -157,7 +157,7 @@ def deck_flap(side):
     y0 = (193.0 if side > 0 else 288.0) + FLAP_GAP; yf = WO + FLAP_GAP      # 12-13: inner ends 0.5 short of the deck recess end (base.shell)
     L = [Box(150.5, 157.5, yf, FLAP_Y1, DECK, DECK + FLAP_T), Box(150.5, 151.5, yf, FLAP_Y1, DECK - 0.5, DECK), Box(-157.5, -150.5, y0, FLAP_Y1, DECK, DECK + FLAP_T), Box(-151.5, -150.5, y0, FLAP_Y1, DECK - 0.5, DECK)]
     if OPT.SMOOTH == 'r7': L = [Box(150.5, 157.5, yf, FLAP_Y1, DECK - FLAP_T, DECK), Box(-157.5, -150.5, y0, FLAP_Y1, DECK - FLAP_T, DECK)]      # r7 (user 12-17 item 3): flush, in a 2.0 rebate in the neighbour's deck (FLUSH)      # starts 2.25 inboard on the M deck and keys 0.5 down into it: one solid (a face contact built 3 solids, 12-12)
-    return usum(L) - Cyl('z', (165.0, 200.0), DECK - 1, DECK + 5, 13.6 + 6.0) - Cyl('z', (-145.0, 278.0), DECK - 1, DECK + 5, M8['bore'] + 6.0)
+    return usum(L) - Cyl('z', (165.0, 200.0), DECK - FLAP_T - 1, DECK + 5, 13.6 + 6.0) - Cyl('z', (-145.0, 278.0), DECK - FLAP_T - 1, DECK + 5, M8['bore'] + 6.0)      # r7b: holes from below the lowered flap (r7 left its bottom 0.5 over the front shell's collar island)
 def shell(seg, side, raw=False):
     """one base shell, modelled on the +y side (side = -1: right-hand vents / reliefs) and mirrored at the end"""
     x0, x1 = {'F': (XS + G, 500.0), 'M': (-XS + G, XS - G), 'R': (-500.0, -XS - G)}[seg]; clip = clip_x(seg); inner, over, cut = [], [], []
