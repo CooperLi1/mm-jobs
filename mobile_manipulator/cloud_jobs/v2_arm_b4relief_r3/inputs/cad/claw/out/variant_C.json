@@ -1,0 +1,3534 @@
+{
+ "rev": "5d",
+ "actuator": "RS05",
+ "guide": "MGN12H",
+ "camera_board": "elp_fhd01m",
+ "gearing": "printed PA12-CF, module 2, 14T x=+0.4, face 14; pinion + hub one print on a laser steel disc",
+ "limit_torque_Nm_required": 3.5,
+ "grip_force_rated_limit_N": [
+  57.1,
+  125.0
+ ],
+ "pad_centre_z": 127.9,
+ "open": {
+  "bbox_min": [
+   -76.5,
+   -50.8,
+   -2.84
+  ],
+  "bbox_max": [
+   76.5,
+   119.15,
+   169.4
+  ],
+  "mass_g": 1246.7,
+  "cg": [
+   0.08,
+   8.61,
+   62.49
+  ],
+  "swept_radius": [
+   122.3,
+   "cam_bracket"
+  ],
+  "parts": [
+   [
+    "h1",
+    5.3,
+    [
+     0.0,
+     0.0,
+     1.6
+    ]
+   ],
+   [
+    "h2",
+    23.3,
+    [
+     0.0,
+     -2.9,
+     4.8
+    ]
+   ],
+   [
+    "plate",
+    79.8,
+    [
+     -0.0,
+     0.0,
+     58.0
+    ]
+   ],
+   [
+    "housing_px",
+    20.1,
+    [
+     26.0,
+     -1.9,
+     43.2
+    ]
+   ],
+   [
+    "housing_nx",
+    20.3,
+    [
+     -25.9,
+     -1.5,
+     43.2
+    ]
+   ],
+   [
+    "cam_cover",
+    23.4,
+    [
+     0.0,
+     91.1,
+     62.4
+    ]
+   ],
+   [
+    "cam_window",
+    0.6,
+    [
+     0.0,
+     79.3,
+     78.8
+    ]
+   ],
+   [
+    "cam_cap",
+    5.4,
+    [
+     17.5,
+     96.1,
+     41.1
+    ]
+   ],
+   [
+    "cap_grommet",
+    0.3,
+    [
+     8.5,
+     90.0,
+     36.5
+    ]
+   ],
+   [
+    "cap_nut",
+    0.6,
+    [
+     25.5,
+     108.4,
+     44.2
+    ]
+   ],
+   [
+    "motor",
+    191.0,
+    [
+     0.0,
+     -0.2,
+     34.3
+    ]
+   ],
+   [
+    "plug",
+    6.0,
+    [
+     -1.5,
+     25.4,
+     18.7
+    ]
+   ],
+   [
+    "camera",
+    20.0,
+    [
+     0.2,
+     91.5,
+     60.5
+    ]
+   ],
+   [
+    "cam_lead",
+    7.0,
+    [
+     7.7,
+     50.6,
+     29.7
+    ]
+   ],
+   [
+    "cam_bracket",
+    78.2,
+    [
+     -0.7,
+     67.0,
+     45.8
+    ]
+   ],
+   [
+    "tie",
+    0.3,
+    [
+     -0.0,
+     56.9,
+     39.7
+    ]
+   ],
+   [
+    "cam_so0",
+    0.9,
+    [
+     -16.9,
+     111.1,
+     62.7
+    ]
+   ],
+   [
+    "scrc01_pan2x6",
+    0.3,
+    [
+     -16.9,
+     108.7,
+     66.1
+    ]
+   ],
+   [
+    "scrc02_pan2x6",
+    0.3,
+    [
+     -16.9,
+     115.0,
+     57.2
+    ]
+   ],
+   [
+    "cam_so3",
+    0.9,
+    [
+     16.9,
+     111.1,
+     62.7
+    ]
+   ],
+   [
+    "scrc04_pan2x6",
+    0.3,
+    [
+     16.9,
+     108.7,
+     66.1
+    ]
+   ],
+   [
+    "scrc05_pan2x6",
+    0.3,
+    [
+     16.9,
+     115.0,
+     57.2
+    ]
+   ],
+   [
+    "cam_so6",
+    0.9,
+    [
+     -16.9,
+     83.5,
+     43.3
+    ]
+   ],
+   [
+    "scrc07_pan2x6",
+    0.3,
+    [
+     -16.9,
+     81.1,
+     46.8
+    ]
+   ],
+   [
+    "scrc08_pan2x6",
+    0.3,
+    [
+     -16.9,
+     87.3,
+     37.9
+    ]
+   ],
+   [
+    "rail_a",
+    65.0,
+    [
+     0.0,
+     33.5,
+     63.5
+    ]
+   ],
+   [
+    "rail_b",
+    65.0,
+    [
+     0.0,
+     -33.5,
+     63.5
+    ]
+   ],
+   [
+    "standoff0",
+    3.1,
+    [
+     26.5,
+     6.4,
+     31.4
+    ]
+   ],
+   [
+    "standoff1",
+    3.1,
+    [
+     -26.5,
+     6.4,
+     31.4
+    ]
+   ],
+   [
+    "standoff2",
+    3.1,
+    [
+     14.4,
+     -23.1,
+     31.4
+    ]
+   ],
+   [
+    "standoff3",
+    3.1,
+    [
+     -14.4,
+     -23.1,
+     31.4
+    ]
+   ],
+   [
+    "wash_j6_0",
+    0.3,
+    [
+     12.0,
+     0.0,
+     6.8
+    ]
+   ],
+   [
+    "scr01_shcs4x10",
+    2.2,
+    [
+     12.0,
+     0.0,
+     6.0
+    ]
+   ],
+   [
+    "wash_j6_1",
+    0.3,
+    [
+     6.0,
+     10.4,
+     6.8
+    ]
+   ],
+   [
+    "scr02_shcs4x10",
+    2.2,
+    [
+     6.0,
+     10.4,
+     6.0
+    ]
+   ],
+   [
+    "wash_j6_2",
+    0.3,
+    [
+     -6.0,
+     10.4,
+     6.8
+    ]
+   ],
+   [
+    "scr03_shcs4x10",
+    2.2,
+    [
+     -6.0,
+     10.4,
+     6.0
+    ]
+   ],
+   [
+    "wash_j6_3",
+    0.3,
+    [
+     -12.0,
+     0.0,
+     6.8
+    ]
+   ],
+   [
+    "scr04_shcs4x10",
+    2.2,
+    [
+     -12.0,
+     0.0,
+     6.0
+    ]
+   ],
+   [
+    "wash_j6_4",
+    0.3,
+    [
+     -6.0,
+     -10.4,
+     6.8
+    ]
+   ],
+   [
+    "scr05_shcs4x10",
+    2.2,
+    [
+     -6.0,
+     -10.4,
+     6.0
+    ]
+   ],
+   [
+    "wash_j6_5",
+    0.3,
+    [
+     6.0,
+     -10.4,
+     6.8
+    ]
+   ],
+   [
+    "scr06_shcs4x10",
+    2.2,
+    [
+     6.0,
+     -10.4,
+     6.0
+    ]
+   ],
+   [
+    "scr07_btn4x10",
+    1.8,
+    [
+     26.5,
+     6.4,
+     57.2
+    ]
+   ],
+   [
+    "scr08_btn4x10",
+    1.8,
+    [
+     -26.5,
+     6.4,
+     57.2
+    ]
+   ],
+   [
+    "scr09_btn4x10",
+    1.8,
+    [
+     14.4,
+     -23.1,
+     57.2
+    ]
+   ],
+   [
+    "scr10_btn4x10",
+    1.8,
+    [
+     -14.4,
+     -23.1,
+     57.2
+    ]
+   ],
+   [
+    "scr11_btn4x10",
+    1.8,
+    [
+     26.5,
+     6.4,
+     5.5
+    ]
+   ],
+   [
+    "scr12_btn4x10",
+    1.8,
+    [
+     -26.5,
+     6.4,
+     5.5
+    ]
+   ],
+   [
+    "scr13_btn4x10",
+    1.8,
+    [
+     14.4,
+     -23.1,
+     5.5
+    ]
+   ],
+   [
+    "scr14_btn4x10",
+    1.8,
+    [
+     -14.4,
+     -23.1,
+     5.5
+    ]
+   ],
+   [
+    "wash_st0",
+    0.1,
+    [
+     19.2,
+     7.9,
+     59.8
+    ]
+   ],
+   [
+    "scr15_shcs3x10",
+    1.1,
+    [
+     19.2,
+     7.9,
+     58.3
+    ]
+   ],
+   [
+    "wash_st1",
+    0.1,
+    [
+     -19.2,
+     7.9,
+     59.8
+    ]
+   ],
+   [
+    "scr16_shcs3x10",
+    1.1,
+    [
+     -19.2,
+     7.9,
+     58.3
+    ]
+   ],
+   [
+    "wash_st2",
+    0.1,
+    [
+     -19.2,
+     -7.9,
+     59.8
+    ]
+   ],
+   [
+    "scr17_shcs3x10",
+    1.1,
+    [
+     -19.2,
+     -7.9,
+     58.3
+    ]
+   ],
+   [
+    "wash_st3",
+    0.1,
+    [
+     19.2,
+     -7.9,
+     59.8
+    ]
+   ],
+   [
+    "scr18_shcs3x10",
+    1.1,
+    [
+     19.2,
+     -7.9,
+     58.3
+    ]
+   ],
+   [
+    "scr19_shcs3x6",
+    0.9,
+    [
+     -37.5,
+     33.5,
+     62.9
+    ]
+   ],
+   [
+    "scr20_shcs3x6",
+    0.9,
+    [
+     -12.5,
+     33.5,
+     62.9
+    ]
+   ],
+   [
+    "scr21_shcs3x6",
+    0.9,
+    [
+     37.5,
+     33.5,
+     62.9
+    ]
+   ],
+   [
+    "scr22_shcs3x6",
+    0.9,
+    [
+     37.5,
+     -33.5,
+     62.9
+    ]
+   ],
+   [
+    "scr23_shcs3x6",
+    0.9,
+    [
+     12.5,
+     -33.5,
+     62.9
+    ]
+   ],
+   [
+    "scr24_shcs3x6",
+    0.9,
+    [
+     -37.5,
+     -33.5,
+     62.9
+    ]
+   ],
+   [
+    "scr25_shcs4x10",
+    2.2,
+    [
+     48.5,
+     20.0,
+     51.5
+    ]
+   ],
+   [
+    "scr26_shcs4x10",
+    2.2,
+    [
+     48.5,
+     -20.0,
+     51.5
+    ]
+   ],
+   [
+    "scr27_shcs4x10",
+    2.2,
+    [
+     -48.5,
+     20.0,
+     51.5
+    ]
+   ],
+   [
+    "scr28_shcs4x10",
+    2.2,
+    [
+     -48.5,
+     -20.0,
+     51.5
+    ]
+   ],
+   [
+    "post0",
+    0.8,
+    [
+     38.9,
+     16.0,
+     64.5
+    ]
+   ],
+   [
+    "scr29_shcs4x10",
+    2.2,
+    [
+     38.9,
+     16.0,
+     57.5
+    ]
+   ],
+   [
+    "post1",
+    0.8,
+    [
+     -31.4,
+     16.0,
+     64.5
+    ]
+   ],
+   [
+    "scr30_shcs4x10",
+    2.2,
+    [
+     -31.4,
+     16.0,
+     57.5
+    ]
+   ],
+   [
+    "post2",
+    0.8,
+    [
+     -38.9,
+     -16.0,
+     64.5
+    ]
+   ],
+   [
+    "scr31_shcs4x10",
+    2.2,
+    [
+     -38.9,
+     -16.0,
+     57.5
+    ]
+   ],
+   [
+    "post3",
+    0.8,
+    [
+     31.4,
+     -16.0,
+     64.5
+    ]
+   ],
+   [
+    "scr32_shcs4x10",
+    2.2,
+    [
+     31.4,
+     -16.0,
+     57.5
+    ]
+   ],
+   [
+    "scr33_shcs3x8",
+    1.0,
+    [
+     30.5,
+     15.5,
+     53.2
+    ]
+   ],
+   [
+    "scr34_shcs3x8",
+    1.0,
+    [
+     -22.0,
+     15.5,
+     53.2
+    ]
+   ],
+   [
+    "scr35_shcs3x20",
+    1.7,
+    [
+     25.5,
+     103.0,
+     51.9
+    ]
+   ],
+   [
+    "scr36_shcs3x10",
+    1.1,
+    [
+     -25.5,
+     100.4,
+     55.5
+    ]
+   ],
+   [
+    "rack_a",
+    70.9,
+    [
+     41.6,
+     25.0,
+     80.1
+    ]
+   ],
+   [
+    "rack_b",
+    70.9,
+    [
+     -41.6,
+     -25.0,
+     80.1
+    ]
+   ],
+   [
+    "lugp_a",
+    4.4,
+    [
+     24.1,
+     32.0,
+     72.9
+    ]
+   ],
+   [
+    "lugp_b",
+    4.4,
+    [
+     -24.1,
+     -32.0,
+     72.9
+    ]
+   ],
+   [
+    "finger_a",
+    57.4,
+    [
+     59.8,
+     -0.1,
+     112.7
+    ]
+   ],
+   [
+    "finger_b",
+    57.4,
+    [
+     -59.8,
+     0.1,
+     112.7
+    ]
+   ],
+   [
+    "pad_a",
+    5.6,
+    [
+     49.7,
+     -0.0,
+     127.9
+    ]
+   ],
+   [
+    "pad_b",
+    5.6,
+    [
+     -49.7,
+     0.0,
+     127.9
+    ]
+   ],
+   [
+    "carriage_a",
+    54.0,
+    [
+     23.8,
+     33.5,
+     68.3
+    ]
+   ],
+   [
+    "carriage_b",
+    54.0,
+    [
+     -23.8,
+     -33.5,
+     68.3
+    ]
+   ],
+   [
+    "jscr01_btn3x16",
+    1.2,
+    [
+     13.7,
+     23.5,
+     80.9
+    ]
+   ],
+   [
+    "jscr02_btn3x16",
+    1.2,
+    [
+     -13.8,
+     -23.5,
+     80.9
+    ]
+   ],
+   [
+    "rw12_a",
+    0.1,
+    [
+     13.8,
+     43.5,
+     83.6
+    ]
+   ],
+   [
+    "rw13_b",
+    0.1,
+    [
+     -13.8,
+     -43.5,
+     83.6
+    ]
+   ],
+   [
+    "jscr03_btn3x14",
+    1.1,
+    [
+     13.7,
+     43.5,
+     79.2
+    ]
+   ],
+   [
+    "jscr04_btn3x14",
+    1.1,
+    [
+     -13.8,
+     -43.5,
+     79.2
+    ]
+   ],
+   [
+    "jscr05_btn3x16",
+    1.2,
+    [
+     33.8,
+     23.5,
+     80.9
+    ]
+   ],
+   [
+    "jscr06_btn3x16",
+    1.2,
+    [
+     -33.8,
+     -23.5,
+     80.9
+    ]
+   ],
+   [
+    "rw18_a",
+    0.1,
+    [
+     33.8,
+     43.5,
+     83.6
+    ]
+   ],
+   [
+    "rw19_b",
+    0.1,
+    [
+     -33.8,
+     -43.5,
+     83.6
+    ]
+   ],
+   [
+    "jscr07_btn3x14",
+    1.1,
+    [
+     33.8,
+     43.5,
+     79.2
+    ]
+   ],
+   [
+    "jscr08_btn3x14",
+    1.1,
+    [
+     -33.8,
+     -43.5,
+     79.2
+    ]
+   ],
+   [
+    "fw22_a",
+    0.3,
+    [
+     56.0,
+     21.0,
+     73.4
+    ]
+   ],
+   [
+    "fw23_b",
+    0.3,
+    [
+     -56.0,
+     -21.0,
+     73.4
+    ]
+   ],
+   [
+    "jscr09_btn4x25",
+    3.2,
+    [
+     56.0,
+     21.0,
+     82.2
+    ]
+   ],
+   [
+    "jscr10_btn4x25",
+    3.2,
+    [
+     -56.0,
+     -21.0,
+     82.2
+    ]
+   ],
+   [
+    "fw26_a",
+    0.3,
+    [
+     69.0,
+     28.5,
+     73.4
+    ]
+   ],
+   [
+    "fw27_b",
+    0.3,
+    [
+     -69.0,
+     -28.5,
+     73.4
+    ]
+   ],
+   [
+    "jscr11_btn4x25",
+    3.2,
+    [
+     69.0,
+     28.5,
+     82.2
+    ]
+   ],
+   [
+    "jscr12_btn4x25",
+    3.2,
+    [
+     -69.0,
+     -28.5,
+     82.2
+    ]
+   ],
+   [
+    "jscr13_btn4x30",
+    3.7,
+    [
+     72.5,
+     9.0,
+     93.1
+    ]
+   ],
+   [
+    "jscr14_btn4x30",
+    3.7,
+    [
+     -72.5,
+     -9.0,
+     93.1
+    ]
+   ],
+   [
+    "jscr15_btn4x30",
+    3.7,
+    [
+     72.5,
+     -5.0,
+     93.1
+    ]
+   ],
+   [
+    "jscr16_btn4x30",
+    3.7,
+    [
+     -72.5,
+     5.0,
+     93.1
+    ]
+   ],
+   [
+    "fnut0_a",
+    1.2,
+    [
+     56.0,
+     21.0,
+     94.6
+    ]
+   ],
+   [
+    "fnut0_b",
+    1.2,
+    [
+     -56.0,
+     -21.0,
+     94.6
+    ]
+   ],
+   [
+    "fnw0_a",
+    0.3,
+    [
+     56.0,
+     21.0,
+     91.6
+    ]
+   ],
+   [
+    "fnw0_b",
+    0.3,
+    [
+     -56.0,
+     -21.0,
+     91.6
+    ]
+   ],
+   [
+    "fnut1_a",
+    1.2,
+    [
+     69.0,
+     28.5,
+     94.6
+    ]
+   ],
+   [
+    "fnut1_b",
+    1.2,
+    [
+     -69.0,
+     -28.5,
+     94.6
+    ]
+   ],
+   [
+    "fnw1_a",
+    0.3,
+    [
+     69.0,
+     28.5,
+     91.6
+    ]
+   ],
+   [
+    "fnw1_b",
+    0.3,
+    [
+     -69.0,
+     -28.5,
+     91.6
+    ]
+   ],
+   [
+    "disc",
+    25.8,
+    [
+     -0.0,
+     -0.0,
+     58.7
+    ]
+   ],
+   [
+    "spacer",
+    12.0,
+    [
+     0.0,
+     0.0,
+     68.0
+    ]
+   ],
+   [
+    "skirt",
+    5.4,
+    [
+     -0.0,
+     0.0,
+     64.7
+    ]
+   ],
+   [
+    "pinion",
+    59.8,
+    [
+     -0.0,
+     0.0,
+     79.6
+    ]
+   ],
+   [
+    "hw0",
+    0.1,
+    [
+     -11.6,
+     -3.2,
+     61.4
+    ]
+   ],
+   [
+    "rscr0_btn4x8",
+    1.6,
+    [
+     -11.6,
+     -3.2,
+     60.2
+    ]
+   ],
+   [
+    "hw1",
+    0.1,
+    [
+     -3.0,
+     -11.6,
+     61.4
+    ]
+   ],
+   [
+    "rscr1_btn4x8",
+    1.6,
+    [
+     -3.0,
+     -11.6,
+     60.2
+    ]
+   ],
+   [
+    "hw2",
+    0.1,
+    [
+     8.6,
+     -8.4,
+     61.4
+    ]
+   ],
+   [
+    "rscr2_btn4x8",
+    1.6,
+    [
+     8.6,
+     -8.4,
+     60.2
+    ]
+   ],
+   [
+    "hw3",
+    0.1,
+    [
+     11.6,
+     3.2,
+     61.4
+    ]
+   ],
+   [
+    "rscr3_btn4x8",
+    1.6,
+    [
+     11.6,
+     3.2,
+     60.2
+    ]
+   ],
+   [
+    "hw4",
+    0.1,
+    [
+     3.0,
+     11.6,
+     61.4
+    ]
+   ],
+   [
+    "rscr4_btn4x8",
+    1.6,
+    [
+     3.0,
+     11.6,
+     60.2
+    ]
+   ],
+   [
+    "hw5",
+    0.1,
+    [
+     -8.6,
+     8.4,
+     61.4
+    ]
+   ],
+   [
+    "rscr5_btn4x8",
+    1.6,
+    [
+     -8.6,
+     8.4,
+     60.2
+    ]
+   ],
+   [
+    "rscr6_shcs4x25",
+    3.7,
+    [
+     -4.1,
+     1.0,
+     75.1
+    ]
+   ],
+   [
+    "rscr7_shcs4x25",
+    3.7,
+    [
+     1.1,
+     -4.0,
+     75.1
+    ]
+   ],
+   [
+    "rscr8_shcs4x25",
+    3.7,
+    [
+     2.9,
+     3.0,
+     75.1
+    ]
+   ]
+  ],
+  "swept_radius_without_camera": [
+   83.9,
+   "rack_a"
+  ],
+  "swept_radius_without_camera_pod": [
+   83.9,
+   "rack_a"
+  ],
+  "swept_radius_bound": 122.3
+ },
+ "closed": {
+  "bbox_min": [
+   -56.86,
+   -50.8,
+   -2.85
+  ],
+  "bbox_max": [
+   56.86,
+   119.17,
+   169.4
+  ],
+  "mass_g": 1246.7,
+  "cg": [
+   0.08,
+   8.61,
+   62.49
+  ],
+  "swept_radius": [
+   122.3,
+   "cam_bracket"
+  ],
+  "parts": [
+   [
+    "h1",
+    5.3,
+    [
+     0.0,
+     0.0,
+     1.6
+    ]
+   ],
+   [
+    "h2",
+    23.3,
+    [
+     0.0,
+     -2.9,
+     4.8
+    ]
+   ],
+   [
+    "plate",
+    79.8,
+    [
+     -0.0,
+     0.0,
+     58.0
+    ]
+   ],
+   [
+    "housing_px",
+    20.1,
+    [
+     26.0,
+     -1.9,
+     43.2
+    ]
+   ],
+   [
+    "housing_nx",
+    20.3,
+    [
+     -25.9,
+     -1.5,
+     43.2
+    ]
+   ],
+   [
+    "cam_cover",
+    23.4,
+    [
+     0.0,
+     91.1,
+     62.4
+    ]
+   ],
+   [
+    "cam_window",
+    0.6,
+    [
+     0.0,
+     79.3,
+     78.8
+    ]
+   ],
+   [
+    "cam_cap",
+    5.4,
+    [
+     17.5,
+     96.1,
+     41.1
+    ]
+   ],
+   [
+    "cap_grommet",
+    0.3,
+    [
+     8.5,
+     90.0,
+     36.5
+    ]
+   ],
+   [
+    "cap_nut",
+    0.6,
+    [
+     25.5,
+     108.4,
+     44.2
+    ]
+   ],
+   [
+    "motor",
+    191.0,
+    [
+     0.0,
+     -0.2,
+     34.3
+    ]
+   ],
+   [
+    "plug",
+    6.0,
+    [
+     -1.5,
+     25.4,
+     18.7
+    ]
+   ],
+   [
+    "camera",
+    20.0,
+    [
+     0.2,
+     91.5,
+     60.5
+    ]
+   ],
+   [
+    "cam_lead",
+    7.0,
+    [
+     7.7,
+     50.6,
+     29.7
+    ]
+   ],
+   [
+    "cam_bracket",
+    78.2,
+    [
+     -0.7,
+     67.0,
+     45.8
+    ]
+   ],
+   [
+    "tie",
+    0.3,
+    [
+     -0.0,
+     56.9,
+     39.7
+    ]
+   ],
+   [
+    "cam_so0",
+    0.9,
+    [
+     -16.9,
+     111.1,
+     62.7
+    ]
+   ],
+   [
+    "scrc01_pan2x6",
+    0.3,
+    [
+     -16.9,
+     108.7,
+     66.1
+    ]
+   ],
+   [
+    "scrc02_pan2x6",
+    0.3,
+    [
+     -16.9,
+     115.0,
+     57.2
+    ]
+   ],
+   [
+    "cam_so3",
+    0.9,
+    [
+     16.9,
+     111.1,
+     62.7
+    ]
+   ],
+   [
+    "scrc04_pan2x6",
+    0.3,
+    [
+     16.9,
+     108.7,
+     66.1
+    ]
+   ],
+   [
+    "scrc05_pan2x6",
+    0.3,
+    [
+     16.9,
+     115.0,
+     57.2
+    ]
+   ],
+   [
+    "cam_so6",
+    0.9,
+    [
+     -16.9,
+     83.5,
+     43.3
+    ]
+   ],
+   [
+    "scrc07_pan2x6",
+    0.3,
+    [
+     -16.9,
+     81.1,
+     46.8
+    ]
+   ],
+   [
+    "scrc08_pan2x6",
+    0.3,
+    [
+     -16.9,
+     87.3,
+     37.9
+    ]
+   ],
+   [
+    "rail_a",
+    65.0,
+    [
+     0.0,
+     33.5,
+     63.5
+    ]
+   ],
+   [
+    "rail_b",
+    65.0,
+    [
+     0.0,
+     -33.5,
+     63.5
+    ]
+   ],
+   [
+    "standoff0",
+    3.1,
+    [
+     26.5,
+     6.4,
+     31.4
+    ]
+   ],
+   [
+    "standoff1",
+    3.1,
+    [
+     -26.5,
+     6.4,
+     31.4
+    ]
+   ],
+   [
+    "standoff2",
+    3.1,
+    [
+     14.4,
+     -23.1,
+     31.4
+    ]
+   ],
+   [
+    "standoff3",
+    3.1,
+    [
+     -14.4,
+     -23.1,
+     31.4
+    ]
+   ],
+   [
+    "wash_j6_0",
+    0.3,
+    [
+     12.0,
+     0.0,
+     6.8
+    ]
+   ],
+   [
+    "scr01_shcs4x10",
+    2.2,
+    [
+     12.0,
+     0.0,
+     6.0
+    ]
+   ],
+   [
+    "wash_j6_1",
+    0.3,
+    [
+     6.0,
+     10.4,
+     6.8
+    ]
+   ],
+   [
+    "scr02_shcs4x10",
+    2.2,
+    [
+     6.0,
+     10.4,
+     6.0
+    ]
+   ],
+   [
+    "wash_j6_2",
+    0.3,
+    [
+     -6.0,
+     10.4,
+     6.8
+    ]
+   ],
+   [
+    "scr03_shcs4x10",
+    2.2,
+    [
+     -6.0,
+     10.4,
+     6.0
+    ]
+   ],
+   [
+    "wash_j6_3",
+    0.3,
+    [
+     -12.0,
+     0.0,
+     6.8
+    ]
+   ],
+   [
+    "scr04_shcs4x10",
+    2.2,
+    [
+     -12.0,
+     0.0,
+     6.0
+    ]
+   ],
+   [
+    "wash_j6_4",
+    0.3,
+    [
+     -6.0,
+     -10.4,
+     6.8
+    ]
+   ],
+   [
+    "scr05_shcs4x10",
+    2.2,
+    [
+     -6.0,
+     -10.4,
+     6.0
+    ]
+   ],
+   [
+    "wash_j6_5",
+    0.3,
+    [
+     6.0,
+     -10.4,
+     6.8
+    ]
+   ],
+   [
+    "scr06_shcs4x10",
+    2.2,
+    [
+     6.0,
+     -10.4,
+     6.0
+    ]
+   ],
+   [
+    "scr07_btn4x10",
+    1.8,
+    [
+     26.5,
+     6.4,
+     57.2
+    ]
+   ],
+   [
+    "scr08_btn4x10",
+    1.8,
+    [
+     -26.5,
+     6.4,
+     57.2
+    ]
+   ],
+   [
+    "scr09_btn4x10",
+    1.8,
+    [
+     14.4,
+     -23.1,
+     57.2
+    ]
+   ],
+   [
+    "scr10_btn4x10",
+    1.8,
+    [
+     -14.4,
+     -23.1,
+     57.2
+    ]
+   ],
+   [
+    "scr11_btn4x10",
+    1.8,
+    [
+     26.5,
+     6.4,
+     5.5
+    ]
+   ],
+   [
+    "scr12_btn4x10",
+    1.8,
+    [
+     -26.5,
+     6.4,
+     5.5
+    ]
+   ],
+   [
+    "scr13_btn4x10",
+    1.8,
+    [
+     14.4,
+     -23.1,
+     5.5
+    ]
+   ],
+   [
+    "scr14_btn4x10",
+    1.8,
+    [
+     -14.4,
+     -23.1,
+     5.5
+    ]
+   ],
+   [
+    "wash_st0",
+    0.1,
+    [
+     19.2,
+     7.9,
+     59.8
+    ]
+   ],
+   [
+    "scr15_shcs3x10",
+    1.1,
+    [
+     19.2,
+     7.9,
+     58.3
+    ]
+   ],
+   [
+    "wash_st1",
+    0.1,
+    [
+     -19.2,
+     7.9,
+     59.8
+    ]
+   ],
+   [
+    "scr16_shcs3x10",
+    1.1,
+    [
+     -19.2,
+     7.9,
+     58.3
+    ]
+   ],
+   [
+    "wash_st2",
+    0.1,
+    [
+     -19.2,
+     -7.9,
+     59.8
+    ]
+   ],
+   [
+    "scr17_shcs3x10",
+    1.1,
+    [
+     -19.2,
+     -7.9,
+     58.3
+    ]
+   ],
+   [
+    "wash_st3",
+    0.1,
+    [
+     19.2,
+     -7.9,
+     59.8
+    ]
+   ],
+   [
+    "scr18_shcs3x10",
+    1.1,
+    [
+     19.2,
+     -7.9,
+     58.3
+    ]
+   ],
+   [
+    "scr19_shcs3x6",
+    0.9,
+    [
+     -37.5,
+     33.5,
+     62.9
+    ]
+   ],
+   [
+    "scr20_shcs3x6",
+    0.9,
+    [
+     -12.5,
+     33.5,
+     62.9
+    ]
+   ],
+   [
+    "scr21_shcs3x6",
+    0.9,
+    [
+     37.5,
+     33.5,
+     62.9
+    ]
+   ],
+   [
+    "scr22_shcs3x6",
+    0.9,
+    [
+     37.5,
+     -33.5,
+     62.9
+    ]
+   ],
+   [
+    "scr23_shcs3x6",
+    0.9,
+    [
+     12.5,
+     -33.5,
+     62.9
+    ]
+   ],
+   [
+    "scr24_shcs3x6",
+    0.9,
+    [
+     -37.5,
+     -33.5,
+     62.9
+    ]
+   ],
+   [
+    "scr25_shcs4x10",
+    2.2,
+    [
+     48.5,
+     20.0,
+     51.5
+    ]
+   ],
+   [
+    "scr26_shcs4x10",
+    2.2,
+    [
+     48.5,
+     -20.0,
+     51.5
+    ]
+   ],
+   [
+    "scr27_shcs4x10",
+    2.2,
+    [
+     -48.5,
+     20.0,
+     51.5
+    ]
+   ],
+   [
+    "scr28_shcs4x10",
+    2.2,
+    [
+     -48.5,
+     -20.0,
+     51.5
+    ]
+   ],
+   [
+    "post0",
+    0.8,
+    [
+     38.9,
+     16.0,
+     64.5
+    ]
+   ],
+   [
+    "scr29_shcs4x10",
+    2.2,
+    [
+     38.9,
+     16.0,
+     57.5
+    ]
+   ],
+   [
+    "post1",
+    0.8,
+    [
+     -31.4,
+     16.0,
+     64.5
+    ]
+   ],
+   [
+    "scr30_shcs4x10",
+    2.2,
+    [
+     -31.4,
+     16.0,
+     57.5
+    ]
+   ],
+   [
+    "post2",
+    0.8,
+    [
+     -38.9,
+     -16.0,
+     64.5
+    ]
+   ],
+   [
+    "scr31_shcs4x10",
+    2.2,
+    [
+     -38.9,
+     -16.0,
+     57.5
+    ]
+   ],
+   [
+    "post3",
+    0.8,
+    [
+     31.4,
+     -16.0,
+     64.5
+    ]
+   ],
+   [
+    "scr32_shcs4x10",
+    2.2,
+    [
+     31.4,
+     -16.0,
+     57.5
+    ]
+   ],
+   [
+    "scr33_shcs3x8",
+    1.0,
+    [
+     30.5,
+     15.5,
+     53.2
+    ]
+   ],
+   [
+    "scr34_shcs3x8",
+    1.0,
+    [
+     -22.0,
+     15.5,
+     53.2
+    ]
+   ],
+   [
+    "scr35_shcs3x20",
+    1.7,
+    [
+     25.5,
+     103.0,
+     51.9
+    ]
+   ],
+   [
+    "scr36_shcs3x10",
+    1.1,
+    [
+     -25.5,
+     100.4,
+     55.5
+    ]
+   ],
+   [
+    "rack_a",
+    70.9,
+    [
+     -5.9,
+     25.0,
+     80.1
+    ]
+   ],
+   [
+    "rack_b",
+    70.9,
+    [
+     5.9,
+     -25.0,
+     80.1
+    ]
+   ],
+   [
+    "lugp_a",
+    4.4,
+    [
+     -23.4,
+     32.0,
+     72.9
+    ]
+   ],
+   [
+    "lugp_b",
+    4.4,
+    [
+     23.4,
+     -32.0,
+     72.9
+    ]
+   ],
+   [
+    "finger_a",
+    57.4,
+    [
+     12.3,
+     -0.1,
+     112.7
+    ]
+   ],
+   [
+    "finger_b",
+    57.4,
+    [
+     -12.3,
+     0.1,
+     112.7
+    ]
+   ],
+   [
+    "pad_a",
+    5.6,
+    [
+     2.2,
+     -0.0,
+     127.9
+    ]
+   ],
+   [
+    "pad_b",
+    5.6,
+    [
+     -2.2,
+     0.0,
+     127.9
+    ]
+   ],
+   [
+    "carriage_a",
+    54.0,
+    [
+     -23.8,
+     33.5,
+     68.3
+    ]
+   ],
+   [
+    "carriage_b",
+    54.0,
+    [
+     23.8,
+     -33.5,
+     68.3
+    ]
+   ],
+   [
+    "jscr01_btn3x16",
+    1.2,
+    [
+     -33.8,
+     23.5,
+     80.9
+    ]
+   ],
+   [
+    "jscr02_btn3x16",
+    1.2,
+    [
+     33.8,
+     -23.5,
+     80.9
+    ]
+   ],
+   [
+    "rw12_a",
+    0.1,
+    [
+     -33.8,
+     43.5,
+     83.6
+    ]
+   ],
+   [
+    "rw13_b",
+    0.1,
+    [
+     33.8,
+     -43.5,
+     83.6
+    ]
+   ],
+   [
+    "jscr03_btn3x14",
+    1.1,
+    [
+     -33.8,
+     43.5,
+     79.2
+    ]
+   ],
+   [
+    "jscr04_btn3x14",
+    1.1,
+    [
+     33.7,
+     -43.5,
+     79.2
+    ]
+   ],
+   [
+    "jscr05_btn3x16",
+    1.2,
+    [
+     -13.8,
+     23.5,
+     80.9
+    ]
+   ],
+   [
+    "jscr06_btn3x16",
+    1.2,
+    [
+     13.7,
+     -23.5,
+     80.9
+    ]
+   ],
+   [
+    "rw18_a",
+    0.1,
+    [
+     -13.8,
+     43.5,
+     83.6
+    ]
+   ],
+   [
+    "rw19_b",
+    0.1,
+    [
+     13.7,
+     -43.5,
+     83.6
+    ]
+   ],
+   [
+    "jscr07_btn3x14",
+    1.1,
+    [
+     -13.8,
+     43.5,
+     79.2
+    ]
+   ],
+   [
+    "jscr08_btn3x14",
+    1.1,
+    [
+     13.7,
+     -43.5,
+     79.2
+    ]
+   ],
+   [
+    "fw22_a",
+    0.3,
+    [
+     8.5,
+     21.0,
+     73.4
+    ]
+   ],
+   [
+    "fw23_b",
+    0.3,
+    [
+     -8.5,
+     -21.0,
+     73.4
+    ]
+   ],
+   [
+    "jscr09_btn4x25",
+    3.2,
+    [
+     8.5,
+     21.0,
+     82.2
+    ]
+   ],
+   [
+    "jscr10_btn4x25",
+    3.2,
+    [
+     -8.5,
+     -21.0,
+     82.2
+    ]
+   ],
+   [
+    "fw26_a",
+    0.3,
+    [
+     21.5,
+     28.5,
+     73.4
+    ]
+   ],
+   [
+    "fw27_b",
+    0.3,
+    [
+     -21.5,
+     -28.5,
+     73.4
+    ]
+   ],
+   [
+    "jscr11_btn4x25",
+    3.2,
+    [
+     21.5,
+     28.5,
+     82.2
+    ]
+   ],
+   [
+    "jscr12_btn4x25",
+    3.2,
+    [
+     -21.5,
+     -28.5,
+     82.2
+    ]
+   ],
+   [
+    "jscr13_btn4x30",
+    3.7,
+    [
+     25.0,
+     9.0,
+     93.1
+    ]
+   ],
+   [
+    "jscr14_btn4x30",
+    3.7,
+    [
+     -25.0,
+     -9.0,
+     93.1
+    ]
+   ],
+   [
+    "jscr15_btn4x30",
+    3.7,
+    [
+     25.0,
+     -5.0,
+     93.1
+    ]
+   ],
+   [
+    "jscr16_btn4x30",
+    3.7,
+    [
+     -25.0,
+     5.0,
+     93.1
+    ]
+   ],
+   [
+    "fnut0_a",
+    1.2,
+    [
+     8.5,
+     21.0,
+     94.6
+    ]
+   ],
+   [
+    "fnut0_b",
+    1.2,
+    [
+     -8.5,
+     -21.0,
+     94.6
+    ]
+   ],
+   [
+    "fnw0_a",
+    0.3,
+    [
+     8.5,
+     21.0,
+     91.6
+    ]
+   ],
+   [
+    "fnw0_b",
+    0.3,
+    [
+     -8.5,
+     -21.0,
+     91.6
+    ]
+   ],
+   [
+    "fnut1_a",
+    1.2,
+    [
+     21.5,
+     28.5,
+     94.6
+    ]
+   ],
+   [
+    "fnut1_b",
+    1.2,
+    [
+     -21.5,
+     -28.5,
+     94.6
+    ]
+   ],
+   [
+    "fnw1_a",
+    0.3,
+    [
+     21.5,
+     28.5,
+     91.6
+    ]
+   ],
+   [
+    "fnw1_b",
+    0.3,
+    [
+     -21.5,
+     -28.5,
+     91.6
+    ]
+   ],
+   [
+    "disc",
+    25.8,
+    [
+     0.0,
+     0.0,
+     58.7
+    ]
+   ],
+   [
+    "spacer",
+    12.0,
+    [
+     -0.0,
+     -0.0,
+     68.0
+    ]
+   ],
+   [
+    "skirt",
+    5.4,
+    [
+     0.0,
+     0.0,
+     64.7
+    ]
+   ],
+   [
+    "pinion",
+    59.8,
+    [
+     0.0,
+     0.0,
+     79.6
+    ]
+   ],
+   [
+    "hw0",
+    0.1,
+    [
+     10.4,
+     6.0,
+     61.4
+    ]
+   ],
+   [
+    "rscr0_btn4x8",
+    1.6,
+    [
+     10.4,
+     6.0,
+     60.2
+    ]
+   ],
+   [
+    "hw1",
+    0.1,
+    [
+     0.0,
+     12.0,
+     61.4
+    ]
+   ],
+   [
+    "rscr1_btn4x8",
+    1.6,
+    [
+     0.0,
+     12.0,
+     60.2
+    ]
+   ],
+   [
+    "hw2",
+    0.1,
+    [
+     -10.4,
+     6.0,
+     61.4
+    ]
+   ],
+   [
+    "rscr2_btn4x8",
+    1.6,
+    [
+     -10.4,
+     6.0,
+     60.2
+    ]
+   ],
+   [
+    "hw3",
+    0.1,
+    [
+     -10.4,
+     -6.0,
+     61.4
+    ]
+   ],
+   [
+    "rscr3_btn4x8",
+    1.6,
+    [
+     -10.4,
+     -6.0,
+     60.2
+    ]
+   ],
+   [
+    "hw4",
+    0.1,
+    [
+     -0.0,
+     -12.0,
+     61.4
+    ]
+   ],
+   [
+    "rscr4_btn4x8",
+    1.6,
+    [
+     -0.0,
+     -12.0,
+     60.2
+    ]
+   ],
+   [
+    "hw5",
+    0.1,
+    [
+     10.4,
+     -6.0,
+     61.4
+    ]
+   ],
+   [
+    "rscr5_btn4x8",
+    1.6,
+    [
+     10.4,
+     -6.0,
+     60.2
+    ]
+   ],
+   [
+    "rscr6_shcs4x25",
+    3.7,
+    [
+     4.2,
+     0.0,
+     75.1
+    ]
+   ],
+   [
+    "rscr7_shcs4x25",
+    3.7,
+    [
+     -2.1,
+     3.6,
+     75.1
+    ]
+   ],
+   [
+    "rscr8_shcs4x25",
+    3.7,
+    [
+     -2.1,
+     -3.6,
+     75.1
+    ]
+   ]
+  ],
+  "swept_radius_without_camera": [
+   71.1,
+   "housing_px"
+  ],
+  "swept_radius_without_camera_pod": [
+   71.1,
+   "housing_px"
+  ],
+  "swept_radius_bound": 122.3
+ },
+ "opening_open": 95.0,
+ "opening_closed": -0.0,
+ "grip_z": 127.9,
+ "z_tip": 169.4,
+ "mass_by_part": {
+  "h1": 5.3,
+  "h2": 23.3,
+  "plate": 79.8,
+  "housing_px": 20.1,
+  "housing_nx": 20.3,
+  "cam_cover": 23.4,
+  "cam_window": 0.6,
+  "cam_cap": 5.4,
+  "cap_grommet": 0.3,
+  "cap_nut": 0.6,
+  "motor": 191.0,
+  "plug": 6.0,
+  "camera": 20.0,
+  "cam_lead": 7.0,
+  "cam_bracket": 78.2,
+  "tie": 0.3,
+  "cam_so": 2.7,
+  "screws": 128.3,
+  "rail": 130.0,
+  "standoff": 12.4,
+  "post": 3.2,
+  "rack": 141.8,
+  "lugp": 8.8,
+  "finger": 114.8,
+  "pad": 11.2,
+  "carriage": 108.0,
+  "fnw0": 0.6,
+  "fnw1": 0.6,
+  "disc": 25.8,
+  "spacer": 12.0,
+  "skirt": 5.4,
+  "pinion": 59.8
+ },
+ "screws": {
+  "pan2x6": 6,
+  "shcs4x10": 14,
+  "btn4x10": 8,
+  "shcs3x10": 5,
+  "shcs3x6": 6,
+  "shcs3x8": 2,
+  "shcs3x20": 1,
+  "btn3x16": 4,
+  "btn3x14": 4,
+  "btn4x25": 4,
+  "btn4x30": 4,
+  "btn4x8": 6,
+  "shcs4x25": 3
+ },
+ "n_screws": 67,
+ "camera": {
+  "board": 38.0,
+  "board_variant": "elp_fhd01m",
+  "hole_pitch": 33.75,
+  "lens_front": [
+   0.0,
+   80.0,
+   77.74000000000001
+  ],
+  "board_centre": [
+   0.0,
+   94.11,
+   57.59
+  ],
+  "axis": [
+   0.0,
+   -0.5736,
+   0.8192
+  ],
+  "tilt_deg_toward_-Y": 35.0,
+  "pitch_down_deg_from_tool_axis": 35.0,
+  "hfov_vfov": [
+   110.0,
+   78.0
+  ],
+  "view_range_from_tool_axis_deg": [
+   -4.0,
+   74.0
+  ],
+  "image_angles_h_v_deg": {
+   "fingertip A open (pad top, inner edge)": [
+    22.9,
+    -6.7
+   ],
+   "fingertip B open": [
+    -22.9,
+    -6.7
+   ],
+   "fingertips closed": [
+    0.0,
+    -6.7
+   ],
+   "grip centre (object)": [
+    0.0,
+    -22.9
+   ],
+   "pad bottom, open": [
+    40.2,
+    -46.0
+   ],
+   "object 40 mm beyond the tips": [
+    0.0,
+    3.7
+   ],
+   "point 300 mm ahead on the tool axis": [
+    0.0,
+    23.5
+   ],
+   "point 150 ahead, 100 below the tool axis": [
+    0.0,
+    -1.7
+   ],
+   "own body: tray +Y wall top edge": [
+    0.0,
+    -40.2
+   ],
+   "far finger edge (-Y) tip open": [
+    21.8,
+    -10.7
+   ]
+  },
+  "in_view": {
+   "fingertip A open (pad top, inner edge)": true,
+   "fingertip B open": true,
+   "fingertips closed": true,
+   "grip centre (object)": true,
+   "pad bottom, open": false,
+   "object 40 mm beyond the tips": true,
+   "point 300 mm ahead on the tool axis": true,
+   "point 150 ahead, 100 below the tool axis": true,
+   "own body: tray +Y wall top edge": false,
+   "far finger edge (-Y) tip open": true
+  },
+  "envelope_camera_group_claw_frame": {
+   "x": [
+    -37.5,
+    38.8
+   ],
+   "y": [
+    11.0,
+    119.2
+   ],
+   "z": [
+    25.6,
+    86.2
+   ]
+  },
+  "height_above_tool_axis": 119.2,
+  "height_above_housing_top_face": 70.4,
+  "swept_radius_camera_group": 122.3,
+  "mass_camera_group_g": 144.8,
+  "mount": "bent 5052-H32 .090 bracket (SendCutSend), 2x M3 x 6 from below into 2 SCS-tapped M3 holes in the base plate at ((30.5, 15.5), (-22.0, 15.5))"
+ },
+ "interference": {
+  "s=0.00": {
+   "pairs": 307,
+   "clashes": []
+  },
+  "s=11.88": {
+   "pairs": 312,
+   "clashes": []
+  },
+  "s=23.75": {
+   "pairs": 290,
+   "clashes": []
+  },
+  "s=35.62": {
+   "pairs": 293,
+   "clashes": []
+  },
+  "s=47.50": {
+   "pairs": 283,
+   "clashes": []
+  },
+  "j6": {
+   "pairs": 27,
+   "clashes": []
+  },
+  "j6pins": {
+   "pairs": 2,
+   "clashes": []
+  }
+ },
+ "mesh": {
+  "gap_a_closed": 0.068,
+  "gap_b_closed": 0.068,
+  "gap_a_open": 0.069,
+  "gap_b_open": 0.069,
+  "over_one_pitch (s, gap, overlap mm3)": [
+   [
+    20.0,
+    0.068,
+    0.0
+   ],
+   [
+    20.524,
+    0.069,
+    0.0
+   ],
+   [
+    21.047,
+    0.069,
+    0.0
+   ],
+   [
+    21.571,
+    0.068,
+    0.0
+   ],
+   [
+    22.094,
+    0.068,
+    0.0
+   ],
+   [
+    22.618,
+    0.07,
+    0.0
+   ],
+   [
+    23.142,
+    0.069,
+    0.0
+   ],
+   [
+    23.665,
+    0.068,
+    0.0
+   ],
+   [
+    24.189,
+    0.069,
+    0.0
+   ],
+   [
+    24.712,
+    0.068,
+    0.0
+   ],
+   [
+    25.236,
+    0.068,
+    0.0
+   ],
+   [
+    25.76,
+    0.069,
+    0.0
+   ],
+   [
+    26.283,
+    0.068,
+    0.0
+   ]
+  ],
+  "min_gap_over_one_pitch": 0.068,
+  "max_overlap_mm3": 0.0
+ },
+ "gaps": {
+  "motor rear to J6 screw heads": 1.2,
+  "J6 pin to H2 relief hole (radial)": 0.566,
+  "motor to standoff 0": 0.908,
+  "motor to standoff 1": 0.908,
+  "motor to standoff 3": 0.759,
+  "standoff bottom head to H1": 6.962,
+  "standoff top head to stator washer": 0.19,
+  "standoff 3 top head to carriage B": 0.8,
+  "standoff 3 top head to rail B": 0.6,
+  "disc to plate hole": 0.75,
+  "pinion-hub to plate": 13.897,
+  "pinion-hub to stator screw": 10.459,
+  "pinion-hub to stop lug (rack A)": 0.784,
+  "pinion to rack A stack": 0.068,
+  "pinion-hub to rack B": 0.068,
+  "pinion-hub to carriage": 3.349,
+  "pinion to finger": 0.7,
+  "pinion to finger B": 0.7,
+  "clamp screw head to finger": 2.87,
+  "open post to rack": 4.27,
+  "closed post to rack": 4.27,
+  "open post to lug plate": 0.974,
+  "closed post to lug plate": 0.974,
+  "lug plate to carriage B": 36.9,
+  "lug plate to skirt": 1.09,
+  "lug plate to spacers": 4.6,
+  "post to carriage": 0.5,
+  "closed post to carriage": 0.5,
+  "post to rail": 8.0,
+  "post to finger screw head": 1.62,
+  "jaw B closed post to rack A extension": 4.299,
+  "closed post to standoff-top screw": 51.373,
+  "rack lug to standoff-top screw": 8.016,
+  "rack lug to stator screw": 7.028,
+  "rack to rail": 6.27,
+  "rack A to rack B": 1.0,
+  "rack A extension to pinion": 0.068,
+  "finger A over rack B": 1.3,
+  "finger A to finger B": 6.0,
+  "rack to housing +X": 0.8,
+  "rack to housing -X": 0.8,
+  "carriage to housing": 0.8,
+  "finger screw head to rail": 4.241,
+  "finger screw head to plate": 11.27,
+  "standoff-top screw to carriage": 9.833,
+  "stator screw to carriage": 9.309,
+  "finger to housing": 14.808,
+  "pad to housing": 27.378,
+  "pad B to housing": 27.378,
+  "finger B to housing": 14.808,
+  "camera to finger": 43.333,
+  "camera cover to finger": 38.693,
+  "camera cover to rack": 22.396,
+  "camera bracket to housing +X": 0.0,
+  "camera bracket to housing -X": 0.0,
+  "camera bracket to finger": 30.15,
+  "camera bracket to motor": 0.459,
+  "camera bracket to standoff 0": 1.6,
+  "camera bracket to carriage": 6.18,
+  "camera bracket to rail": 3.18,
+  "camera bracket to rack": 17.45,
+  "camera to housing": 23.468,
+  "camera cover to housing": 18.592,
+  "camera cover to bracket": 0.0,
+  "camera to cover": 0.4,
+  "camera bracket screw head to housing": 0.0,
+  "camera lead to housing": 0.224,
+  "camera lead to bracket": 0.24,
+  "housing halves (seam)": 0.75,
+  "housing to J6 plate H2": 0.5,
+  "housing screw to standoff": 19.353
+ },
+ "stops": {
+  "open_stop_s": 48.5,
+  "closed_stop_s": -1.0,
+  "posts (open A, closed A, open B, closed B)": [
+   [
+    38.882306905057554,
+    16.0
+   ],
+   [
+    -31.382306905057554,
+    16.0
+   ],
+   [
+    -38.882306905057554,
+    -16.0
+   ],
+   [
+    31.382306905057554,
+    -16.0
+   ]
+  ],
+  "lug_to_open_post_at_full_open": 0.974,
+  "lug_to_open_post_at_stop": 0.0,
+  "lug_to_closed_post_at_closed": 0.974,
+  "lug_to_closed_post_at_stop": 0.0,
+  "jaw_B_lug_to_its_posts_at_stops": [
+   0.0,
+   0.0
+  ],
+  "carriage_front_to_rail_end_at_open_stop": 2.55,
+  "carriage_rear_to_rail_end_at_closed_stop": 2.55,
+  "rack_teeth_past_pitch_point_at_open_stop": 5.5,
+  "finger_faces_gap_at_closed_stop_without_pads": 4.0,
+  "rotor_angle_between_stops_deg": 202.6,
+  "interference_at_open_stop": {
+   "pairs": 280,
+   "clashes": []
+  },
+  "interference_at_closed_stop": {
+   "pairs": 303,
+   "clashes": []
+  },
+  "interference_at_access_position": {
+   "pairs": 308,
+   "clashes": []
+  }
+ },
+ "fov": {
+  "open": {
+   "parts_checked": 41,
+   "intrusions": [],
+   "pass": true
+  },
+  "closed": {
+   "parts_checked": 41,
+   "intrusions": [],
+   "pass": true
+  },
+  "fov_deg": [
+   110.0,
+   78.0
+  ],
+  "length": 500.0,
+  "allowed": "fingers + pads above the rack top, and the fingers own hardware inside the finger envelopes"
+ },
+ "rail_screw_access": {
+  "(-37.5, 33.5)": [
+   20.0,
+   48.5
+  ],
+  "(-12.5, 33.5)": [
+   45.0,
+   48.5
+  ],
+  "(37.5, 33.5)": [
+   -1.0,
+   5.0
+  ],
+  "(37.5, -33.5)": [
+   20.0,
+   48.5
+  ],
+  "(12.5, -33.5)": [
+   45.0,
+   48.5
+  ],
+  "(-37.5, -33.5)": [
+   -1.0,
+   5.0
+  ],
+  "all_reachable": true
+ },
+ "access": {
+  "finger_screws": "fitted on the bench: rack + finger sub-assembly, before the rack goes on the carriage"
+ },
+ "print_walls": {},
+ "tooth_model": {
+  "rack_root_fillets": 22,
+  "rack_tip_radii": 22,
+  "ring_root": "trochoid, generated",
+  "ring_involute_starts_at_r": 13.192
+ },
+ "finger_walls": {
+  "min_wall": 0.004,
+  "wall_p5": 1.9
+ },
+ "housing_walls": {
+  "+X": {
+   "min_wall": 0.648,
+   "wall_p5": 0.992
+  },
+  "-X": {
+   "min_wall": 0.383,
+   "wall_p5": 0.99
+  }
+ },
+ "cam_cover_walls": {
+  "min_wall": 1.909,
+  "wall_p5": 2.005
+ },
+ "plate_corners": {
+  "h1_j6_spacer": {
+   "sharp_internal_corners": 0,
+   "where": [],
+   "min_internal_radius": null,
+   "n_internal_arcs": 0,
+   "internal_radii": [],
+   "sharp_external_corners": 0
+  },
+  "h2_wrist_plate": {
+   "sharp_internal_corners": 0,
+   "where": [],
+   "min_internal_radius": 3.0,
+   "n_internal_arcs": 2,
+   "internal_radii": [
+    3.0
+   ],
+   "sharp_external_corners": 0
+  },
+  "base_plate": {
+   "sharp_internal_corners": 0,
+   "where": [],
+   "min_internal_radius": null,
+   "n_internal_arcs": 0,
+   "internal_radii": [],
+   "sharp_external_corners": 0
+  },
+  "hub_disc": {
+   "sharp_internal_corners": 0,
+   "where": [],
+   "min_internal_radius": null,
+   "n_internal_arcs": 0,
+   "internal_radii": [],
+   "sharp_external_corners": 0
+  },
+  "spacer_1": {
+   "sharp_internal_corners": 0,
+   "where": [],
+   "min_internal_radius": 4.3,
+   "n_internal_arcs": 6,
+   "internal_radii": [
+    4.3
+   ],
+   "sharp_external_corners": 12
+  },
+  "spacer_2": {
+   "sharp_internal_corners": 0,
+   "where": [],
+   "min_internal_radius": null,
+   "n_internal_arcs": 0,
+   "internal_radii": [],
+   "sharp_external_corners": 0
+  },
+  "spacer_3": {
+   "sharp_internal_corners": 0,
+   "where": [],
+   "min_internal_radius": null,
+   "n_internal_arcs": 0,
+   "internal_radii": [],
+   "sharp_external_corners": 0
+  },
+  "spacer_4": {
+   "sharp_internal_corners": 0,
+   "where": [],
+   "min_internal_radius": null,
+   "n_internal_arcs": 0,
+   "internal_radii": [],
+   "sharp_external_corners": 0
+  },
+  "pinion_plate": {
+   "sharp_internal_corners": 224,
+   "where": [
+    [
+     9.9398,
+     -8.4822,
+     4.5
+    ],
+    [
+     9.8626,
+     -8.386,
+     5.3
+    ],
+    [
+     7.0155,
+     -11.0241,
+     4.5
+    ],
+    [
+     9.7938,
+     -8.2817,
+     6.6
+    ],
+    [
+     6.931,
+     -10.9342,
+     5.3
+    ],
+    [
+     9.7344,
+     -8.164,
+     8.5
+    ],
+    [
+     6.8373,
+     -10.8516,
+     6.6
+    ],
+    [
+     9.6882,
+     -8.0242,
+     11.3
+    ]
+   ],
+   "min_internal_radius": null,
+   "n_internal_arcs": 0,
+   "internal_radii": [],
+   "sharp_external_corners": 196
+  },
+  "pinion_ring_plate": {
+   "sharp_internal_corners": 224,
+   "where": [
+    [
+     9.9398,
+     -8.4822,
+     4.5
+    ],
+    [
+     9.8626,
+     -8.386,
+     5.3
+    ],
+    [
+     7.0155,
+     -11.0241,
+     4.5
+    ],
+    [
+     9.7938,
+     -8.2817,
+     6.6
+    ],
+    [
+     6.931,
+     -10.9342,
+     5.3
+    ],
+    [
+     9.7344,
+     -8.164,
+     8.5
+    ],
+    [
+     6.8373,
+     -10.8516,
+     6.6
+    ],
+    [
+     9.6882,
+     -8.0242,
+     11.3
+    ]
+   ],
+   "min_internal_radius": null,
+   "n_internal_arcs": 0,
+   "internal_radii": [],
+   "sharp_external_corners": 196
+  },
+  "rack_plate": {
+   "sharp_internal_corners": 0,
+   "where": [],
+   "min_internal_radius": 0.6,
+   "n_internal_arcs": 41,
+   "internal_radii": [
+    0.6,
+    1.6,
+    2.5,
+    3.0
+   ],
+   "sharp_external_corners": 1,
+   "tooth_root_radii_exempt": 0.6,
+   "min_internal_radius_non_tooth": 1.6
+  },
+  "rack_plate_top": {
+   "sharp_internal_corners": 0,
+   "where": [],
+   "min_internal_radius": 0.6,
+   "n_internal_arcs": 43,
+   "internal_radii": [
+    0.6,
+    1.6,
+    2.5,
+    3.0,
+    3.2
+   ],
+   "sharp_external_corners": 5,
+   "tooth_root_radii_exempt": 0.6,
+   "min_internal_radius_non_tooth": 1.6
+  },
+  "rack_plate_bottom": {
+   "sharp_internal_corners": 0,
+   "where": [],
+   "min_internal_radius": 0.6,
+   "n_internal_arcs": 41,
+   "internal_radii": [
+    0.6,
+    1.6,
+    2.5,
+    3.0
+   ],
+   "sharp_external_corners": 1,
+   "tooth_root_radii_exempt": 0.6,
+   "min_internal_radius_non_tooth": 1.6
+  },
+  "cam_bracket": {
+   "sharp_internal_corners": 0,
+   "where": [],
+   "min_internal_radius": 1.2,
+   "n_internal_arcs": 14,
+   "internal_radii": [
+    1.2,
+    1.71,
+    3.0
+   ],
+   "sharp_external_corners": 1
+  },
+  "lug_plate": {
+   "sharp_internal_corners": 0,
+   "where": [],
+   "min_internal_radius": 1.5,
+   "n_internal_arcs": 10,
+   "internal_radii": [
+    1.5,
+    1.6
+   ],
+   "sharp_external_corners": 6
+  }
+ },
+ "plate_corners_ok": false,
+ "threads": {
+  "J6: M4 x 10 + DIN 125 into RS05 output": {
+   "screw_L": 10,
+   "under_head": 7.16,
+   "engaged": 2.84,
+   "to_bottom": 0.66,
+   "note": "manual thread depth 3.5"
+  },
+  "disc: M4 x 8 ISO 7380 + ISO 7092 through the .190 disc into the RS05 rotor": {
+   "screw_L": 8,
+   "under_head": 5.25,
+   "engaged": 2.75,
+   "to_bottom": 0.75,
+   "note": ""
+  },
+  "base plate -> stator: M3 x 10 + DIN 433": {
+   "screw_L": 10,
+   "under_head": 3.68,
+   "engaged": 6.32,
+   "to_bottom": 0.68,
+   "note": "lead-in 2.5 + 5.5 thread, manual 7"
+  },
+  "rack -> MGN12H: M3 x 16 ISO 7380 through 4 x 7075 .125 + 5052 .050": {
+   "screw_L": 16,
+   "under_head": 13.97,
+   "engaged": 2.03,
+   "to_bottom": 1.47,
+   "note": "carriage thread 3.5 (MGN12H, verify)"
+  },
+  "rack outer -> MGN12H: M3 x 14 ISO 7380 + DIN 433, sunk in the top plate": {
+   "screw_L": 14,
+   "under_head": 11.29,
+   "engaged": 2.71,
+   "to_bottom": 0.79,
+   "note": "carriage thread 3.5"
+  },
+  "standoff top: M4 x 10 ISO 7380 from the plate top": {
+   "screw_L": 10,
+   "under_head": 3.18,
+   "engaged": 6.82,
+   "to_bottom": 1.18,
+   "note": "brass F-F: thread >= 8 deep each end (verify on the uxcell part)"
+  },
+  "standoff bottom: M4 x 10 ISO 7380 from under H2": {
+   "screw_L": 10,
+   "under_head": 3.18,
+   "engaged": 6.82,
+   "to_bottom": 1.18,
+   "note": "brass F-F: thread >= 8 deep each end"
+  },
+  "stop post: M4 x 10 from below (post threaded through, 10 long)": {
+   "screw_L": 10,
+   "under_head": 3.18,
+   "engaged": 6.82,
+   "to_bottom": 3.18,
+   "note": "through thread; tip 3.2 below the post top"
+  },
+  "housing: M4 x 10 into the plate (through tap)": {
+   "screw_L": 10,
+   "under_head": 6.0,
+   "engaged": 4.0,
+   "to_bottom": 95.0,
+   "note": "through: tip 0.82 above the plate top"
+  },
+  "camera bracket: M3 x 8 into the plate (through tap)": {
+   "screw_L": 8,
+   "under_head": 4.06,
+   "engaged": 3.94,
+   "to_bottom": 95.06,
+   "note": "through: tip 0.76 above the plate top (rail / carriage clear)"
+  },
+  "finger: M4 x 25 ISO 7380 + DIN 125 into a DIN 985 nyloc on DIN 125 (4 per finger)": {
+   "screw_L": 25,
+   "under_head": 19.05,
+   "engaged": 5.0,
+   "to_bottom": -0.95,
+   "note": "nut 5.0: tip 0.95 past the nyloc, 6.69 under the bridge top"
+  },
+  "finger bolts 3, 4: M4 x 30 ISO 7380 from the bridge top into the SCS-tapped bottom rack plate": {
+   "screw_L": 30,
+   "under_head": 27.72,
+   "engaged": 2.28,
+   "to_bottom": 0.89,
+   "note": "through tap into the bottom plate: tip 0.89 above the stack bottom"
+  },
+  "pinion stack clamp: 3x M4 x 25 through 7 x 304 + 3 spacers into the .190 6061 disc (SCS tap), 2.0 N.m": {
+   "screw_L": 25,
+   "under_head": 21.72,
+   "engaged": 3.28,
+   "to_bottom": 1.47,
+   "note": "through tap: 3.28 engaged, tip 1.47 above the rotor face"
+  },
+  "camera cover: M3 x 10 through the 6.0 tab into the bracket (SCS tap)": {
+   "screw_L": 10,
+   "under_head": 6.0,
+   "engaged": 4.0,
+   "to_bottom": 95.0,
+   "note": "through: 4.06 engaged, tip -0.06 behind the plate"
+  },
+  "min_to_bottom_blind": 0.66
+ },
+ "bracket": {
+  "at the lens / cover front": {
+   "lever_bend1_mm": 38.4,
+   "sigma_bend1_MPa": 23.3,
+   "SF_yield_bend1": 8.27,
+   "lever_bend2_mm": 49.5,
+   "sigma_bend2_MPa": 30.0,
+   "SF_yield_bend2": 6.43,
+   "lever_window_mm": 41.4,
+   "sigma_window_MPa": 44.3,
+   "SF_yield_window": 4.36
+  },
+  "at the board top edge": {
+   "lever_bend1_mm": 61.8,
+   "sigma_bend1_MPa": 37.5,
+   "SF_yield_bend1": 5.15,
+   "lever_bend2_mm": 53.9,
+   "sigma_bend2_MPa": 32.7,
+   "SF_yield_bend2": 5.9,
+   "lever_window_mm": 40.7,
+   "sigma_window_MPa": 43.6,
+   "SF_yield_window": 4.43
+  },
+  "foot screws": {
+   "prying heel to screw mm": 34.0,
+   "tension each N (lens knock)": 57.0,
+   "M3 strip in 3.18 6061 N (est)": 3226.0,
+   "SF_strip": 56.6
+  },
+  "legs_width": 60.0,
+  "plate_width_net_at_window": 34.0,
+  "stock": "5052-H32 4.06, inner radius 4.06, K 0.44",
+  "bends": [
+   [
+    38.5,
+    45.13,
+    -65.0
+   ],
+   [
+    66.82,
+    77.02,
+    100.0
+   ]
+  ],
+  "flat_length": 131.7,
+  "plate_start_board_y": -33.67,
+  "M2_slot_edge_to_bend2": 15.42,
+  "L_cut": {
+   "free corner": "x > 4.0, board y -20.0 .. -4.0 (connector corner, no material; open to the side edge)",
+   "net width below the cut": 34.0,
+   "cover screw hole edge to the cut": 6.75
+  },
+  "rule_2t_plus_r": 12.18,
+  "foot_hole_edge_to_bend1": 32.15,
+  "mass_g": 78.2,
+  "outline_min_radius": 1.48
+ },
+ "finger_strength": {
+  "z=105.7": {
+   "pinch30_MPa": 0.9,
+   "knock50_MPa": 0.31,
+   "grip_3.5_one_jaw_MPa": 2.7,
+   "grip_5.5_MPa": 4.25,
+   "SF_min": 13.0
+  },
+  "z=119.7": {
+   "pinch30_MPa": 1.41,
+   "knock50_MPa": 0.43,
+   "grip_3.5_one_jaw_MPa": 2.01,
+   "grip_5.5_MPa": 3.16,
+   "SF_min": 17.5
+  },
+  "z=137.1": {
+   "pinch30_MPa": 1.51,
+   "knock50_MPa": 0.5,
+   "grip_3.5_one_jaw_MPa": 0.0,
+   "grip_5.5_MPa": 0.0,
+   "SF_min": 27.5
+  },
+  "z=154.4": {
+   "pinch30_MPa": 1.25,
+   "knock50_MPa": 0.47,
+   "grip_3.5_one_jaw_MPa": 0.0,
+   "grip_5.5_MPa": 0.0,
+   "SF_min": 32.0
+  }
+ },
+ "neck": {
+  "d": 65.0,
+  "z": [
+   3.18,
+   56.36
+  ],
+  "spine_+Y": {
+   "x": [
+    -9.5,
+    9.5
+   ],
+   "y_max": 36.5,
+   "z": [
+    6.86,
+    56.36
+   ]
+  }
+ }
+}
