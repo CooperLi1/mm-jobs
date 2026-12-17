@@ -1,0 +1,657 @@
+{
+ "parts": {
+  "base_FL": {
+   "part": "base_FL",
+   "mat": "PETG white",
+   "printer": "H2S",
+   "qty": 1,
+   "sup": "on (grid)",
+   "part_g": 701.0,
+   "support_g": 134.0,
+   "purge_g": 0.1,
+   "weight_g": 835.11,
+   "h": 17.89,
+   "on_support_g": 134.0,
+   "on_h": 17.89,
+   "subs": [
+    ""
+   ],
+   "md5": "fe3e3cb82d9e",
+   "solid_g": 1042.0,
+   "part_over_solid": false
+  },
+  "base_FR": {
+   "part": "base_FR",
+   "mat": "PETG white",
+   "printer": "H2S",
+   "qty": 1,
+   "sup": "on (grid)",
+   "part_g": 767.1,
+   "support_g": 126.0,
+   "purge_g": 0.1,
+   "weight_g": 893.29,
+   "h": 17.740277777777777,
+   "on_support_g": 126.0,
+   "on_h": 17.740277777777777,
+   "subs": [
+    ""
+   ],
+   "md5": "cbf311f3f4d5",
+   "solid_g": 1189.0,
+   "part_over_solid": false
+  },
+  "base_ML": {
+   "part": "base_ML",
+   "mat": "PETG white",
+   "printer": "H2S",
+   "qty": 1,
+   "sup": "on (grid)",
+   "part_g": 690.5,
+   "support_g": 244.9,
+   "purge_g": 0.1,
+   "weight_g": 935.52,
+   "h": 20.02166666666667,
+   "on_support_g": 244.9,
+   "on_h": 20.02166666666667,
+   "subs": [
+    ""
+   ],
+   "md5": "0b3190ca20bf",
+   "solid_g": 915.0,
+   "part_over_solid": false
+  },
+  "base_MR": {
+   "part": "base_MR",
+   "mat": "PETG white",
+   "printer": "H2S",
+   "qty": 1,
+   "sup": "on (grid)",
+   "part_g": 736.2,
+   "support_g": 242.2,
+   "purge_g": 0.1,
+   "weight_g": 978.53,
+   "h": 20.044444444444444,
+   "on_support_g": 242.2,
+   "on_h": 20.044444444444444,
+   "subs": [
+    ""
+   ],
+   "md5": "01746d9952da",
+   "solid_g": 994.0,
+   "part_over_solid": false
+  },
+  "base_RL": {
+   "part": "base_RL",
+   "mat": "PETG white",
+   "printer": "H2S",
+   "qty": 1,
+   "sup": "on (grid)",
+   "part_g": 662.8,
+   "support_g": 40.6,
+   "purge_g": 0.1,
+   "weight_g": 703.61,
+   "h": 13.522222222222222,
+   "on_support_g": 40.6,
+   "on_h": 13.522222222222222,
+   "subs": [
+    ""
+   ],
+   "md5": "e8f4690dcd44",
+   "solid_g": 1081.0,
+   "part_over_solid": false
+  },
+  "base_RR": {
+   "part": "base_RR",
+   "mat": "PETG white",
+   "printer": "H2S",
+   "qty": 1,
+   "sup": "on (grid)",
+   "part_g": 643.5,
+   "support_g": 74.5,
+   "purge_g": 0.1,
+   "weight_g": 718.16,
+   "h": 14.479722222222222,
+   "on_support_g": 74.5,
+   "on_h": 14.479722222222222,
+   "subs": [
+    ""
+   ],
+   "md5": "2218a6991817",
+   "solid_g": 1043.0,
+   "part_over_solid": false
+  },
+  "collar": {
+   "part": "collar",
+   "mat": "PETG white",
+   "printer": "H2S",
+   "qty": 1,
+   "sup": "on (tree)",
+   "part_g": 890.5,
+   "support_g": 15.1,
+   "purge_g": 0.1,
+   "weight_g": 905.82,
+   "h": 15.849722222222223,
+   "on_support_g": 15.1,
+   "on_h": 15.849722222222223,
+   "subs": [
+    ""
+   ],
+   "md5": "c52dfab87692",
+   "solid_g": 1383.0,
+   "part_over_solid": false
+  },
+  "crown": {
+   "part": "crown",
+   "mat": "PETG white",
+   "printer": "H2S",
+   "qty": 1,
+   "sup": "on (tree)",
+   "part_g": 590.7,
+   "support_g": 396.1,
+   "purge_g": 0.1,
+   "weight_g": 986.96,
+   "h": 36.28944444444444,
+   "on_support_g": 396.1,
+   "on_h": 36.28944444444444,
+   "subs": [
+    ""
+   ],
+   "md5": "d76e73d2e9ee",
+   "solid_g": 1029.0,
+   "part_over_solid": false
+  },
+  "dome_L": {
+   "part": "dome_L",
+   "mat": "PETG white",
+   "printer": "H2S",
+   "qty": 1,
+   "sup": "on (tree)",
+   "part_g": 736.7,
+   "support_g": 46.5,
+   "purge_g": 0.1,
+   "weight_g": 783.37,
+   "h": 14.063611111111111,
+   "on_support_g": 46.5,
+   "on_h": 14.063611111111111,
+   "subs": [
+    ""
+   ],
+   "md5": "54230e175a22",
+   "solid_g": 1061.0,
+   "part_over_solid": false
+  },
+  "dome_R": {
+   "part": "dome_R",
+   "mat": "PETG white",
+   "printer": "H2S",
+   "qty": 1,
+   "sup": "on (tree)",
+   "part_g": 736.8,
+   "support_g": 45.9,
+   "purge_g": 0.1,
+   "weight_g": 782.83,
+   "h": 14.035555555555556,
+   "on_support_g": 45.9,
+   "on_h": 14.035555555555556,
+   "subs": [
+    ""
+   ],
+   "md5": "dcdcef8e80b2",
+   "solid_g": 1061.0,
+   "part_over_solid": false
+  },
+  "guard_L": {
+   "part": "guard_L",
+   "mat": "PETG white",
+   "printer": "H2S",
+   "qty": 1,
+   "sup": "off",
+   "part_g": 125.4,
+   "support_g": 0.0,
+   "purge_g": 0.1,
+   "weight_g": 125.53,
+   "h": 2.861666666666667,
+   "on_support_g": 2.3,
+   "on_h": 3.043888888888889,
+   "subs": [
+    ""
+   ],
+   "md5": "d146cc43be2c",
+   "solid_g": 181.0,
+   "part_over_solid": false
+  },
+  "guard_R": {
+   "part": "guard_R",
+   "mat": "PETG white",
+   "printer": "H2S",
+   "qty": 1,
+   "sup": "off",
+   "part_g": 125.4,
+   "support_g": 0.0,
+   "purge_g": 0.1,
+   "weight_g": 125.55,
+   "h": 2.8608333333333333,
+   "on_support_g": 3.2,
+   "on_h": 3.1,
+   "subs": [
+    ""
+   ],
+   "md5": "c0e9dd04e53a",
+   "solid_g": 181.0,
+   "part_over_solid": false
+  },
+  "lid": {
+   "part": "lid",
+   "mat": "PETG white",
+   "printer": "H2S",
+   "qty": 1,
+   "sup": "on (tree)",
+   "part_g": 163.7,
+   "support_g": 80.9,
+   "purge_g": 0.1,
+   "weight_g": 244.69,
+   "h": 9.81861111111111,
+   "on_support_g": 80.9,
+   "on_h": 9.81861111111111,
+   "subs": [
+    ""
+   ],
+   "md5": "a088acd5f10f",
+   "solid_g": 322.0,
+   "part_over_solid": false
+  },
+  "shell_L": {
+   "part": "shell_L",
+   "mat": "PETG white",
+   "printer": "H2S",
+   "qty": 1,
+   "sup": "on (tree)",
+   "part_g": 669.0,
+   "support_g": 278.1,
+   "purge_g": 0.1,
+   "weight_g": 947.23,
+   "h": 25.339444444444446,
+   "on_support_g": 278.1,
+   "on_h": 25.339444444444446,
+   "subs": [
+    ""
+   ],
+   "md5": "fe69dc55a460",
+   "solid_g": 813.0,
+   "part_over_solid": false
+  },
+  "shell_R": {
+   "part": "shell_R",
+   "mat": "PETG white",
+   "printer": "H2S",
+   "qty": 1,
+   "sup": "on (tree)",
+   "part_g": 661.2,
+   "support_g": 267.0,
+   "purge_g": 0.1,
+   "weight_g": 928.31,
+   "h": 24.571666666666665,
+   "on_support_g": 267.0,
+   "on_h": 24.571666666666665,
+   "subs": [
+    ""
+   ],
+   "md5": "b35377285443",
+   "solid_g": 798.0,
+   "part_over_solid": false
+  },
+  "tier_1": {
+   "part": "tier_1",
+   "mat": "PETG white",
+   "printer": "H2S",
+   "qty": 1,
+   "sup": "on (tree)",
+   "part_g": 1615.0,
+   "support_g": 0.4,
+   "purge_g": 0.2,
+   "weight_g": 1615.63,
+   "h": 34.0925,
+   "on_support_g": 0.4,
+   "on_h": 34.0925,
+   "subs": [
+    "zone",
+    "rest"
+   ],
+   "md5": "97a245f93102",
+   "solid_g": 2501.0,
+   "part_over_solid": false
+  },
+  "tier_2": {
+   "part": "tier_2",
+   "mat": "PETG white",
+   "printer": "H2S",
+   "qty": 1,
+   "sup": "on (tree)",
+   "part_g": 1604.5,
+   "support_g": 1.5,
+   "purge_g": 0.2,
+   "weight_g": 1606.31,
+   "h": 33.66,
+   "on_support_g": 1.5,
+   "on_h": 33.66,
+   "subs": [
+    "zone",
+    "rest"
+   ],
+   "md5": "d13564695b19",
+   "solid_g": 2469.0,
+   "part_over_solid": false
+  },
+  "tier_3": {
+   "part": "tier_3",
+   "mat": "PETG white",
+   "printer": "H2S",
+   "qty": 1,
+   "sup": "on (tree)",
+   "part_g": 1677.5,
+   "support_g": 114.5,
+   "purge_g": 0.2,
+   "weight_g": 1792.29,
+   "h": 38.32166666666667,
+   "on_support_g": 114.5,
+   "on_h": 38.32166666666667,
+   "subs": [
+    "zone",
+    "rest"
+   ],
+   "md5": "dbad5b84e12e",
+   "solid_g": 2558.0,
+   "part_over_solid": false
+  },
+  "well_tray": {
+   "part": "well_tray",
+   "mat": "PETG white",
+   "printer": "H2S",
+   "qty": 1,
+   "sup": "on (tree)",
+   "part_g": 377.0,
+   "support_g": 78.7,
+   "purge_g": 0.1,
+   "weight_g": 455.85,
+   "h": 8.459722222222222,
+   "on_support_g": 78.7,
+   "on_h": 8.459722222222222,
+   "subs": [
+    ""
+   ],
+   "md5": "0f43b10006c4",
+   "solid_g": 404.0,
+   "part_over_solid": false
+  },
+  "cb1_hood": {
+   "part": "cb1_hood",
+   "mat": "PETG white",
+   "printer": "P1P",
+   "qty": 1,
+   "sup": "off",
+   "part_g": 23.4,
+   "support_g": 0.0,
+   "purge_g": 0.1,
+   "weight_g": 23.55,
+   "h": 0.5919444444444445,
+   "on_support_g": 9.9,
+   "on_h": 1.3658333333333332,
+   "subs": [
+    ""
+   ],
+   "md5": "ccc98283a11e",
+   "solid_g": 26.0,
+   "part_over_solid": false
+  },
+  "curtain": {
+   "part": "curtain",
+   "mat": "TPU 95A dark grey",
+   "printer": "P1P",
+   "qty": 2,
+   "sup": "off",
+   "part_g": 1.7,
+   "support_g": 0.0,
+   "purge_g": 0.1,
+   "weight_g": 1.79,
+   "h": 0.07888888888888888,
+   "on_support_g": 0.0,
+   "on_h": 0.07888888888888888,
+   "subs": [
+    ""
+   ],
+   "md5": "6c004f15c3a7",
+   "solid_g": 6.0,
+   "part_over_solid": false
+  },
+  "deck_guard_L": {
+   "part": "deck_guard_L",
+   "mat": "PETG white",
+   "printer": "P1P",
+   "qty": 1,
+   "sup": "on (grid)",
+   "part_g": 34.9,
+   "support_g": 24.6,
+   "purge_g": 0.1,
+   "weight_g": 59.65,
+   "h": 2.060277777777778,
+   "on_support_g": 24.6,
+   "on_h": 2.060277777777778,
+   "subs": [
+    ""
+   ],
+   "md5": "6ed5a5ee0d50",
+   "solid_g": null,
+   "part_over_solid": false
+  },
+  "deck_guard_R": {
+   "part": "deck_guard_R",
+   "mat": "PETG white",
+   "printer": "P1P",
+   "qty": 1,
+   "sup": "on (grid)",
+   "part_g": 35.0,
+   "support_g": 24.6,
+   "purge_g": 0.1,
+   "weight_g": 59.65,
+   "h": 2.0722222222222224,
+   "on_support_g": 24.6,
+   "on_h": 2.0722222222222224,
+   "subs": [
+    ""
+   ],
+   "md5": "a7ec5e6e4974",
+   "solid_g": null,
+   "part_over_solid": false
+  },
+  "estop_blank": {
+   "part": "estop_blank",
+   "mat": "PETG black",
+   "printer": "P1P",
+   "qty": 1,
+   "sup": "off",
+   "part_g": 5.8,
+   "support_g": 0.0,
+   "purge_g": 0.1,
+   "weight_g": 5.97,
+   "h": 0.14027777777777778,
+   "on_support_g": 0.0,
+   "on_h": 0.14027777777777778,
+   "subs": [
+    ""
+   ],
+   "md5": "8973f4e24550",
+   "solid_g": 8.0,
+   "part_over_solid": false
+  },
+  "estop_frame": {
+   "part": "estop_frame",
+   "mat": "PETG black",
+   "printer": "P1P",
+   "qty": 1,
+   "sup": "on (tree)",
+   "part_g": 57.7,
+   "support_g": 4.2,
+   "purge_g": 0.1,
+   "weight_g": 61.99,
+   "h": 1.7922222222222222,
+   "on_support_g": 4.2,
+   "on_h": 1.7922222222222222,
+   "subs": [
+    ""
+   ],
+   "md5": "0a71a149c51f",
+   "solid_g": 112.0,
+   "part_over_solid": false
+  },
+  "led_rail_+Y": {
+   "part": "led_rail_+Y",
+   "mat": "PETG white",
+   "printer": "P1P",
+   "qty": 1,
+   "sup": "on (tree)",
+   "part_g": 49.8,
+   "support_g": 23.0,
+   "purge_g": 0.1,
+   "weight_g": 72.95,
+   "h": 3.528888888888889,
+   "on_support_g": 23.0,
+   "on_h": 3.528888888888889,
+   "subs": [
+    ""
+   ],
+   "md5": "0a7e1501c92a",
+   "solid_g": 73.0,
+   "part_over_solid": false
+  },
+  "led_rail_-Y": {
+   "part": "led_rail_-Y",
+   "mat": "PETG white",
+   "printer": "P1P",
+   "qty": 1,
+   "sup": "off",
+   "part_g": 34.3,
+   "support_g": 0.0,
+   "purge_g": 0.1,
+   "weight_g": 34.39,
+   "h": 1.3055555555555556,
+   "on_support_g": 11.5,
+   "on_h": 2.160833333333333,
+   "subs": [
+    ""
+   ],
+   "md5": "ae8c32371839",
+   "solid_g": 41.0,
+   "part_over_solid": false
+  },
+  "mast_boot": {
+   "part": "mast_boot",
+   "mat": "TPU 95A dark grey",
+   "printer": "P1P",
+   "qty": 1,
+   "sup": "off",
+   "part_g": 7.9,
+   "support_g": 0.0,
+   "purge_g": 0.1,
+   "weight_g": 8.04,
+   "h": 0.2475,
+   "on_support_g": 0.0,
+   "on_h": 0.2475,
+   "subs": [
+    ""
+   ],
+   "md5": "7be4169146e5",
+   "solid_g": 8.0,
+   "part_over_solid": false
+  },
+  "mic_disc": {
+   "part": "mic_disc",
+   "mat": "PETG white",
+   "printer": "P1P",
+   "qty": 4,
+   "sup": "off",
+   "part_g": 0.1,
+   "support_g": 0.0,
+   "purge_g": 0.1,
+   "weight_g": 0.16,
+   "h": 0.023055555555555555,
+   "on_support_g": 0.0,
+   "on_h": 0.023055555555555555,
+   "subs": [
+    ""
+   ],
+   "md5": "5bceceb3c93c",
+   "solid_g": 0.0,
+   "part_over_solid": false
+  },
+  "pc_cap": {
+   "part": "pc_cap",
+   "mat": "PETG white",
+   "printer": "P1P",
+   "qty": 1,
+   "sup": "on (tree)",
+   "part_g": 55.1,
+   "support_g": 20.2,
+   "purge_g": 0.1,
+   "weight_g": 75.47,
+   "h": 3.003888888888889,
+   "on_support_g": 20.2,
+   "on_h": 3.003888888888889,
+   "subs": [
+    ""
+   ],
+   "md5": "725f8ecc4fb3",
+   "solid_g": 70.0,
+   "part_over_solid": false
+  },
+  "shroud_front": {
+   "part": "shroud_front",
+   "mat": "PETG black",
+   "printer": "P1P",
+   "qty": 1,
+   "sup": "on (tree)",
+   "part_g": 58.3,
+   "support_g": 16.5,
+   "purge_g": 0.1,
+   "weight_g": 74.9,
+   "h": 3.2936111111111113,
+   "on_support_g": 16.5,
+   "on_h": 3.2936111111111113,
+   "subs": [
+    ""
+   ],
+   "md5": "af6ba5ddd100",
+   "solid_g": 362.0,
+   "part_over_solid": false
+  },
+  "shroud_rear": {
+   "part": "shroud_rear",
+   "mat": "PETG black",
+   "printer": "P1P",
+   "qty": 1,
+   "sup": "off",
+   "part_g": 20.3,
+   "support_g": 0.0,
+   "purge_g": 0.1,
+   "weight_g": 20.48,
+   "h": 0.9125,
+   "on_support_g": 1.4,
+   "on_h": 0.9888888888888889,
+   "subs": [
+    ""
+   ],
+   "md5": "0b5cb5aaab73",
+   "solid_g": 102.0,
+   "part_over_solid": false
+  }
+ },
+ "colour_g": {
+  "white": 16690.890000000003,
+  "TPU": 11.62,
+  "black": 163.34
+ },
+ "hours": {
+  "H2S": 363.92277777777775,
+  "P1P": 19.19888888888889
+ },
+ "missing": []
+}

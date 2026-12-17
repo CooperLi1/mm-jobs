@@ -1,0 +1,1263 @@
+{
+ "sites": {
+  "0,200": {
+   "ang": 0.0,
+   "reliefs": [],
+   "hard_reliefs": [
+    [
+     7.8,
+     40.0,
+     209.65,
+     212.6,
+     157.4,
+     287.1
+    ],
+    [
+     -40.0,
+     -7.8,
+     209.65,
+     212.6,
+     61.45,
+     287.1
+    ],
+    [
+     -12.33,
+     12.33,
+     209.65,
+     240.0,
+     61.45,
+     287.1
+    ]
+   ],
+   "core": [
+    [
+     49.95,
+     68.75,
+     11.67875861377738
+    ],
+    [
+     272.65,
+     289.95,
+     11.67875861377738
+    ],
+    [
+     68.74,
+     272.65999999999997,
+     6.5
+    ]
+   ],
+   "cyl_reliefs": [],
+   "port_only_reliefs": [
+    {
+     "other": "wire 035 W47 + (WG22 > camera injector A7 J7.1)",
+     "box": [
+      5.54,
+      14.0,
+      186.0,
+      194.23,
+      118.96,
+      127.64
+     ]
+    },
+    {
+     "other": "wire 036 W47 GND (WG2 > A7 J7.2)",
+     "box": [
+      6.65,
+      14.0,
+      186.0,
+      192.99,
+      117.46,
+      124.88
+     ]
+    }
+   ],
+   "scores": {
+    "0.0": 7787.85
+   },
+   "relieved_from": [
+    "elec mount:_side_panel_L_(5052_.187,_SCS-tapped_M4)"
+   ],
+   "residual": [
+    {
+     "other": "wire 035 W47 + (WG22 > camera injector A7 J7.1)",
+     "vol": 9.43,
+     "bbox": [
+      7.5,
+      12.0,
+      188.0,
+      192.2,
+      121.0,
+      125.6
+     ]
+    },
+    {
+     "other": "wire 036 W47 GND (WG2 > A7 J7.2)",
+     "vol": 3.47,
+     "bbox": [
+      8.6,
+      12.0,
+      188.0,
+      191.0,
+      119.5,
+      122.9
+     ]
+    }
+   ],
+   "gaps_after_relief": [
+    [
+     "elec mount:_side_panel_L_(5052_.187,_SCS-tapped_M4)",
+     0.6
+    ]
+   ],
+   "nut_walls": [
+    [
+     "elec mount:_side_panel_L_(5052_.187,_SCS-tapped_M4)",
+     3.0,
+     3.75
+    ]
+   ],
+   "vol": 115881.4,
+   "L": 238.0
+  },
+  "165,200": {
+   "ang": 0.0,
+   "reliefs": [],
+   "hard_reliefs": [
+    [
+     172.8,
+     205.0,
+     192.9,
+     212.6,
+     61.45,
+     287.1
+    ],
+    [
+     125.0,
+     157.2,
+     209.65,
+     212.6,
+     61.45,
+     287.1
+    ],
+    [
+     152.67,
+     177.6,
+     207.8,
+     240.0,
+     61.45,
+     287.1
+    ],
+    [
+     172.78,
+     174.0,
+     207.78,
+     209.0,
+     124.4,
+     287.1
+    ]
+   ],
+   "core": [
+    [
+     49.95,
+     68.75,
+     11.67875861377738
+    ],
+    [
+     272.65,
+     289.95,
+     11.67875861377738
+    ],
+    [
+     68.74,
+     272.65999999999997,
+     6.5
+    ]
+   ],
+   "cyl_reliefs": [],
+   "port_only_reliefs": [],
+   "scores": {
+    "0.0": 14572.46
+   },
+   "relieved_from": [
+    "elec mount:_side_panel_L_(5052_.187,_SCS-tapped_M4)"
+   ],
+   "residual": [],
+   "gaps_after_relief": [
+    [
+     "elec mount:_side_panel_L_(5052_.187,_SCS-tapped_M4)",
+     0.6
+    ]
+   ],
+   "nut_walls": [
+    [
+     "elec mount:_side_panel_L_(5052_.187,_SCS-tapped_M4)",
+     1.99,
+     2.74
+    ]
+   ],
+   "vol": 92396.2,
+   "L": 238.0
+  },
+  "-165,166": {
+   "ang": 0.0,
+   "reliefs": [
+    [
+     -179.0,
+     -174.5,
+     153.34,
+     178.66,
+     198.27,
+     205.46
+    ]
+   ],
+   "hard_reliefs": [
+    [
+     -205.0,
+     -175.9,
+     154.74,
+     177.26,
+     202.85,
+     289.55
+    ],
+    [
+     -177.6,
+     -175.9,
+     173.8,
+     206.0,
+     202.85,
+     289.55
+    ],
+    [
+     -177.6,
+     -175.9,
+     126.0,
+     158.2,
+     202.85,
+     289.55
+    ]
+   ],
+   "core": [
+    [
+     49.95,
+     68.75,
+     11.67875861377738
+    ],
+    [
+     272.65,
+     289.95,
+     11.67875861377738
+    ],
+    [
+     68.74,
+     272.65999999999997,
+     6.5
+    ]
+   ],
+   "cyl_reliefs": [],
+   "port_only_reliefs": [],
+   "scores": {
+    "0.0": 897.87
+   },
+   "relieved_from": [
+    "elec mount:_battery_tray_(5052_.125_flat,_6_csk;_rev_12)",
+    "elec mount:_battery_hold-down_post_L2_(printed_PETG;_rev_12)"
+   ],
+   "residual": [],
+   "gaps_after_relief": [
+    [
+     "elec mount:_battery_tray_(5052_.125_flat,_6_csk;_rev_12)",
+     2.0
+    ],
+    [
+     "elec mount:_battery_hold-down_post_L2_(printed_PETG;_rev_12)",
+     0.6
+    ]
+   ],
+   "nut_walls": [
+    [
+     "elec mount:_battery_hold-down_post_L2_(printed_PETG;_rev_12)",
+     3.24,
+     3.99
+    ]
+   ],
+   "vol": 125389.8,
+   "L": 238.0
+  },
+  "11,278": {
+   "ang": 0.0,
+   "reliefs": [],
+   "hard_reliefs": [],
+   "core": [
+    [
+     49.95,
+     68.75,
+     11.67875861377738
+    ],
+    [
+     272.65,
+     289.95,
+     11.67875861377738
+    ],
+    [
+     68.74,
+     272.65999999999997,
+     6.5
+    ]
+   ],
+   "cyl_reliefs": [],
+   "port_only_reliefs": [],
+   "scores": {
+    "0.0": 0.0
+   },
+   "relieved_from": [],
+   "residual": [],
+   "gaps_after_relief": [],
+   "nut_walls": [],
+   "vol": 127743.3,
+   "L": 238.0
+  },
+  "-145,278": {
+   "ang": 60.0,
+   "reliefs": [],
+   "hard_reliefs": [
+    [
+     -138.6,
+     -131.94,
+     265.8,
+     276.19,
+     55.85,
+     62.9
+    ],
+    [
+     -138.6,
+     -131.94,
+     265.8,
+     276.19,
+     55.85,
+     62.9
+    ],
+    [
+     -138.9,
+     -128.81,
+     261.81,
+     276.9,
+     56.46,
+     63.2
+    ],
+    [
+     -138.9,
+     -128.81,
+     261.81,
+     276.9,
+     56.46,
+     63.2
+    ]
+   ],
+   "core": [
+    [
+     49.95,
+     68.75,
+     11.67875861377738
+    ],
+    [
+     272.65,
+     289.95,
+     11.67875861377738
+    ],
+    [
+     68.74,
+     272.65999999999997,
+     6.5
+    ]
+   ],
+   "cyl_reliefs": [
+    [
+     -127.0,
+     271.0,
+     7.0,
+     262.0,
+     297.0
+    ]
+   ],
+   "port_only_reliefs": [],
+   "scores": {
+    "60.0": 42.12
+   },
+   "relieved_from": [
+    "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+    "elec fastener 68"
+   ],
+   "residual": [],
+   "gaps_after_relief": [
+    [
+     "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+     0.48
+    ],
+    [
+     "elec fastener 68",
+     0.48
+    ]
+   ],
+   "nut_walls": [
+    [
+     "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+     2.74,
+     3.49
+    ],
+    [
+     "elec fastener 68",
+     2.74,
+     3.49
+    ],
+    [
+     "tool access cylinder r7.0 x -127 z 271",
+     5.44,
+     5.59
+    ]
+   ],
+   "vol": 127190.8,
+   "L": 238.0
+  },
+  "110,165": {
+   "ang": 0.0,
+   "reliefs": [],
+   "hard_reliefs": [],
+   "core": [
+    [
+     49.95,
+     68.75,
+     11.67875861377738
+    ],
+    [
+     109.2,
+     126.5,
+     11.67875861377738
+    ],
+    [
+     68.74,
+     109.21000000000001,
+     6.5
+    ]
+   ],
+   "cyl_reliefs": [],
+   "port_only_reliefs": [],
+   "scores": {
+    "0.0": 0.0
+   },
+   "relieved_from": [],
+   "residual": [],
+   "gaps_after_relief": [],
+   "nut_walls": [],
+   "vol": 34858.9,
+   "L": 74.55
+  },
+  "350,100": {
+   "ang": 0.0,
+   "reliefs": [],
+   "hard_reliefs": [],
+   "core": [
+    [
+     49.95,
+     68.75,
+     11.67875861377738
+    ],
+    [
+     200.2,
+     217.5,
+     11.67875861377738
+    ],
+    [
+     68.74,
+     200.20999999999998,
+     6.5
+    ]
+   ],
+   "cyl_reliefs": [],
+   "port_only_reliefs": [],
+   "scores": {
+    "0.0": 0.0
+   },
+   "relieved_from": [],
+   "residual": [],
+   "gaps_after_relief": [],
+   "nut_walls": [],
+   "vol": 86571.8,
+   "L": 165.55
+  },
+  "0,-200": {
+   "ang": 0.0,
+   "reliefs": [
+    [
+     -14.0,
+     -8.0,
+     -212.25,
+     -199.25,
+     227.0,
+     254.9
+    ],
+    [
+     -14.0,
+     -8.0,
+     -197.25,
+     -186.17,
+     236.0,
+     254.9
+    ],
+    [
+     -14.0,
+     -8.0,
+     -212.25,
+     -186.17,
+     250.9,
+     257.9
+    ]
+   ],
+   "hard_reliefs": [
+    [
+     7.8,
+     40.0,
+     -212.6,
+     -209.65,
+     61.45,
+     287.1
+    ],
+    [
+     -40.0,
+     -7.8,
+     -212.6,
+     -209.65,
+     61.45,
+     287.1
+    ],
+    [
+     -12.33,
+     12.33,
+     -240.0,
+     -209.65,
+     61.45,
+     287.1
+    ],
+    [
+     7.8,
+     40.0,
+     -212.6,
+     -209.65,
+     61.45,
+     287.1
+    ],
+    [
+     -40.0,
+     -7.8,
+     -212.6,
+     -209.65,
+     61.45,
+     287.1
+    ],
+    [
+     -12.33,
+     12.33,
+     -240.0,
+     -209.65,
+     61.45,
+     287.1
+    ]
+   ],
+   "core": [
+    [
+     49.95,
+     68.75,
+     11.67875861377738
+    ],
+    [
+     272.65,
+     289.95,
+     11.67875861377738
+    ],
+    [
+     68.74,
+     272.65999999999997,
+     6.5
+    ]
+   ],
+   "cyl_reliefs": [],
+   "port_only_reliefs": [],
+   "scores": {
+    "0.0": 17911.11
+   },
+   "relieved_from": [
+    "elec mount:_side_panel_R_(5052_.187,_SCS-tapped_M4)",
+    "elec mount:_side_panel_R_(5052_.187,_SCS-tapped_M4)",
+    "elec mount:_PS1_fuse_rack_T1_(F30)_(printed)",
+    "elec mount:_PS1_fuse_clamp_F30_(printed)"
+   ],
+   "residual": [],
+   "gaps_after_relief": [
+    [
+     "elec mount:_side_panel_R_(5052_.187,_SCS-tapped_M4)",
+     0.6
+    ],
+    [
+     "elec mount:_side_panel_R_(5052_.187,_SCS-tapped_M4)",
+     0.6
+    ],
+    [
+     "elec mount:_PS1_fuse_rack_T1_(F30)_(printed)",
+     2.0
+    ],
+    [
+     "elec mount:_PS1_fuse_clamp_F30_(printed)",
+     2.0
+    ]
+   ],
+   "nut_walls": [
+    [
+     "elec mount:_side_panel_R_(5052_.187,_SCS-tapped_M4)",
+     3.0,
+     3.75
+    ],
+    [
+     "elec mount:_side_panel_R_(5052_.187,_SCS-tapped_M4)",
+     3.0,
+     3.75
+    ]
+   ],
+   "vol": 113772.4,
+   "L": 238.0
+  },
+  "165,-200": {
+   "ang": 0.0,
+   "reliefs": [
+    [
+     151.0,
+     157.0,
+     -212.25,
+     -186.25,
+     138.0,
+     156.0
+    ],
+    [
+     151.0,
+     169.63,
+     -201.73,
+     -186.0,
+     123.29,
+     148.34
+    ],
+    [
+     151.0,
+     163.49,
+     -196.18,
+     -186.0,
+     126.65,
+     143.37
+    ]
+   ],
+   "hard_reliefs": [
+    [
+     172.8,
+     205.0,
+     -212.6,
+     -209.65,
+     61.45,
+     287.1
+    ],
+    [
+     125.0,
+     157.2,
+     -212.6,
+     -209.65,
+     61.45,
+     287.1
+    ],
+    [
+     152.67,
+     177.33,
+     -240.0,
+     -209.65,
+     61.45,
+     287.1
+    ],
+    [
+     125.0,
+     157.1,
+     -211.46,
+     -206.65,
+     165.02,
+     174.98
+    ],
+    [
+     152.4,
+     157.1,
+     -240.0,
+     -207.8,
+     165.02,
+     174.98
+    ],
+    [
+     125.0,
+     157.1,
+     -211.46,
+     -206.65,
+     67.02,
+     76.98
+    ],
+    [
+     152.4,
+     157.1,
+     -240.0,
+     -207.8,
+     67.02,
+     76.98
+    ],
+    [
+     164.5,
+     169.0,
+     -240.0,
+     -209.4,
+     276.5,
+     281.0
+    ],
+    [
+     164.5,
+     169.0,
+     -240.0,
+     -209.4,
+     205.0,
+     209.5
+    ],
+    [
+     172.8,
+     205.0,
+     -212.6,
+     -209.65,
+     61.45,
+     287.1
+    ],
+    [
+     125.0,
+     157.2,
+     -212.6,
+     -209.65,
+     61.45,
+     287.1
+    ],
+    [
+     152.67,
+     177.33,
+     -240.0,
+     -209.65,
+     61.45,
+     287.1
+    ],
+    [
+     125.0,
+     154.3,
+     -205.85,
+     -203.85,
+     119.44,
+     125.46
+    ],
+    [
+     125.0,
+     154.3,
+     -205.85,
+     -203.85,
+     98.54,
+     104.56
+    ],
+    [
+     125.0,
+     155.3,
+     -210.85,
+     -204.65,
+     94.35,
+     129.65
+    ],
+    [
+     152.4,
+     155.3,
+     -240.0,
+     -207.8,
+     94.35,
+     129.65
+    ],
+    [
+     152.1,
+     154.6,
+     -212.9,
+     -201.35,
+     117.95,
+     127.85
+    ],
+    [
+     152.1,
+     154.6,
+     -212.9,
+     -201.35,
+     97.05,
+     106.95
+    ]
+   ],
+   "core": [
+    [
+     49.95,
+     68.75,
+     11.67875861377738
+    ],
+    [
+     272.65,
+     289.95,
+     11.67875861377738
+    ],
+    [
+     68.74,
+     272.65999999999997,
+     6.5
+    ]
+   ],
+   "cyl_reliefs": [],
+   "port_only_reliefs": [],
+   "scores": {
+    "0.0": 13153.64
+   },
+   "relieved_from": [
+    "elec mount:_side_panel_R_(5052_.187,_SCS-tapped_M4)",
+    "elec F31_Littelfuse_0FHM0002LXN_holder,_cable-tied_to_panel_R_(12_V_->_board_J11;_rev_12i)",
+    "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+    "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+    "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+    "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+    "elec mount:_side_panel_R_(5052_.187,_SCS-tapped_M4)",
+    "elec fastener 53",
+    "elec fastener 54",
+    "wire 042 W35 +12V F31 load > board J11.1 (PSU 12V)",
+    "wire 043 W35 GND board J11.2",
+    "elec holder 15"
+   ],
+   "residual": [],
+   "gaps_after_relief": [
+    [
+     "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+     14.74
+    ],
+    [
+     "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+     14.74
+    ],
+    [
+     "elec mount:_side_panel_R_(5052_.187,_SCS-tapped_M4)",
+     0.6
+    ],
+    [
+     "elec F31_Littelfuse_0FHM0002LXN_holder,_cable-tied_to_panel_",
+     2.0
+    ],
+    [
+     "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+     0.59
+    ],
+    [
+     "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+     0.59
+    ],
+    [
+     "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+     0.6
+    ],
+    [
+     "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+     0.6
+    ],
+    [
+     "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+     6.0
+    ],
+    [
+     "elec mount:_side_panel_R_(5052_.187,_SCS-tapped_M4)",
+     0.6
+    ],
+    [
+     "elec fastener 53",
+     0.9
+    ],
+    [
+     "elec fastener 54",
+     0.9
+    ],
+    [
+     "wire 042 W35 +12V F31 load > board J11.1 (PSU 12V)",
+     0.91
+    ],
+    [
+     "wire 043 W35 GND board J11.2",
+     1.98
+    ],
+    [
+     "elec holder 15",
+     0.6
+    ]
+   ],
+   "nut_walls": [
+    [
+     "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+     104.15,
+     104.9
+    ],
+    [
+     "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+     19.53,
+     20.28
+    ],
+    [
+     "elec mount:_side_panel_R_(5052_.187,_SCS-tapped_M4)",
+     3.0,
+     3.75
+    ],
+    [
+     "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+     100.73,
+     101.48
+    ],
+    [
+     "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+     7.02,
+     7.77
+    ],
+    [
+     "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+     2.75,
+     3.5
+    ],
+    [
+     "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+     68.39,
+     69.14
+    ],
+    [
+     "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+     10.75,
+     11.5
+    ],
+    [
+     "elec mount:_side_panel_R_(5052_.187,_SCS-tapped_M4)",
+     3.0,
+     3.75
+    ],
+    [
+     "elec fastener 53",
+     53.52,
+     54.27
+    ],
+    [
+     "elec fastener 54",
+     33.06,
+     33.81
+    ],
+    [
+     "elec holder 15",
+     30.16,
+     30.91
+    ]
+   ],
+   "vol": 110466.5,
+   "L": 238.0
+  },
+  "-165,-166": {
+   "ang": 0.0,
+   "reliefs": [
+    [
+     -179.0,
+     -174.5,
+     -178.66,
+     -153.34,
+     198.27,
+     205.46
+    ]
+   ],
+   "hard_reliefs": [
+    [
+     -205.0,
+     -175.9,
+     -177.26,
+     -154.74,
+     202.85,
+     289.55
+    ],
+    [
+     -177.6,
+     -175.9,
+     -158.2,
+     -126.0,
+     202.85,
+     289.55
+    ],
+    [
+     -177.6,
+     -175.9,
+     -206.0,
+     -173.8,
+     202.85,
+     289.55
+    ]
+   ],
+   "core": [
+    [
+     49.95,
+     68.75,
+     11.67875861377738
+    ],
+    [
+     272.65,
+     289.95,
+     11.67875861377738
+    ],
+    [
+     68.74,
+     272.65999999999997,
+     6.5
+    ]
+   ],
+   "cyl_reliefs": [],
+   "port_only_reliefs": [],
+   "scores": {
+    "0.0": 897.87
+   },
+   "relieved_from": [
+    "elec mount:_battery_tray_(5052_.125_flat,_6_csk;_rev_12)",
+    "elec mount:_battery_hold-down_post_R2_(printed_PETG;_rev_12)"
+   ],
+   "residual": [],
+   "gaps_after_relief": [
+    [
+     "elec mount:_battery_tray_(5052_.125_flat,_6_csk;_rev_12)",
+     2.0
+    ],
+    [
+     "elec mount:_battery_hold-down_post_R2_(printed_PETG;_rev_12)",
+     0.6
+    ]
+   ],
+   "nut_walls": [
+    [
+     "elec mount:_battery_hold-down_post_R2_(printed_PETG;_rev_12)",
+     3.24,
+     3.99
+    ]
+   ],
+   "vol": 125389.8,
+   "L": 238.0
+  },
+  "145,-278": {
+   "ang": 0.0,
+   "reliefs": [],
+   "hard_reliefs": [],
+   "core": [
+    [
+     49.95,
+     68.75,
+     11.67875861377738
+    ],
+    [
+     272.65,
+     289.95,
+     11.67875861377738
+    ],
+    [
+     68.74,
+     272.65999999999997,
+     6.5
+    ]
+   ],
+   "cyl_reliefs": [],
+   "port_only_reliefs": [],
+   "scores": {
+    "0.0": 0.0
+   },
+   "relieved_from": [],
+   "residual": [],
+   "gaps_after_relief": [],
+   "nut_walls": [],
+   "vol": 127743.3,
+   "L": 238.0
+  },
+  "-145,-278": {
+   "ang": 15.0,
+   "reliefs": [
+    [
+     -141.0,
+     -136.27,
+     -266.0,
+     -261.98,
+     181.5,
+     287.5
+    ],
+    [
+     -152.31,
+     -133.52,
+     -269.0,
+     -261.98,
+     178.5,
+     190.25
+    ],
+    [
+     -139.0,
+     -133.65,
+     -268.53,
+     -262.46,
+     276.0,
+     290.03
+    ]
+   ],
+   "hard_reliefs": [
+    [
+     -138.6,
+     -132.7,
+     -275.89,
+     -263.78,
+     55.85,
+     62.9
+    ],
+    [
+     -138.6,
+     -132.7,
+     -275.89,
+     -263.78,
+     55.85,
+     62.9
+    ]
+   ],
+   "core": [
+    [
+     49.95,
+     68.75,
+     11.67875861377738
+    ],
+    [
+     272.65,
+     289.95,
+     11.67875861377738
+    ],
+    [
+     68.74,
+     272.65999999999997,
+     6.5
+    ]
+   ],
+   "cyl_reliefs": [],
+   "port_only_reliefs": [],
+   "scores": {
+    "15.0": 329.34
+   },
+   "relieved_from": [
+    "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+    "elec fastener 66",
+    "elec PC_Beelink_Mini_S13",
+    "elec mount:_PC_hanger_+_RF_plate_(printed)",
+    "elec mount:_PC_clamp_bar_(5052_.080,_2_bends)"
+   ],
+   "residual": [],
+   "gaps_after_relief": [
+    [
+     "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+     0.6
+    ],
+    [
+     "elec fastener 66",
+     0.6
+    ],
+    [
+     "elec PC_Beelink_Mini_S13",
+     0.5
+    ],
+    [
+     "elec mount:_PC_hanger_+_RF_plate_(printed)",
+     0.54
+    ],
+    [
+     "elec mount:_PC_clamp_bar_(5052_.080,_2_bends)",
+     2.0
+    ]
+   ],
+   "nut_walls": [
+    [
+     "elec fastener_bodies_(hole_reg,_heads_+_shanks)",
+     2.43,
+     3.18
+    ],
+    [
+     "elec fastener 66",
+     2.43,
+     3.18
+    ]
+   ],
+   "vol": 126039.4,
+   "L": 238.0
+  },
+  "110,-165": {
+   "ang": 0.0,
+   "reliefs": [],
+   "hard_reliefs": [],
+   "core": [
+    [
+     49.95,
+     68.75,
+     11.67875861377738
+    ],
+    [
+     109.2,
+     126.5,
+     11.67875861377738
+    ],
+    [
+     68.74,
+     109.21000000000001,
+     6.5
+    ]
+   ],
+   "cyl_reliefs": [],
+   "port_only_reliefs": [],
+   "scores": {
+    "0.0": 0.0
+   },
+   "relieved_from": [],
+   "residual": [],
+   "gaps_after_relief": [],
+   "nut_walls": [],
+   "vol": 34858.9,
+   "L": 74.55
+  },
+  "350,-100": {
+   "ang": 0.0,
+   "reliefs": [],
+   "hard_reliefs": [],
+   "core": [
+    [
+     49.95,
+     68.75,
+     11.67875861377738
+    ],
+    [
+     200.2,
+     217.5,
+     11.67875861377738
+    ],
+    [
+     68.74,
+     200.20999999999998,
+     6.5
+    ]
+   ],
+   "cyl_reliefs": [],
+   "port_only_reliefs": [],
+   "scores": {
+    "0.0": 0.0
+   },
+   "relieved_from": [],
+   "residual": [],
+   "gaps_after_relief": [],
+   "nut_walls": [],
+   "vol": 86571.8,
+   "L": 165.55
+  }
+ }
+}
