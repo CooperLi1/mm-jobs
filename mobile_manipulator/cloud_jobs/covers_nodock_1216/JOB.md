@@ -127,3 +127,10 @@ apt-get update -qq && apt-get install -y -qq libgl1 libglu1-mesa libxrender1 lib
   - Decision: tier seams keep 2 M4 per side (options TIERSCREWS two; Onshape already has them). The r5 gate runs the printed-zone model (FJ_TIER=x_tierA2_r FJ_ZONE=x_tierA2_z), with the all-sparse run kept as info.
   - fea_base asserted 4 +Y side-seam screws; it now expects 2 x len(SIDE_ZZ) (base side seams: 1 M4 each, OPT.SCREWS fewer). fea_cases / fea_limits now get their input.
 - Expected r5: fea_joint_ok near-front cases at >= 25 N (about 29.7 / 27.2 as 12-13 unless the 12-16 skirt seat changed tier 1), fea_base 28/28 with 1 side-seam screw, base 10 parts, column 14.
+
+## r6 (12-17)
+- r5 (run 50016941527) read: builds, sweeps, fitting (only the expected standoffs + seam laps) and fea_joint (printed model, 2 tier screws: 29.7 / 27.2 N, the 12-13 baseline exactly) all ok.
+- r5 base skin (fea_limits, then info only): 1 M4 per base side seam fails. 10 non-hem cases are over 10 mm / 25 MPa, e.g. "rear corner, low" 12.3 mm / 101 MPa vs r3 (2 screws) 3.0 / 10.0, and "rear" 17.9 vs 7.1 mm. r3 had every case within the limit.
+- Change: options.py SCREWS default back to 'all' (2 M4 per base side seam, z 226 + 125). Simplification 3 is dropped entirely: tier seams were already back to 2 in r5.
+- fea_limits is now a gate (no non-hem case over 10 mm / 25 MPa).
+- Expected: base 10 parts / 34 screws, column 14 / 44, fea_limits within limits (about the r3 values), everything else as r5.

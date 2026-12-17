@@ -12,6 +12,6 @@ def _o(n, *v):
     x = os.environ.get('COVERS_' + n, v[0]); assert x in v, f'COVERS_{n} must be one of {v}'; return x
 TRAY, SHROUDS, STRIPS = _o('TRAY', 'separate', 'in_shells'), _o('SHROUDS', 'separate', 'in_crown'), _o('STRIPS', 'none', 'separate')
 DOCK = _o('DOCK', 'none', 'shoes')
-HOOD, SCREWS = _o('HOOD', 'merged', 'separate'), _o('SCREWS', 'fewer', 'all')
+HOOD, SCREWS = _o('HOOD', 'merged', 'separate'), _o('SCREWS', 'all', 'fewer')      # 12-17 r5: 1 M4 per base side seam fails the base skin limit (rear corner 12.3 mm / 101 MPa vs r3 3.0 / 10.0): back to 2 (default all)
 SPLASH = _o('SPLASH', 'spill', 'full')
 TIERSCREWS = _o('TIERSCREWS', 'two', 'one')
