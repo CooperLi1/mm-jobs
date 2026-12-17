@@ -1,0 +1,70 @@
+{
+ "bbox": [
+  538.68,
+  591.53,
+  -23.19,
+  7.14,
+  309.24,
+  327.05
+ ],
+ "valid": true,
+ "solids": 1,
+ "vol": 3047.9,
+ "grams_PETG": 3.87,
+ "overlap_B4_mm3": 0.0,
+ "released_overlap_B4_mm3": 0.0,
+ "overlap_order_B4_mm3": 0.0,
+ "gap_B4": 0.0,
+ "fin_to_lead_surface": 2.5,
+ "lid_gate": {
+  "KP_J5A": {
+   "n": 0,
+   "q": null,
+   "rear_x": 488.51,
+   "max_h_under": 34.52
+  },
+  "J5 plug": {
+   "n": 0,
+   "q": null,
+   "rear_x": 529.41,
+   "max_h_under": -99.0
+  },
+  "sleeve PS3": {
+   "n": 0,
+   "q": null,
+   "rear_x": 488.5,
+   "max_h_under": -99.0
+  },
+  "J5 lead s42.5..58 + tie strap": {
+   "n": 116,
+   "q": [
+    84.5,
+    85.0
+   ],
+   "rear_x": 487.51,
+   "max_h_under": 45.58
+  },
+  "all fork-fixed": {
+   "n": 116,
+   "q": [
+    84.5,
+    85.0
+   ],
+   "rear_x": 487.51,
+   "max_h_under": 45.58
+  }
+ },
+ "released_KP_J5_lid_gate": {
+  "n": 15707,
+  "q": [
+   71.5,
+   85.0
+  ],
+  "rear_x": 478.21,
+  "max_h_under": 45.6
+ },
+ "KP_J5A_L.step_md5": "ad1f06f0",
+ "KP_J5A_L.stl_md5": "190ef38d",
+ "KP_J5A_R.step_md5": "7e81b8e4",
+ "KP_J5A_R.stl_md5": "dde1fb50"
+}
