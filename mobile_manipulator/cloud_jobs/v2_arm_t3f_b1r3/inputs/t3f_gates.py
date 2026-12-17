@@ -60,6 +60,7 @@ for fn, (part, gated, base, mode, rad) in EXP.items():
         b = R[base].get(k)
         if a is None or b is None: print(f'   {k:6s} {a} / {b}'); continue
         print(f"   {k:6s} {a:6.2f} / {b:6.2f}  x{a / b:.2f}{'  <<' if a / b < 0.85 else ''}")
-    mn_a = min((x, k) for k, x in R[fn].items() if x is not None); mn_b = min((x, k) for k, x in R[base].items() if x is not None)
-    print(f'   min {mn_a} vs base {mn_b}')
+    va = [(x, k) for k, x in R[fn].items() if x is not None]; vb = [(x, k) for k, x in R[base].items() if x is not None]
+    if not va or not vb: print('   no TT3 values to compare -> FAIL'); ok = False; continue
+    print(f'   min {min(va)} vs base {min(vb)}')
 print('T3F FEA GATE', 'PASS' if ok else 'FAIL')

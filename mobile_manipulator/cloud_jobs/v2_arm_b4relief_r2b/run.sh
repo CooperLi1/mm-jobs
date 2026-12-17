@@ -19,8 +19,11 @@ if [ -n "${DRYCHECK:-}" ]; then
   ( cd "$MM/cad/v2_arm_r14" && "$PY" -c "import sys; sys.path[:0] = ['$MM/cad/arm_b', '$MM/cad/review/fea', 'tt3', '$MM/cad/arm', '$MM/cad']; import ast; ast.parse(open('fea_v2b.py').read()); import fea_core, fea_b, pb, loads_b, read3, read2; print('DRYCHECK imports ok SY', fea_b.SY)" ) 2>&1 | tail -3 | tee -a "$O/steps.txt"
   st "DRYCHECK done" 0; exit 0
 fi
-RFP="560.4,-23.9,317.1,9,0.7;576.6,29.9,318.4,9,0.7;558.2,-37.0,305.5,12,0.6;558.2,51.0,305.5,12,0.6;566.0,1.6,321.5,7,0.5"
-one() { local s=$(date +%s); env B4STEP="$B/inputs/$2" TAG="$1" OUTJ="$O" TTT=6.35 H=1.8 RFP="$RFP" timeout 140m "$PY" -u "$B/b4rel_fea.py" > "$O/B4$1.log" 2>&1; local r=$?; st "B4$1 ($2) $(( $(date +%s) - s )) s" $r; }
+# 12-17 memory fix (runs 50122979165 / 50127983893 killed, exit 143 = OOM): global H 3.5 (= s17c B4), balls >= 0.7 (J5 window 0.7 = s17c m level).
+# Measured here: fix 149877 tets / ctl 162620 (s17c B4 c that ran: 210285). One BLAS / gmsh thread.
+RFP="560.4,-23.9,317.1,9,0.9;576.6,29.9,318.4,9,0.9;558.2,-37.0,305.5,10,0.8;558.2,51.0,305.5,10,0.8;566.0,1.6,321.5,7,0.7"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+one() { local s=$(date +%s); env B4STEP="$B/inputs/$2" TAG="$1" OUTJ="$O" TTT=6.35 H=3.5 RFP="$RFP" timeout 140m "$PY" -u "$B/b4rel_fea.py" > "$O/B4$1.log" 2>&1; local r=$?; grep -m2 "tets\|dofs" "$O/B4$1.log" | tee -a "$O/steps.txt"; st "B4$1 ($2) $(( $(date +%s) - s )) s" $r; }
 one _rel_ctl B4_released.step
 one _rel_fix B4_fix.step
 "$PY" "$B/summarise.py" "$O" > "$O/RESULT.md" 2>&1; st summarise $?

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # V2 arm T3F = T3D B1-only rerun with the B1 relief r3 (2026-12-17, USER 'Redesign it': tabs x +-19.5, 4 W6.4 reliefs to y 14.3, inner M5 lip tap x 29.5; inputs/arm_v2b_t3f.py B1R3=1;
-#   diag/b1_dbl.py notches the FEA DBL copy over the inner reliefs = lower bound; refinement inputs/B1r3.rfp at the relief ends / tab ends / moved tap). Base: T3D FEA (2026-12-15, Astra r3 #1 #2 #4): FINAL B1 / B2 structural gate (replaces T3C).
+#   B1 seam pads r 7.5 (r 8 pads overlapped at the moved tap: singular tets in run 50132204648); DBL = the plain ordered D (notch off); refinement inputs/B1r3.rfp at the relief ends / tab ends / moved tap). Base: T3D FEA (2026-12-15, Astra r3 #1 #2 #4): FINAL B1 / B2 structural gate (replaces T3C).
 #   Geometry = local arm_v2b.py as of 12-15 (inputs/arm_v2b_t3d.py, md5 dd1ea92c): XWE 243.5 (B2u = _t3, NO post-B tip hole), B2c J2 pin holes 5.4,
 #   PBS .250 (PB_SP 6.35; PBS / BRP are not FEA bodies: B2 = B2u + B2c fused, B1 = B1 + B1o + DBL).
 #   6808 RADIAL-ONLY (inputs/fea_v2b_t3d.py): B2 BRP spiders fixed in x, z only; B1 6808 real_pin comps (0, 2). J2 + inboard supports take all axial load.
@@ -31,8 +31,8 @@ m5() { md5sum "$1" | cut -c1-32; }
 # ---- 0. guards: repo sources = the versions the patches were made from; inputs = as sent
 chk() { [ "$(m5 "$1")" = "$2" ] || { st "md5 $1 != $2" 2; exit 2; }; }
 chk "$A/s17c.sh" 26935d20b5fd3dc53e18922fbb624b63
-chk "$A/seam_fuse.py" 6efedbaa3eb980c52d27c05f7544f3c5
-chk "$A/diag/b1_dbl.py" a73d431e288b64b506b34999aea871a6
+chk "$A/seam_fuse.py" 2feb5feb36f6013091504ad097288dba
+chk "$A/diag/b1_dbl.py" ae39b157490dec27ee4de493855d3052
 chk "$B/inputs/B1r3.rfp" fda86affd745bcf2390ca023481b56ec
 chk "$A/diag/hotspots.py" b4df0b1e3791d44d71836509203de632
 chk "$A/tt3/read3.py" 3178d6033dab3be9f5bac788c07b3377

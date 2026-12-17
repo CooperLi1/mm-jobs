@@ -28,9 +28,9 @@ d = cq.Workplane('XY', origin=(0, 0, zb1 + GAP)).circle(R).extrude(T).val()
 d = d.cut(cq.Solid.makeBox(2 * R + 2, R + 2, T + GAP + 2, V(-R - 1, YMAX, zb1 - 1)))
 d = cq.Workplane().add(d).edges('|Z').fillet(3.0).val()                     # round the two corners where the cut meets the circle
 d = d.cut(cyl(9.0, 0, 0, zb1 - 1, zb1 + GAP + T + 1))
-if os.environ.get('B1R3', '1') == '1':          # 2026-12-17 B1 relief r3 (user 'Redesign it'): notch the DBL 0.5 clear of the 2 inner reliefs (x +-13.1..19.5, round end r 3.2 at y 17.5) so it never bridges them. FEA COPY ONLY (lower bound): the ordered DBL (lift_DBL_5052_187) is unchanged; set B1R3=0 for the plain D
-    for xc in (16.3, -16.3):
-        d = d.cut(cq.Solid.makeBox(7.4, R + 2, T + GAP + 2, V(xc - 3.7, 17.5, zb1 - 1))).cut(cyl(7.4, xc, 17.5, zb1 - 1, zb1 + GAP + T + 1))
+if os.environ.get('DBLNOTCH', '0') == '1':      # OFF by default (T3F 12-17: notched copies broke the fuse / mesh; the plain D = the ordered DBL, as T3E). 2026-12-17 B1 relief r3 (user 'Redesign it'): notch the DBL flush with the 2 inner reliefs (x +-13.1..19.5, round end r 3.2 at y 17.5) so it never bridges them. FEA COPY ONLY (lower bound): the ordered DBL (lift_DBL_5052_187) is unchanged; set B1R3=0 for the plain D
+    for xc in (16.3, -16.3):          # FLUSH with the base relief walls (x 13.1..19.5, round end d6.4 at y 17.5): a 0.5 ledge gave thin tets (T3F 12-17)
+        d = d.cut(cq.Solid.makeBox(6.4, R + 2, T + GAP + 2, V(xc - 3.2, 17.5, zb1 - 1))).cut(cyl(6.4, xc, 17.5, zb1 - 1, zb1 + GAP + T + 1))
 J1 = [(12.5 * math.cos(math.radians(60 * k)), 12.5 * math.sin(math.radians(60 * k))) for k in range(6)]
 OUTR = [(30.0 * math.cos(math.radians(a)), 30.0 * math.sin(math.radians(a))) for a in DBLA]
 if GAP > 0:
@@ -38,7 +38,7 @@ if GAP > 0:
 for x, y in J1 + OUTR: d = d.cut(cyl(4.5, x, y, zb1 - 1, zb1 + GAP + T + 1))
 vol = d.Volume(); print(f'DBL t {T} R {R} ymax {YMAX}: volume {vol:.0f} mm3, mass {vol * 2.68e-3:.1f} g (5052), bbox', [round(v, 2) for v in (d.BoundingBox().xmin, d.BoundingBox().xmax, d.BoundingBox().ymin, d.BoundingBox().ymax)])
 print('outer M4 taps in the base (x, y):', [(round(x, 2), round(y, 2)) for x, y in OUTR], 'head edge max y', round(max(y for _, y in OUTR) + 3.8, 2), '<= ymax', YMAX)
-if GAP == 0: cq.exporters.export(cq.Workplane().add(d), os.path.join(O, 'v2b_DBL_fea.step' if os.environ.get('B1R3', '1') == '1' else 'v2b_DBL.step'))
+if GAP == 0: cq.exporters.export(cq.Workplane().add(d), os.path.join(O, 'v2b_DBL_fea.step' if os.environ.get('DBLNOTCH', '0') == '1' else 'v2b_DBL.step'))
 b = cq.importers.importStep(os.path.join(O, 'fea_v2b_B1_fused.step')).val()
 for x, y in OUTR: b = b.cut(cyl(3.3, x, y, zb1 - 6.35 - 1, zb1 + 0.01))      # tap drill in the base (the FEA sees the hole; threads are not modelled)
 ov = b.intersect(d).Volume(); print('DBL into B1 before fuse (must be ~0):', round(ov, 3), 'mm3')
