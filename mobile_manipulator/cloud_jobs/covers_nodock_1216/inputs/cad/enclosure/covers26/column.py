@@ -142,6 +142,10 @@ def bore(z0, z1):
 
 def wall(z0, z1):
     """plain tier wall with the thin front lips"""
+    if OPT.SMOOTH == 'r7':      # r7 smoothing (user 12-17 item 1): R3 on the front lip ends, the +Y band's ends fully rounded
+        lip = both(Box(X1 - 3.0, X1 + 1.0, LIP - 1.0, LIP + 3.0, z0 - 1, z1 + 1) - Cyl('z', (X1 - 3.0, LIP + 3.0), z0 - 2, z1 + 2, 6.0))
+        band = Prism([(OUTY[0], HY - 0.01), (OUTY[1], HY - 0.01), (OUTY[1], HY + OUTY[2]), (OUTY[0], HY + OUTY[2])], 'z', z0, z1, [0.0, 0.0, OUTY[2] - 0.01, OUTY[2] - 0.01])
+        return rrect(X0, X1, HY, RR, RF, z0, z1) - bore(z0 - 1, z1 + 1) - Box(0, X1 + 1, -LIP, LIP, z0 - 1, z1 + 1) - Box(THICK[1], X1 - T, -WI, WI, z0 - 1, z1 + 1) - lip + band
     return rrect(X0, X1, HY, RR, RF, z0, z1) - bore(z0 - 1, z1 + 1) - Box(0, X1 + 1, -LIP, LIP, z0 - 1, z1 + 1) - Box(THICK[1], X1 - T, -WI, WI, z0 - 1, z1 + 1) + Box(OUTY[0], OUTY[1], HY - 0.01, HY + OUTY[2], z0, z1)      # +Y 1.5 outward (12-12)
 
 
@@ -201,7 +205,7 @@ def estop_frame():
     w = w + Box(-104.6, -98.4, 26.0, 113.0, 1231.0, 1251.4)
     w = w - Box(-64.1, -58.0, 31.0, 37.2, 1249.0, 1343.0) - Box(-64.1, -58.0, 107.8, 114.0, 1249.0, 1343.0)      # the crown's corner radii; 12-13 gaps.py: notches 1.0 bigger, the crown lowers past the frame: 0.19 -> 0.54 (sliding fit >= 0.5), crown untouched
     w = w - usum(Cyl('x', (y, LINK_Z), -106, -97, PILOT) for y in LINK_Y)
-    return w - usum(Cyl('x', (y, z), -117.0, -105.0, PILOT) for y, z in BLANK_SCREWS) if OPT.SPLASH == 'full' else w      # 12-17: no blank -> no pilots
+    return w - usum(Cyl('x', (y, z), -117.0, -105.0, PILOT) for y, z in BLANK_SCREWS)      # 12-17: blank kept for looks (user 'up to u', option c not possible: the frame's tongue hangs 20 into tier 3, so it is lowered in, and the cut-out is what clears the e-stop bracket)
 
 
 EAR_PAD_Y = 142.5      # tier_1 ear pad face (12-13 gaps.py: 0.5 off the foot bracket ear at 142.0); fea_joint / fea_tube tie here
@@ -226,7 +230,20 @@ def _join(*m):
 
 def _col():
     sys.path[:0] = [os.path.join(ENC, 'column_v2'), os.path.join(ENC, 'column_v2/crown_int')]
-    import col; return col
+    import col
+    if not getattr(col.rear_bay, 'r7', False): col.rear_bay = _rear_bay(col)
+    return col
+def _rear_bay(K):
+    """r7 smoothing (user 12-17 '1-3 is fine', item 7): the rear camera bay with its top edges R10 like its vertical edges (was R20 top over R10
+    vertical: the R10 ran out to a point on the R20). Equal radii end in a ball corner. Same box, view volume and shell as column_v2/col.rear_bay."""
+    import cadquery as cq
+    def rear_bay(inner=False):
+        N = K.NOTCH; xo = K.CAM_R['lens'][0] - K.POD['gap'] - K.POD['t']; ya, yb = K.POD['y_rear']; r = N['bay_r']
+        o = K.box((xo, K.CX0 + 20.0), (ya, yb), (N['pod_z0'], K.CZ1)).edges('|Z and <X').fillet(r)
+        o = o.edges(cq.selectors.BoxSelector((xo - 1, ya - 1, K.CZ1 - 0.1), (K.CX0 + 19.0, yb + 1, K.CZ1 + 0.1))).fillet(r)
+        if inner: return o.cut(o.faces('<Z or >X').shell(-(K.POD['t'] if inner is True else inner)))
+        return o.faces('<Z or >X').shell(-K.POD['t'])
+    rear_bay.r7 = True; return rear_bay
 
 
 # F7 splash (SPLASH_DUST_AUDIT, coordinator 12-12): the crown's straight wall slots become louvers rising inward at CL_A. Throat CL_W normal to the slot,
@@ -302,7 +319,17 @@ def mic_disc(x=MIC_PORTS[0][0], y=MIC_PORTS[0][1]):
 def _crown():
     """crown r3 (ci_r3.crown_new) + the handle on it, one print; F7 louvers and mic seats (crown_splash)"""
     K = _col(); import ci_r3
-    K.RING_TIES = dict(K.RING_TIES, x=()); c, h = ci_r3.crown_new(), K.handle(); return crown_splash(c.union(h))
+    K.RING_TIES = dict(K.RING_TIES, x=()); c, h = ci_r3.crown_new(), K.handle(); return crown_splash(_bay_blend(c).union(h))
+def _bay_blend(c):
+    """r7 smoothing item 7: blend the rear camera bay into the crown's rear face and top round (6 mm; 4 if 6 does not build clean)"""
+    import cadquery as cq
+    E = c.edges(cq.selectors.BoxSelector((-121.5, -36.0, 1301.0), (-117.0, 36.0, 1362.0))).vals()
+    for r in (6.0, 4.0):
+        try:
+            d = c.newObject(E).fillet(r)
+            if d.val().isValid(): _bay_blend.r = r; return d
+        except Exception: pass
+    raise RuntimeError('crown bay blend failed')
 
 
 def rail_tongue():
@@ -333,7 +360,7 @@ def parts():
     P['shroud_front'] = dict(s=Ext(lambda: _col().shroud('top').cut(Box(XP - 0.4, X1 + 0.5, -90.0, 90.0, 1230.0, ZT + 0.4).cq()), _mesh('C2f')), mat='PETG black', bed='as today')
     P['shroud_rear'] = dict(s=Ext(lambda: _bores(_col().shroud('rear').union(_col().rear_plug()), 'rear'), _mesh('C2r')), mat='PETG black', bed='as today')
     P['estop_frame'] = dict(s=estop_frame(), mat='PETG black', bed='cheek down, with support')
-    if OPT.SPLASH == 'full': P['estop_blank'] = dict(s=estop_blank(), mat='PETG black', bed='flat')      # 12-17: F8 dropped by default (rear opening, rain / side splash only)
+    P['estop_blank'] = dict(s=estop_blank(), mat='PETG black', bed='flat')      # 12-17: kept for looks (option b); it closes the visible hole under the e-stop
     P['estop_plate'] = dict(s=estop_plate(), mat='PETG black (body scheme later)', bed='flat')      # 12-16 night: replaces the lift's yellow e-stop ring (user-approved)
     P['mic_disc'] = dict(s=mic_disc(), qty=4, mat='PETG white', bed='flat, step up')      # 4 identical; modelled once at port (+33, +33)
     if OPT.SHROUDS == 'in_crown':
@@ -359,7 +386,7 @@ def screws():
         for x in (-8.0, 48.0): add(f'LED rail base {x:g} {q:+d}', 'led_rail > C4 tap', 'M3x12 existing', (x, q * 115.1, 1275.5), (0, -q, 0))
     for z in (1288.0, 1318.0): add(f'Wi-Fi bracket {z:g}', 'led_rail_+Y > C4 tap', 'M4x10 existing', (28.0, 114.6, z), (0, -1, 0))
     for y in LINK_Y: add(f'shroud link y {y:g}', 'tier_3 > estop_frame', 'M4x10', (X0, y, LINK_Z), (1, 0, 0))
-    for y, z in (BLANK_SCREWS if OPT.SPLASH == 'full' else ()): add(f'e-stop blank y {y:g}', 'estop_blank > estop_frame cheek', 'M4x10', (ESTOP_BLANK[0], y, z), (1, 0, 0))
+    for y, z in BLANK_SCREWS: add(f'e-stop blank y {y:g}', 'estop_blank > estop_frame cheek', 'M4x10', (ESTOP_BLANK[0], y, z), (1, 0, 0))
     import cams
     for n, p, d in cams.screws(): add(n, 'shroud > camera board > standoff on the lift strip', 'M2x8 existing', p, d)
     return R

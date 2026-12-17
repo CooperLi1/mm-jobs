@@ -12,7 +12,7 @@ bad=0; while read -r m f rest; do h=$( (md5sum "$MM/$f" 2>/dev/null || md5 -r "$
 [ $bad = 0 ] || { echo "inputs bad: stop"; exit 2; }; echo "inputs OK ($(wc -l < "$J/MANIFEST.txt") files)" | tee "$J/out/stage.log"
 [ "${STAGE_ONLY:-0}" = 1 ] && exit 0
 export PYTHONPATH="$MM/cloud_jobs/v2_gripper/inputs/cqw_pkg:${PYTHONPATH:-}"
-export COVERS_DOCK=none; unset COVERS_TRAY COVERS_SHROUDS COVERS_STRIPS COVERS_HOOD COVERS_SCREWS COVERS_SPLASH COVERS_TIERSCREWS      # robot #1: no dock; the other switches at their approved defaults
+export COVERS_DOCK=none; unset COVERS_TRAY COVERS_SHROUDS COVERS_STRIPS COVERS_HOOD COVERS_SCREWS COVERS_SPLASH COVERS_TIERSCREWS COVERS_SMOOTH      # robot #1: no dock; the other switches at their approved defaults
 PY=${CQ_PY:-python3}; export CQ_PY=$PY; FEA=${FEA_PY:-$PY}
 X=""; command -v xvfb-run >/dev/null && [ -z "${DISPLAY:-}" ] && X="xvfb-run -a"
 FAIL=0; : > "$J/out/rc.txt"

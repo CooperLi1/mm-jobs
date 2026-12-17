@@ -129,3 +129,8 @@ def usum(L):
     L = list(L)
     while len(L) > 1: L = [L[i] + L[i + 1] if i + 1 < len(L) else L[i] for i in range(0, len(L), 2)]
     return L[0]
+class Fin(N):
+    """node a with a CadQuery finish f(workplane) -> workplane (fillets, blends): the light point test and bb stay a's (finish changes the surface by its radii only)"""
+    def __init__(s, a, f, b=None): s.a, s.f, s.b, s.bb = a, f, b, a.bb      # b: the node the finish starts from (holes cut after the fillets), default a
+    def inside(s, Q): return s.a.inside(Q)
+    def cq(s): return s.f((s.b or s.a).cq())

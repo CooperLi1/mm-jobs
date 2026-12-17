@@ -137,13 +137,26 @@ CAPF, CAP_SCREWS = (-232.0, -51.0, -287.0, -199.5), [(-226.0, -205.0), (-57.5, -
 def pc_cap():
     """raised lid over the PC (cavity underside z 302 = optb.py Z_CAV: PC top 298.25, clamp 300.78); joins base_MR and base_RR; gives PC access. Its flange also hides the M8 bore at (-145, -278)"""
     a, b, c, d = CAPF; off = [(-222.0, -211.5), (-61.5, -211.5), (-61.5, -270.0), (-222.0, -270.0)]
-    z = DECK + CAP_SEAL; w = Prism([(a, c), (b, c), (b, d), (a, d)], 'z', z, z + 2.5, 5.0) + Prism(off, 'z', z, 305.0 + CAP_SEAL, 4.0)
-    return w - usum([Prism(PCUT, 'z', DECK - 1, 302.0 + CAP_SEAL), Prism(PC_GROOVE, 'z', DECK - 1, DECK + 3.3)] + [Cyl('z', (x, y), 280, 310, HOLE) for x, y in CAP_SCREWS])
+    z = DECK + CAP_SEAL; o = Prism([(a, c), (b, c), (b, d), (a, d)], 'z', z, z + 2.5, 5.0) + Prism(off, 'z', z, 305.0 + CAP_SEAL, 4.0)
+    cut = usum([Prism(PCUT, 'z', DECK - 1, 302.0 + CAP_SEAL), Prism(PC_GROOVE, 'z', DECK - 1, DECK + 3.3)] + [Cyl('z', (x, y), 280, 310, HOLE) for x, y in CAP_SCREWS])
+    return Fin(o - cut, lambda q: pc_cap_finish(q, z).cut(cut.cq()), o) if OPT.SMOOTH == 'r7' else o - cut
+CAP_R = dict(top=4.0, blend=5.0, rim=1.2, spot=9.0)     # r7 smoothing (user 12-17 item 2): roof edges R4 (= its plan corners: ball corners), flange blended into the box R5, flange rim R1.2, flat d9 seats for the 4 heads
+def pc_cap_finish(q, z):
+    """fillets on the solid outer shape (cavity, groove and holes are cut after)"""
+    import cadquery as cq; R = CAP_R; zt, zf = 305.0 + CAP_SEAL, z + 2.5
+    on_box = lambda e: -222.5 <= e.Center().x <= -61.0 and -270.5 <= e.Center().y <= -211.0
+    at = lambda h: q.edges(cq.selectors.BoxSelector((-500, -500, h - 0.1), (500, 500, h + 0.1))).vals()
+    q = q.newObject(at(zt)).fillet(R['top'])
+    q = q.newObject([e for e in at(zf) if on_box(e)]).fillet(R['blend'])
+    q = q.newObject([e for e in at(zf) if not on_box(e)]).fillet(R['rim'])
+    for x, y in CAP_SCREWS: q = q.cut(Cyl('z', (x, y), zf, zt + 1, R['spot']).cq())
+    return q
 FLAP_T, FLAP_Y1, COLLAR, FLAP_GAP = 1.5, 296.0, 2.0, 0.5                                         # F3: deck flap thickness, outer end (the roll starts outside), post-bore collar height
 def deck_flap(side):
     """F3: the middle shell's deck edge laps 4.75 over the front / rear shell's deck (shingle over the 45 deg scarf), round the post collars and the PC cap"""
     y0 = (193.0 if side > 0 else 288.0) + FLAP_GAP; yf = WO + FLAP_GAP      # 12-13: inner ends 0.5 short of the deck recess end (base.shell)
-    L = [Box(150.5, 157.5, yf, FLAP_Y1, DECK, DECK + FLAP_T), Box(150.5, 151.5, yf, FLAP_Y1, DECK - 0.5, DECK), Box(-157.5, -150.5, y0, FLAP_Y1, DECK, DECK + FLAP_T), Box(-151.5, -150.5, y0, FLAP_Y1, DECK - 0.5, DECK)]      # starts 2.25 inboard on the M deck and keys 0.5 down into it: one solid (a face contact built 3 solids, 12-12)
+    L = [Box(150.5, 157.5, yf, FLAP_Y1, DECK, DECK + FLAP_T), Box(150.5, 151.5, yf, FLAP_Y1, DECK - 0.5, DECK), Box(-157.5, -150.5, y0, FLAP_Y1, DECK, DECK + FLAP_T), Box(-151.5, -150.5, y0, FLAP_Y1, DECK - 0.5, DECK)]
+    if OPT.SMOOTH == 'r7': L = [Box(150.5, 157.5, yf, FLAP_Y1, DECK - FLAP_T, DECK), Box(-157.5, -150.5, y0, FLAP_Y1, DECK - FLAP_T, DECK)]      # r7 (user 12-17 item 3): flush, in a 2.0 rebate in the neighbour's deck (FLUSH)      # starts 2.25 inboard on the M deck and keys 0.5 down into it: one solid (a face contact built 3 solids, 12-12)
     return usum(L) - Cyl('z', (165.0, 200.0), DECK - 1, DECK + 5, 13.6 + 6.0) - Cyl('z', (-145.0, 278.0), DECK - 1, DECK + 5, M8['bore'] + 6.0)
 def shell(seg, side, raw=False):
     """one base shell, modelled on the +y side (side = -1: right-hand vents / reliefs) and mirrored at the end"""
@@ -211,9 +224,12 @@ def shell(seg, side, raw=False):
         if side < 0 and x == -165.0: cut.append(Box(-157.1, -154.0, 161.0, 173.0, 71.0, 78.5))      # XB3 wire beside the post (1.2 wall stays)
         for k, za, zb in WIRE_CUT:
             if k == (x, y * side): cut.append(Box(x - 12, x + 12, 183.0, 193.6, za, zb))
+    if seg in 'FM' and OPT.SMOOTH == 'r7':                                       # r7 smoothing (user 12-17 item 1): R3 on the deck's inner edge along the well opening
+        cut.append(Box(-144.5, 500.0, WI - 1.0, WI + 3.0, DECK - 3.0, DECK + 1.0) - Cyl('x', (WI + 3.0, DECK - 3.0), -146.0, 501.0, 6.0))
     if seg in 'FR':                                                               # F3: capillary-break groove under the middle shell's deck flap
-        q = 1 if seg == 'F' else -1; cut.append(Box(*sorted((q * 154.0, q * 155.5)), WO if seg == 'F' else (193.0 if side > 0 else 288.0), FLAP_Y1, DECK - 1.0, DECK + 1.0))
-        cut.append(Box(*sorted((q * 152.5, q * (157.5 + FLAP_GAP))), WO if seg == 'F' else (193.0 if side > 0 else 288.0), FLAP_Y1 + FLAP_GAP, DECK - FLAP_GAP, DECK + 0.01) - Cyl('z', (165.0, 200.0), DECK - 2, DECK + 2, 13.6 + 6.0 - 2 * FLAP_GAP) - Cyl('z', (-145.0, 278.0), DECK - 2, DECK + 2, M8['bore'] + 6.0 - 2 * FLAP_GAP))      # 12-13: deck top 0.5 down under the middle shell's flap (was 0 gap face to face: static fit rule; FEA bonded there). Reaches 0.5 past the flap's outer edge / outer end / post holes, and the flap starts 0.5 later (deck_flap), so no edge touches either; a straight ray can't pass the 0.5 x 5 slot, and it ends in the groove / the 45 deg scarf seam (0.35 normal, as before)
+        q = 1 if seg == 'F' else -1; fl = OPT.SMOOTH == 'r7'; zr = DECK - (FLAP_T + FLAP_GAP if fl else FLAP_GAP)      # r7: 2.0 rebate floor, the groove 1.0 into it (3.0 of deck left, 2.0 under the groove)
+        cut.append(Box(*sorted((q * 154.0, q * 155.5)), WO if seg == 'F' else (193.0 if side > 0 else 288.0), FLAP_Y1, zr - 1.0 if fl else DECK - 1.0, DECK + 1.0))
+        cut.append(Box(*sorted((q * (150.0 if fl else 152.5), q * (157.5 + FLAP_GAP))), WO if seg == 'F' else (193.0 if side > 0 else 288.0), FLAP_Y1 + FLAP_GAP, zr, DECK + 0.01) - Cyl('z', (165.0, 200.0), DECK - 2, DECK + 2, 13.6 + 6.0 - 2 * FLAP_GAP) - Cyl('z', (-145.0, 278.0), DECK - 2, DECK + 2, M8['bore'] + 6.0 - 2 * FLAP_GAP))      # 12-13: deck top 0.5 down under the middle shell's flap (was 0 gap face to face: static fit rule; FEA bonded there). Reaches 0.5 past the flap's outer edge / outer end / post holes, and the flap starts 0.5 later (deck_flap), so no edge touches either; a straight ray can't pass the 0.5 x 5 slot, and it ends in the groove / the 45 deg scarf seam (0.35 normal, as before)
     if seg == 'R' and side < 0 and OPT.HOOD == 'separate':                        # F5: 2 pilots and a boss for the CB1 flap (above the rear panel top flange z 193.6)
         for y, z in CB1_SCREWS: inner.append(Box(-394.6, -390.5, -y - 6.0, -y + 6.0, z - 5.5, z + 5.5)); cut.append(Cyl('x', (-y, z), -403.0, -391.0, PILOT))
     if relief: inner[0] = inner[0] - usum(relief)

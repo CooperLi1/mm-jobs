@@ -1,9 +1,18 @@
-# Cloud job covers_nodock_1216 r2 (self-contained): rebuild and check the covers26 BASE and COLUMN covers, robot #1 "no dock" variant
+# Cloud job covers_nodock_1216 r7 (self-contained): rebuild and check the covers26 BASE and COLUMN covers, robot #1 "no dock" variant
 
 **Owner:** covers session, for main. Date: 2026-12-16 evening (r2 late evening: column folded in, so main runs ONE job).
 - Runs from a clone of the job repo: the clone root holds `mobile_manipulator/cloud_jobs/covers_nodock_1216/`. No other mirror content is needed.
 - **Self-contained:** everything the steps read is in `inputs/`: 365 files (384 on disk, because 5 files are split into 9 MB parts), 217 MB. No file on disk is over 9 MB. MANIFEST.txt lists every file's md5 (for a split file, the md5 of the joined file); run.sh checks all of them before anything runs.
 - Change no design sources. Write only under `mobile_manipulator/` of the clone. Outputs go to this folder's `out/`.
+
+## r7 (2026-12-17, covers session): smoothing (user "1-3 is fine") + e-stop blank kept
+Same command, steps and gates as r6. Source changes (4 files, md5s in MANIFEST.txt):
+- `options.py`: new switch `COVERS_SMOOTH` (default `r7`; `none` = the r6 shapes). run.sh unsets it like the others.
+- `prims.py`: new node `Fin` (CadQuery fillets on a node; the light point test stays the node's own).
+- `base.py`: PC cap roof edges R4, flange blended into the box R5, rim R1.2, flat d9 head seats (fillets made on the solid outer shape, then cavity / groove / holes cut); middle-shell deck flap lowered flush into a 2.0 rebate in the front / rear deck, capillary groove moved into the rebate floor; R3 on the deck's inner edge along the well opening (front and middle shells).
+- `column.py`: tier front-lip ends R3 and the +Y band's ends fully rounded; crown rear camera bay with equal R10 top / vertical rounds (was R20 over R10: ran out to a point) and blended into the crown R6; e-stop blank back in by default (option c is not possible: the frame's tongue hangs 20 into tier 3, so the frame is lowered in, and its cut-out is what clears the lift's e-stop bracket).
+- Local (Mac) builds: every changed part valid, 1 solid; tiers -1.4 cm3 each, shells -0.1 .. -1.5 cm3, PC cap +0.7 cm3, crown 801.5 cm3 (r6 804.0).
+- Watch: fitting OTHER hits should stay the 4 middle / rear seam laps; check_column (crown internals vs the new bay); fea_base deck cases (the rebate leaves 3.0 of deck, 2.0 under the groove).
 
 ## Command (from the clone root)
 ```
