@@ -1,0 +1,62 @@
+name: job65-wrist-rev17
+on:
+  workflow_dispatch:
+    inputs:
+      mmjobs_ref:
+        description: mm-jobs commit
+        default: de4f3ed
+jobs:
+  wrist:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [C, A1, A2, A3, A4, A5a, A5b, A6, A7, B1, B2, B3, B4, B5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: get job bundle
+        run: |
+          git clone -q https://github.com/CooperLi1/mm-jobs.git mmjobs
+          git -C mmjobs checkout -q ${{ inputs.mmjobs_ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libgl1 libglu1-mesa libxrender1 libxcursor1 libxft2 libxinerama1 libxi6 libxkbcommon0 xvfb >/dev/null
+          python3 -m pip install -q "cadquery==2.8.0" numpy scipy
+      - name: run part
+        run: PART=${{ matrix.part }} bash jobs/run65.sh
+      - name: summary
+        if: always()
+        run: cat out/SUMMARY.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: covers65${{ matrix.part }}
+          path: out
+          retention-days: 7
+  agg:
+    needs: wrist
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: get job bundle
+        run: |
+          git clone -q https://github.com/CooperLi1/mm-jobs.git mmjobs
+          git -C mmjobs checkout -q ${{ inputs.mmjobs_ref }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: covers65*
+          path: parts
+      - name: aggregate
+        run: |
+          mkdir -p root; for d in parts/covers65*; do p=${d#parts/covers65}; cp -r $d root/out_$p; done
+          python3 mmjobs/mobile_manipulator/cloud_jobs/v2_arm_soapcovers65/inputs/agg17.py root --script-md5 7de681db --arm-md5 c76f0c66 --export root/out_C/export65.json > root/agg17.log 2>&1; echo "rc $?" >> root/agg17.log; tail -20 root/agg17.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agg65
+          path: root/agg17.log
