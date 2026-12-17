@@ -14,6 +14,7 @@ bad=0; while read m s f; do h=$(md5sum "$J/inputs/$f" 2>/dev/null | cut -c1-8); 
 [ $bad = 0 ] && echo "MANIFEST ok" | tee -a $O/SUMMARY.txt || exit 8
 export CQW=/nonexistent
 rm -rf $W/out/soap; mkdir -p $W/out/soap
+cp $J/inputs/neighbours/*.step $W/out/soap/ && echo "neighbours copied: $(ls $W/out/soap/*.step | wc -l) STEPs" | tee -a $O/SUMMARY.txt
 cd $W
 run() { n=$1; shift; s=$(date +%s); "$@" > $O/logs/$n.log 2>&1; rc=$?; echo "rc $rc" >> $O/logs/$n.log; echo "STEP $n rc $rc $(( $(date +%s)-s ))s" | tee -a $O/SUMMARY.txt; }
 mkdir -p $O/step $O/stl
