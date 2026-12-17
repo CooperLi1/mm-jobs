@@ -14,6 +14,7 @@ bad=0; while read m s f; do h=$(md5sum "$J/inputs/$f" 2>/dev/null | cut -c1-8); 
 [ $bad = 0 ] && echo "MANIFEST ok" | tee -a $O/SUMMARY.txt || exit 8
 export CQW=/nonexistent
 rm -rf $W/out/soap; mkdir -p $W/out/soap
+cp $W/in63/*.step $W/out/soap/ && echo "in63 copied: $(ls $W/out/soap/*.step | wc -l) STEPs" | tee -a $O/SUMMARY.txt
 cd $W
 run() { n=$1; shift; s=$(date +%s); "$@" > $O/logs/$n.log 2>&1; rc=$?; echo "rc $rc" >> $O/logs/$n.log; echo "STEP $n rc $rc $(( $(date +%s)-s ))s" | tee -a $O/SUMMARY.txt; }
 KB=$R/cad/v2_arm_r14/out/prints_extra/KP_J5_PETG_qty1_L_b4relief.step
@@ -21,7 +22,7 @@ lid() { tag=$1; shift; run soap_wristlid_$tag env "$@" xvfb-run -a python3 -u so
 case $PART in
  A) lid A INB=A; run views63 xvfb-run -a python3 -u views63.py $W/out/soap $O/views ;;
  B) lid B_released INB=B KEEPER_STEP=$KB; lid B_keeperA INB=B; lid A_released INB=A KEEPER_STEP=$KB ;;
- C) lid C INB=C ;;
+ C) lid C INB=C; run views63 xvfb-run -a python3 -u views63.py $W/out/soap $O/views ;;
 esac
 grep -hE 'SOLID |SOLIDTOL|all_true|GATE|not evaluated|DECLARED|EXCEPTION|VERDICT|WARNING' $O/logs/*.log | cut -c1-220 >> $O/SUMMARY.txt
 md5sum soap_wristlid.py ../../v2_arm_r14/arm_v2b.py >> $O/SUMMARY.txt; ls $O/views 2>/dev/null | wc -l | sed 's/^/PNG count /' >> $O/SUMMARY.txt

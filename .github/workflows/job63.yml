@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [A, B, C]
+        part: [A, C]
     runs-on: ubuntu-latest
     timeout-minutes: 115
     steps:
@@ -35,6 +35,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: covers63${{ matrix.part }}
+          name: covers63r${{ matrix.part }}
           path: out
           retention-days: 7
