@@ -4,7 +4,7 @@ on:
     inputs:
       mmjobs_ref:
         description: mm-jobs commit
-        default: de4f3ed
+        default: 0c594a6
 jobs:
   wrist:
     strategy:
