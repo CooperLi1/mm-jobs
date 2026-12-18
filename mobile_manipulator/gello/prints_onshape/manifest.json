@@ -1,0 +1,32 @@
+{
+ "cover_frame_J6": {
+  "part": "GELLO cover frame J6",
+  "studio": "e1a4895ea6fcc0932a64dbca",
+  "pid": "RFBD",
+  "onshape_vol": 11922.245
+ },
+ "cover_lid_J6": {
+  "part": "GELLO cover lid J6",
+  "studio": "e1a4895ea6fcc0932a64dbca",
+  "pid": "RXBD",
+  "onshape_vol": 3077.181
+ },
+ "link4_wrist": {
+  "part": "GELLO wrist (link 4)",
+  "studio": "400945c05e84fafea40209f6",
+  "pid": "JHD",
+  "onshape_vol": 48083.472
+ },
+ "link4_wrist_R": {
+  "part": "GELLO wrist (link 4) R",
+  "studio": "400945c05e84fafea40209f6",
+  "pid": "J0D",
+  "onshape_vol": 48083.351
+ },
+ "cover_lid_J6_R": {
+  "part": "GELLO cover lid J6 R",
+  "studio": "e1a4895ea6fcc0932a64dbca",
+  "pid": "RuBD",
+  "onshape_vol": 3077.181
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "3V3": {
+  "segments": 108,
+  "vias": 0
+ },
+ "NSS_R": {
+  "segments": 86,
+  "vias": 2
+ },
+ "SCK_R": {
+  "segments": 11,
+  "vias": 0
+ },
+ "MISO_R": {
+  "segments": 34,
+  "vias": 0
+ },
+ "CLK": {
+  "segments": 34,
+  "vias": 0
+ },
+ "CS8": {
+  "segments": 32,
+  "vias": 0
+ },
+ "DATA": {
+  "segments": 2,
+  "vias": 1
+ },
+ "SWIO": {
+  "segments": 10,
+  "vias": 0
+ },
+ "TRIG": {
+  "segments": 15,
+  "vias": 0
+ },
+ "STICK_X": {
+  "segments": 62,
+  "vias": 1
+ },
+ "STICK_Y": {
+  "segments": 4,
+  "vias": 1
+ },
+ "CLICK": {
+  "segments": 29,
+  "vias": 1
+ },
+ "B1": {
+  "segments": 72,
+  "vias": 0
+ },
+ "B2": {
+  "segments": 6,
+  "vias": 0
+ },
+ "GND": {
+  "segments": 202,
+  "vias": 3
+ }
+}

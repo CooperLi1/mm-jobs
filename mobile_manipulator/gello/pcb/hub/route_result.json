@@ -1,0 +1,180 @@
+{
+ "D1P": {
+  "segments": 57,
+  "vias": 0
+ },
+ "D1N": {
+  "segments": 26,
+  "vias": 2
+ },
+ "D2P": {
+  "segments": 38,
+  "vias": 0
+ },
+ "D2N": {
+  "segments": 20,
+  "vias": 2
+ },
+ "CC1A": {
+  "segments": 10,
+  "vias": 2
+ },
+ "CC1B": {
+  "segments": 6,
+  "vias": 0
+ },
+ "CC2A": {
+  "segments": 10,
+  "vias": 2
+ },
+ "CC2B": {
+  "segments": 6,
+  "vias": 0
+ },
+ "VBUS1": {
+  "segments": 35,
+  "vias": 3
+ },
+ "VBUS2": {
+  "segments": 32,
+  "vias": 3
+ },
+ "CSL8": {
+  "segments": 4,
+  "vias": 0
+ },
+ "CSL7": {
+  "segments": 14,
+  "vias": 0
+ },
+ "CSL6": {
+  "segments": 12,
+  "vias": 1
+ },
+ "CSL5": {
+  "segments": 24,
+  "vias": 1
+ },
+ "CSL4": {
+  "segments": 12,
+  "vias": 1
+ },
+ "CSL3": {
+  "segments": 13,
+  "vias": 0
+ },
+ "CSL2": {
+  "segments": 8,
+  "vias": 0
+ },
+ "CSL1": {
+  "segments": 41,
+  "vias": 1
+ },
+ "CSR8": {
+  "segments": 17,
+  "vias": 0
+ },
+ "CSR7": {
+  "segments": 9,
+  "vias": 0
+ },
+ "CSR6": {
+  "segments": 23,
+  "vias": 0
+ },
+ "CSR5": {
+  "segments": 11,
+  "vias": 0
+ },
+ "CSR4": {
+  "segments": 25,
+  "vias": 0
+ },
+ "CSR3": {
+  "segments": 9,
+  "vias": 0
+ },
+ "CSR2": {
+  "segments": 25,
+  "vias": 0
+ },
+ "CSR1": {
+  "segments": 11,
+  "vias": 0
+ },
+ "VIN": {
+  "segments": 41,
+  "vias": 2
+ },
+ "V5": {
+  "segments": 6,
+  "vias": 0
+ },
+ "3V3": {
+  "segments": 199,
+  "vias": 2
+ },
+ "EN": {
+  "segments": 89,
+  "vias": 4
+ },
+ "BOOT": {
+  "segments": 28,
+  "vias": 2
+ },
+ "RXD": {
+  "segments": 2,
+  "vias": 2
+ },
+ "TXD": {
+  "segments": 4,
+  "vias": 2
+ },
+ "CLK": {
+  "segments": 175,
+  "vias": 1
+ },
+ "DATA": {
+  "segments": 150,
+  "vias": 2
+ },
+ "A0": {
+  "segments": 147,
+  "vias": 5
+ },
+ "A1": {
+  "segments": 128,
+  "vias": 6
+ },
+ "A2": {
+  "segments": 55,
+  "vias": 5
+ },
+ "ENL": {
+  "segments": 72,
+  "vias": 4
+ },
+ "ENR": {
+  "segments": 24,
+  "vias": 3
+ },
+ "SCL": {
+  "segments": 293,
+  "vias": 3
+ },
+ "SDA_L": {
+  "segments": 48,
+  "vias": 5
+ },
+ "SDA_R": {
+  "segments": 154,
+  "vias": 8
+ },
+ "LED_A": {
+  "segments": 17,
+  "vias": 0
+ },
+ "GND_stitch_vias": 302,
+ "vias_removed": 48
+}

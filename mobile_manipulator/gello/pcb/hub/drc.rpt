@@ -1,0 +1,28 @@
+** Drc report for hub.kicad_pcb **
+** Created on 2026-12-08T15:31:38 **
+** Report includes: Errors, Warnings **
+
+** Found 2 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(0.0000 mm, 8.0000 mm): Segment on Edge.Cuts
+    @(49.1100 mm, 1.9900 mm): Segment of U1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(0.0000 mm, 8.0000 mm): Segment on Edge.Cuts
+    @(30.9000 mm, 8.5000 mm): Polygon of U1 on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

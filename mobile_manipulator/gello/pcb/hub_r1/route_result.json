@@ -1,0 +1,98 @@
+{
+  "ATTACH1": {
+    "segments": 20,
+    "vias": 2
+  },
+  "ATTACH2": {
+    "segments": 20,
+    "vias": 2
+  },
+  "VBUS1": {
+    "segments": 11,
+    "vias": 2
+  },
+  "VBUS2": {
+    "segments": 11,
+    "vias": 2
+  },
+  "ILIM_L": {
+    "segments": 7,
+    "vias": 0
+  },
+  "ILIM_R": {
+    "segments": 8,
+    "vias": 0
+  },
+  "ARM_L": {
+    "segments": 12,
+    "vias": 0
+  },
+  "ARM_R": {
+    "segments": 17,
+    "vias": 0
+  },
+  "ENL": {
+    "segments": 19,
+    "vias": 0
+  },
+  "ENR": {
+    "segments": 6,
+    "vias": 0
+  },
+  "CK_R": {
+    "segments": 35,
+    "vias": 3
+  },
+  "DAT_R": {
+    "segments": 21,
+    "vias": 2
+  },
+  "SDA_R": {
+    "segments": 18,
+    "vias": 2
+  },
+  "BOOT": {
+    "segments": 34,
+    "vias": 2
+  },
+  "RXD": {
+    "segments": 12,
+    "vias": 2
+  },
+  "TXD": {
+    "segments": 10,
+    "vias": 2
+  },
+  "SCL_R": {
+    "segments": 20,
+    "vias": 3
+  },
+  "EN": {
+    "segments": 18,
+    "vias": 2
+  },
+  "SCL_L": {
+    "segments": 25,
+    "vias": 2
+  },
+  "SDA_L": {
+    "segments": 23,
+    "vias": 4
+  },
+  "CK_L": {
+    "segments": 20,
+    "vias": 2
+  },
+  "DAT_L": {
+    "segments": 22,
+    "vias": 2
+  },
+  "LED_A": {
+    "segments": 4,
+    "vias": 0
+  },
+  "3V3": {
+    "segments": 103,
+    "vias": 15
+  }
+}

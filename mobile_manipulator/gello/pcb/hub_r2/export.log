@@ -1,0 +1,318 @@
+./src/common/stdpbase.cpp(59): assert ""traits"" failed in Get(): create wxApp before calling this
+ATTACH1 {'segments': 10, 'vias': 2}
+ATTACH2 {'segments': 10, 'vias': 2}
+VBUS1 {'segments': 11, 'vias': 2}
+VBUS2 {'segments': 11, 'vias': 2}
+ILIM_L {'segments': 7, 'vias': 0}
+ILIM_R {'segments': 8, 'vias': 0}
+ARM_L {'segments': 33, 'vias': 0}
+ARM_R {'segments': 30, 'vias': 0}
+ENL {'segments': 19, 'vias': 0}
+ENR {'segments': 6, 'vias': 0}
+CK_R {'segments': 38, 'vias': 4}
+DAT_R {'segments': 39, 'vias': 2}
+SDA_R {'segments': 18, 'vias': 2}
+BOOT {'segments': 34, 'vias': 2}
+RXD {'segments': 11, 'vias': 2}
+TXD {'segments': 9, 'vias': 2}
+SCL_R {'segments': 69, 'vias': 3}
+EN {'segments': 18, 'vias': 2}
+SCL_L {'segments': 25, 'vias': 2}
+SDA_L {'segments': 23, 'vias': 4}
+CK_L {'segments': 22, 'vias': 4}
+DAT_L {'segments': 32, 'vias': 3}
+LED_A {'segments': 4, 'vias': 0}
+3V3 {'segments': 137, 'vias': 15}
+Found 0 violations
+Found 0 unconnected items
+Saved DRC Report to drc.rpt
+Saved board
+Plotted to 'fab/hub_r2-F_Cu.gtl'.
+Plotted to 'fab/hub_r2-B_Cu.gbl'.
+Plotted to 'fab/hub_r2-F_Paste.gtp'.
+Plotted to 'fab/hub_r2-B_Paste.gbp'.
+Plotted to 'fab/hub_r2-F_Silkscreen.gto'.
+Plotted to 'fab/hub_r2-B_Silkscreen.gbo'.
+Plotted to 'fab/hub_r2-F_Mask.gts'.
+Plotted to 'fab/hub_r2-B_Mask.gbs'.
+Plotted to 'fab/hub_r2-Edge_Cuts.gm1'.
+Created file 'fab/hub_r2-PTH.drl'
+Created file 'fab/hub_r2-NPTH.drl'
+Done.
+Wrote position data to 'positions.csv'.
+STEP file 'hub_r2.step' created.
+
+Export time 3.649 s
+Loading…
+Build board outline
+
+Create layers
+Create tracks and vias
+Create zones
+Build Tech layers
+Build Tech layer 11
+Build Tech layer 9
+Build Tech layer 15
+Build Tech layer 13
+Build Tech layer 7
+Build Tech layer 5
+Build Tech layer 3
+Build Tech layer 1
+Build Tech layer 17
+Build Tech layer 19
+Build Tech layer 21
+Build Tech layer 23
+Build Tech layer 39
+Build Tech layer 41
+Build Tech layer 43
+Build Tech layer 45
+Build Tech layer 47
+Build Tech layer 49
+Build Tech layer 51
+Build Tech layer 53
+Build Tech layer 55
+Build Tech layer 57
+Build Tech layer 59
+Build Tech layer 61
+Build Tech layer 63
+Build Tech layer 65
+Build Tech layer 67
+Build Tech layer 69
+Build Tech layer 71
+Build Tech layer 73
+Build Tech layer 75
+Build Tech layer 77
+Build Tech layer 79
+Build Tech layer 81
+Build Tech layer 83
+Build Tech layer 85
+Build Tech layer 87
+Build Tech layer 89
+Build Tech layer 91
+Build Tech layer 93
+Build Tech layer 95
+Build Tech layer 97
+Build Tech layer 99
+Build Tech layer 101
+Build Tech layer 103
+Build Tech layer 105
+Build Tech layer 107
+Build Tech layer 109
+Build Tech layer 111
+Build Tech layer 113
+Build Tech layer 115
+Build Tech layer 117
+Build Tech layer 119
+Build Tech layer 121
+Build Tech layer 123
+Build Tech layer 125
+Build Tech layer 127
+Simplifying copper layer polygons
+Calculating plated copper
+Simplify holes contours
+Build BVH for holes and vias
+Load Raytracing: board
+Load Raytracing: layers
+Loading 3D models...
+[32;1m*** ERR StepReaderData : Unresolved Reference : Fails Count : 1 ***[0m
+[32;1m*** ERR StepReaderData : Unresolved Reference : Fails Count : 1 ***[0m
+[32;1m*** ERR StepReaderData : Unresolved Reference : Fails Count : 1 ***[0m
+[32;1m*** ERR StepReaderData : Unresolved Reference : Fails Count : 1 ***[0m
+[32;1m*** ERR StepReaderData : Unresolved Reference : Fails Count : 1 ***[0m
+[32;1m*** ERR StepReaderData : Unresolved Reference : Fails Count : 1 ***[0m
+Reload time 2.999 s
+Rendering: 25 %
+Rendering: 39 %
+Rendering: 66 %
+Rendering: 93 %
+Rendering: 100 %
+Rendering time 1.654 s
+Successfully created 3D render image
+Loading…
+Build board outline
+
+Create layers
+Create tracks and vias
+Create zones
+Build Tech layers
+Build Tech layer 11
+Build Tech layer 9
+Build Tech layer 15
+Build Tech layer 13
+Build Tech layer 7
+Build Tech layer 5
+Build Tech layer 3
+Build Tech layer 1
+Build Tech layer 17
+Build Tech layer 19
+Build Tech layer 21
+Build Tech layer 23
+Build Tech layer 39
+Build Tech layer 41
+Build Tech layer 43
+Build Tech layer 45
+Build Tech layer 47
+Build Tech layer 49
+Build Tech layer 51
+Build Tech layer 53
+Build Tech layer 55
+Build Tech layer 57
+Build Tech layer 59
+Build Tech layer 61
+Build Tech layer 63
+Build Tech layer 65
+Build Tech layer 67
+Build Tech layer 69
+Build Tech layer 71
+Build Tech layer 73
+Build Tech layer 75
+Build Tech layer 77
+Build Tech layer 79
+Build Tech layer 81
+Build Tech layer 83
+Build Tech layer 85
+Build Tech layer 87
+Build Tech layer 89
+Build Tech layer 91
+Build Tech layer 93
+Build Tech layer 95
+Build Tech layer 97
+Build Tech layer 99
+Build Tech layer 101
+Build Tech layer 103
+Build Tech layer 105
+Build Tech layer 107
+Build Tech layer 109
+Build Tech layer 111
+Build Tech layer 113
+Build Tech layer 115
+Build Tech layer 117
+Build Tech layer 119
+Build Tech layer 121
+Build Tech layer 123
+Build Tech layer 125
+Build Tech layer 127
+Simplifying copper layer polygons
+Calculating plated copper
+Simplify holes contours
+Build BVH for holes and vias
+Load Raytracing: board
+Load Raytracing: layers
+Loading 3D models...
+[32;1m*** ERR StepReaderData : Unresolved Reference : Fails Count : 1 ***[0m
+[32;1m*** ERR StepReaderData : Unresolved Reference : Fails Count : 1 ***[0m
+[32;1m*** ERR StepReaderData : Unresolved Reference : Fails Count : 1 ***[0m
+[32;1m*** ERR StepReaderData : Unresolved Reference : Fails Count : 1 ***[0m
+[32;1m*** ERR StepReaderData : Unresolved Reference : Fails Count : 1 ***[0m
+[32;1m*** ERR StepReaderData : Unresolved Reference : Fails Count : 1 ***[0m
+Reload time 2.553 s
+Rendering: 25 %
+Rendering: 38 %
+Rendering: 51 %
+Rendering: 90 %
+Rendering: 100 %
+Rendering time 1.743 s
+Successfully created 3D render image
+Loading…
+Build board outline
+
+Create layers
+Create tracks and vias
+Create zones
+Build Tech layers
+Build Tech layer 11
+Build Tech layer 9
+Build Tech layer 15
+Build Tech layer 13
+Build Tech layer 7
+Build Tech layer 5
+Build Tech layer 3
+Build Tech layer 1
+Build Tech layer 17
+Build Tech layer 19
+Build Tech layer 21
+Build Tech layer 23
+Build Tech layer 39
+Build Tech layer 41
+Build Tech layer 43
+Build Tech layer 45
+Build Tech layer 47
+Build Tech layer 49
+Build Tech layer 51
+Build Tech layer 53
+Build Tech layer 55
+Build Tech layer 57
+Build Tech layer 59
+Build Tech layer 61
+Build Tech layer 63
+Build Tech layer 65
+Build Tech layer 67
+Build Tech layer 69
+Build Tech layer 71
+Build Tech layer 73
+Build Tech layer 75
+Build Tech layer 77
+Build Tech layer 79
+Build Tech layer 81
+Build Tech layer 83
+Build Tech layer 85
+Build Tech layer 87
+Build Tech layer 89
+Build Tech layer 91
+Build Tech layer 93
+Build Tech layer 95
+Build Tech layer 97
+Build Tech layer 99
+Build Tech layer 101
+Build Tech layer 103
+Build Tech layer 105
+Build Tech layer 107
+Build Tech layer 109
+Build Tech layer 111
+Build Tech layer 113
+Build Tech layer 115
+Build Tech layer 117
+Build Tech layer 119
+Build Tech layer 121
+Build Tech layer 123
+Build Tech layer 125
+Build Tech layer 127
+Simplifying copper layer polygons
+Calculating plated copper
+Simplify holes contours
+Build BVH for holes and vias
+Load Raytracing: board
+Load Raytracing: layers
+Loading 3D models...
+[32;1m*** ERR StepReaderData : Unresolved Reference : Fails Count : 1 ***[0m
+[32;1m*** ERR StepReaderData : Unresolved Reference : Fails Count : 1 ***[0m
+[32;1m*** ERR StepReaderData : Unresolved Reference : Fails Count : 1 ***[0m
+[32;1m*** ERR StepReaderData : Unresolved Reference : Fails Count : 1 ***[0m
+[32;1m*** ERR StepReaderData : Unresolved Reference : Fails Count : 1 ***[0m
+[32;1m*** ERR StepReaderData : Unresolved Reference : Fails Count : 1 ***[0m
+Reload time 2.286 s
+Rendering: 29 %
+Rendering: 43 %
+Rendering: 91 %
+Rendering: 100 %
+Rendering time 1.231 s
+Successfully created 3D render image
+285 pads match. Injected tab numbering error detected.
+60 x 45 outline, four M3 and four peg holes, 141 distinct 0.60/0.30 vias
+F_Paste 266 openings, 0 drill hits, min drill gap 0.265 mm, annulus gap 0.115 mm
+F_Mask 272 openings, 0 drill hits, min drill gap 0.265 mm, annulus gap 0.115 mm
+B_Mask 16 openings, 0 drill hits, min drill gap 0.726 mm, annulus gap 0.576 mm
+68 placements in BOM, KiCad position export and STEP
+28 BOM rows with LCSC codes, r2b assignments match
+U1 0 deg, exact C2934560, 27 lands, max error 0.0001 mm, flipped 21.219 mm
+U2 0 deg, exact C2827654, 6 lands, max error 0.0116 mm, flipped 2.973 mm
+U3 0 deg, exact C2827654, 6 lands, max error 0.0116 mm, flipped 2.973 mm
+U4 180 deg, exact C141836, 5 lands, max error 0.1626 mm, flipped 3.091 mm
+U5 0 deg, exact C84681, 16 lands, max error 0.3975 mm, flipped 10.374 mm
+U6 270 deg, exact C411878, 7 lands, max error 0.0002 mm, flipped 2.344 mm
+U7 90 deg, exact C411878, 7 lands, max error 0.0002 mm, flipped 2.344 mm
+U8 180 deg, exact C282354, 8 lands, max error 0.0030 mm, flipped 4.053 mm
+U9 180 deg, exact C282354, 8 lands, max error 0.0030 mm, flipped 4.053 mm
+U10 0 deg, exact C580856, 6 lands, max error 0.0000 mm, flipped 2.302 mm
+U11 180 deg, exact C580856, 6 lands, max error 0.0000 mm, flipped 2.302 mm
+ZIP readback matches all 11 checked files.

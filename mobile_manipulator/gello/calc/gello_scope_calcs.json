@@ -1,0 +1,79 @@
+{
+ "short_s0.6": {
+  "scale": 0.6,
+  "L1_mm": 158,
+  "forearm_mm": 166,
+  "D45_mm": 52,
+  "reach_from_J2_mm": 440,
+  "pair_spacing_mm": 286,
+  "moving_mass_kg": 0.408,
+  "tau_J2_Nm": 1.17,
+  "tau_J3_Nm": 0.56,
+  "tau_J4_Nm": 0.159,
+  "hand_force_to_hold_unbalanced_N": 2.7,
+  "J2_spring_k_N_per_mm": 0.67,
+  "J2_spring_a_b_mm": [
+   50,
+   35
+  ],
+  "J3_preload_N_full_friction": 407,
+  "J3_preload_N_rubberband_70pct": 122,
+  "J4_preload_N": 115,
+  "J5_J6_note": "J5 yaw / J6 roll carry ~no gravity moment in the neutral pose; light drag only"
+ },
+ "long_s1.0": {
+  "scale": 1.0,
+  "L1_mm": 264,
+  "forearm_mm": 277,
+  "D45_mm": 86,
+  "reach_from_J2_mm": 706,
+  "pair_spacing_mm": 476,
+  "moving_mass_kg": 0.467,
+  "tau_J2_Nm": 2.1,
+  "tau_J3_Nm": 0.97,
+  "tau_J4_Nm": 0.249,
+  "hand_force_to_hold_unbalanced_N": 3.0,
+  "J2_spring_k_N_per_mm": 0.43,
+  "J2_spring_a_b_mm": [
+   83,
+   58
+  ],
+  "J3_preload_N_full_friction": 697,
+  "J3_preload_N_rubberband_70pct": 209,
+  "J4_preload_N": 180,
+  "J5_J6_note": "J5 yaw / J6 roll carry ~no gravity moment in the neutral pose; light drag only"
+ },
+ "short_s0.6_one_bearing": {
+  "scale": 0.6,
+  "L1_mm": 158,
+  "forearm_mm": 166,
+  "D45_mm": 52,
+  "reach_from_J2_mm": 440,
+  "pair_spacing_mm": 286,
+  "moving_mass_kg": 0.36,
+  "tau_J2_Nm": 1.03,
+  "tau_J3_Nm": 0.5,
+  "tau_J4_Nm": 0.144,
+  "hand_force_to_hold_unbalanced_N": 2.3,
+  "J2_spring_k_N_per_mm": 0.59,
+  "J2_spring_a_b_mm": [
+   50,
+   35
+  ],
+  "J3_preload_N_full_friction": 359,
+  "J3_preload_N_rubberband_70pct": 108,
+  "J4_preload_N": 104,
+  "J5_J6_note": "J5 yaw / J6 roll carry ~no gravity moment in the neutral pose; light drag only"
+ },
+ "bearing_tilt": {
+  "one_608_tilt_deg": 0.61,
+  "two_608_tilt_deg": 0.09,
+  "note": "tilt of the next link about an axis normal to the joint. One 608 ~0.6 deg slop -> at 300 mm lever ~3 mm wobble felt in the hand, NOT seen by the encoder (encoder reads rotation only, but magnet decentres ~0.08 mm -> AS5600/MT6701 error < 0.1 deg). Two 608 with a preload spacer: negligible."
+ },
+ "tool_mm_per_0p1deg": 1.39,
+ "rate": {
+  "AS5600_mux_I2C_400k": "per read: mux select 2 B + angle 1 B reg + 2 B data ~ 6 bytes x 9 bit + start/stop ~ 60 bit = 150 us -> 7 ch 1.05 ms -> ~950 Hz/arm max; ~500 Hz real",
+  "MT6701_SSI_parallel_PIO": "shared CLK+CSN, one DO per sensor, 24-bit frame at 2 MHz = 12.5 us for all 7 at once -> > 10 kHz",
+  "MT6701_I2C_fixed_addr": "same as AS5600 (needs mux unless address programmed)"
+ }
+}

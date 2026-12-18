@@ -1,0 +1,2229 @@
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.4
+--------
+workdir: /Users/yl526/helpfulcad/mobile_manipulator
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a27772-3cb6-7fc0-8025-8a0f5415f43a
+--------
+user
+# Independent review of a joint encoder board design (read-only; web research allowed and expected)
+
+You review a small PCB design you have never seen. Do not edit any files.
+
+## Context
+- The board goes in each joint of a 6-joint teleoperation "leader arm": 6 boards per arm, 2 arms, 12 boards in all, plus spares.
+- The user's requirements:
+  - Four wires only between boards, as a daisy chain (3V3, GND, SCL, SDA) with easy-to-buy latching connectors and pre-made cables.
+  - All boards identical.
+  - **No per-board firmware flashing.**
+- The design (written by another AI worker) is in `mobile_manipulator/cad/gello/pcb/joint_chain/`. Read:
+  - `DESIGN.md` (architecture, enumeration scheme, cable list, power, cost);
+  - `make_pcb.py` (netlist + layout);
+  - `hub_changes.md`;
+  - `BOM_r1.csv`, `CPL_r1.csv`, `drc.rpt`, `verify.py`, `budgets.py`;
+  - renders `top.png`, `bottom.png`, `iso.png`.
+- The design uses a TMAG5273A1 per board. All boards power up at the same I2C address. A 74HCS74 flip-flop plus a 74LVC1G32 OR gate per board block SCL to the next board until the hub "opens" that stage, using an RC-timed long SCL low pulse (about 8 ms low, 10 k / 100 nF filter). The hub assigns each board a volatile I2C address, one board at a time, then reads all of them with bit-banged I2C at 350 kHz.
+
+## What to check (use the web: TI TMAG5273 datasheet, LCSC / JLCPCB parts pages, JST GH drawing, Amazon / AliExpress listings)
+1. **TMAG5273 facts the design relies on.** For each, give a datasheet section or page, or mark it UNCONFIRMED:
+   - default address of the A1 variant;
+   - volatile I2C address change (register, bit, sequence);
+   - whether a device ignores SCL edges while its clock is held high and SDA toggles;
+   - angle output registers and resolution;
+   - conversion rate at the chosen averaging;
+   - supply current;
+   - TEST pin handling.
+2. **Is the RC-timed clock-gate enumeration robust?** Think about power-up, a missed or partial pulse, EMI on 2 m of cable, a hub reset mid-enumeration, and the hub GPIO glitching at boot.
+3. **Simpler alternatives that still need no per-board flashing.** Rank them against the current design, with a concrete netlist sketch for the best. At least consider:
+   - (a) **INT-gated chain:** after the hub assigns a board's address, it configures that TMAG5273 so its open-drain INT pin goes and stays low (for example a latched threshold or conversion-complete interrupt). INT drives a tiny switch (a P-FET, a 74LVC1G66, or a 74LVC1G125 enable) that connects SCL (or power) to the next board. No timing tricks. Check the datasheet: can INT be made to assert and stay asserted on command, and what is its state at power-up?
+   - (b) Different factory-address variants (TMAG5273A1/B1/C1/D1 and the x2 range versions) on 2 buses per arm, which needs 3–4 BOM variants.
+   - (c) An I2C address translator, or a sensor with a hardware address pin and enough addresses for 6 per bus.
+   - (d) An MCU per board (CH32V003 / PY32) that is factory- or JLC-programmed, or loaded by the hub through the chain. Is JLC programming available, at what cost?
+   - (e) Anything better you know.
+4. **Parts and order.**
+   - Find LCSC part numbers, stock and price for TMAG5273A1QDBVR, SN74HCS74 (SOIC-14 or a smaller package), SN74LVC1G32DBVR and JST BM04B-GHS-TBT. If a part isn't on LCSC, name the cheapest equivalent that is.
+   - Is the GH 4-pin top-entry header JLC-assemblable?
+   - Can JLC place the GH headers on the back, or should they be hand-soldered?
+5. **Cables.** Find real buyable pre-made JST-GH 4-pin same-pin (1:1) cables, both ends plugged, in the lengths needed: 200, 300, 400, 500 mm. Give example listings with price per cable (Amazon US or AliExpress). Silicone / high-strand if possible. Many "Pixhawk" GH cables are 1:1. Check whether pin 1 maps to pin 1.
+6. **Netlist / layout errors** in `make_pcb.py`, if any (pin maps for SOT-23-6 TMAG5273 DBV, HCS74, LVC1G32, GH pinout).
+7. **Gap.** The magnet-to-IC gap stack in DESIGN.md "Mechanical stack": check the arithmetic and the ±80 mT clipping risk.
+
+## Answer format
+- Numbered findings, most severe first: severity (blocker / should-fix / nit), evidence (URL + page, or file:line), concrete fix.
+- Then a short ranked table of the architecture options, with a recommendation.
+- Then a parts table: part, LCSC #, stock, price.
+- Then a cable table: listing, length, price, pin mapping.
+- Last line: verdict ORDER-READY / NOT.
+
+codex
+I’ll read the design and layout first, then check the electrical assumptions, parts, and cables against primary sources. I’ll keep the workspace read-only.
+exec
+/bin/bash -lc 'ls -la; cat -n DESIGN.md; cat -n hub_changes.md' in /Users/yl526/helpfulcad/mobile_manipulator/cad/gello/pcb/joint_chain
+ succeeded in 2259ms:
+total 3616
+drwxr-xr-x@ 28 yl526  11103514      896 Dec 14 18:05 .
+drwxr-xr-x@  6 yl526  11103514      192 Dec 14 17:47 ..
+-rw-r--r--@  1 yl526  11103514      414 Dec 14 18:02 BOM_r1.csv
+-rw-r--r--@  1 yl526  11103514     5600 Dec 14 17:47 BRIEF.md
+-rw-r--r--@  1 yl526  11103514      504 Dec 14 18:02 CPL_r1.csv
+-rw-r--r--@  1 yl526  11103514    20655 Dec 14 18:03 DESIGN.md
+-rw-r--r--@  1 yl526  11103514     4454 Dec 14 18:05 astra_brief_r1_review.md
+-rw-r--r--@  1 yl526  11103514     5488 Dec 14 18:05 astra_review_r1.log
+-rw-r--r--@  1 yl526  11103514        0 Dec 14 18:05 astra_review_r1.md
+-rw-r--r--@  1 yl526  11103514    31690 Dec 14 18:02 bottom.png
+-rw-r--r--@  1 yl526  11103514     2219 Dec 14 17:59 budgets.py
+-rw-r--r--@  1 yl526  11103514     7775 Dec 14 18:02 build.log
+-rw-r--r--@  1 yl526  11103514     1181 Dec 14 18:00 build.sh
+drwxr-xr-x@  4 yl526  11103514      128 Dec 14 18:04 codex_logs
+-rw-r--r--@  1 yl526  11103514      549 Dec 14 18:02 drc.rpt
+-rw-r--r--@  1 yl526  11103514     7471 Dec 14 18:01 export.log
+drwxr-xr-x@ 14 yl526  11103514      448 Dec 14 17:56 fab
+-rw-r--r--@  1 yl526  11103514     3619 Dec 14 18:00 hub_changes.md
+-rw-r--r--@  1 yl526  11103514   110614 Dec 14 18:02 iso.png
+-rw-r--r--@  1 yl526  11103514   188031 Dec 14 18:02 joint_chain.kicad_pcb
+-rw-r--r--@  1 yl526  11103514     2251 Dec 14 18:02 joint_chain.kicad_prl
+-rw-r--r--@  1 yl526  11103514     8364 Dec 14 18:02 joint_chain.kicad_pro
+-rw-r--r--@  1 yl526  11103514  1295091 Dec 14 18:02 joint_chain.step
+-rw-r--r--@  1 yl526  11103514    31979 Dec 14 18:02 joint_chain_gerbers_r1.zip
+-rw-r--r--@  1 yl526  11103514     7504 Dec 14 18:01 make_pcb.py
+-rw-r--r--@  1 yl526  11103514     1131 Dec 14 18:02 positions.csv
+-rw-r--r--@  1 yl526  11103514    54627 Dec 14 18:02 top.png
+-rw-r--r--@  1 yl526  11103514     5939 Dec 14 17:58 verify.py
+     1	# GELLO joint_chain r1
+     2	
+     3	**Prototype for review. Hold fabrication and assembly.** One joint PCB design, four wires, two keyed vertical headers and no firmware, programming fixture or ID jumpers on a joint. The hub assigns addresses by physical order on every cold start. The clock gate, sensor performance, cable sourcing and four BOM matches still need verification. [E] marks an estimate or design assumption. [unverified] marks missing evidence.
+     4	
+     5	[Board](joint_chain.kicad_pcb) · [STEP](joint_chain.step) · [DRC](drc.rpt) · [Hub delta](hub_changes.md) · [BOM](BOM_r1.csv) · [CPL](CPL_r1.csv) · [Fabrication ZIP](joint_chain_gerbers_r1.zip)
+     6	
+     7	![Rear view showing two locking chain ports](iso.png)
+     8	
+     9	## Architecture
+    10	
+    11	Use one TMAG5273A1 per joint in continuous XY mode. Power, ground and open-drain SDA run straight through. Each sensor sees the incoming SCL. U2 and U3 regenerate a **one-way** clock to the next joint. All boards power up together, so enumeration does not depend on unpowered sensor pins staying high impedance. No local regulator. See [make_pcb.py](make_pcb.py) for the electrical netlist and [hub_changes.md](hub_changes.md) for the replacement of both IDC ports, decoders, chip selects and SSC resistors. Keep the hub's USB, BLE, reset/boot and separate Nunchuk functions.
+    12	
+    13	| Option | Decision |
+    14	|---|---|
+    15	| Direct shared I²C | Fixed-address AS5600, two choices on MT6701 and four hardware addresses on AS5048B fall short of seven. No locally substantiated 7-way pin/resistor-selected angle part or native collision-free enumeration found [unverified]. A shared write to seven identical volatile-address devices would change all seven. |
+    16	| AS5047P / AS5048A serial chain | Even with point-to-point data, clock, frame select and data need three signals plus two supply wires. r0 TLE5012B also requires select. |
+    17	| TMAG5273 with clock gates | Selected. One factory address, seven volatile addresses, built-in angle processing, no manual setup. Logic and protocol testing are the cost of automatic order. |
+    18	| Sensor-driven power switches or an I²C expander | A control output must be independently addressable before the next board is exposed. No verified stable sensor GPIO for this, a fixed-address expander repeats the collision, and switched power alone risks feeding downstream chips via SDA/SCL. The clock gate avoids cumulative power-switch drop. |
+    19	| AS5600L with the same gate | Plausible if its volatile address and timing are verified. Scope §2 estimates $4–6 for the IC alone. Prefer the TMAG cost target [E]. |
+    20	| Straps or CH32V003 / PY32 | Straps would require per-joint setup or a separate address translator. An MCU adds a bootstrap and update path. No proven chain loader for blank parts. Reserve for failure of the no-flash prototype. |
+    21	
+    22	### Why the gate advances one board
+    23	
+    24	U2 is a **Schmitt-input** SN74HCS74, with D and /PRE high. R2/C5 hold /CLR low during startup. The unused half has defined inputs. Q starts low, so BLOCK = /Q starts high. U3 implements `SCL_OUT = SCL_IN OR BLOCK` through R3 (100 Ω) for edge damping. R4 pulls a disconnected clock input high. U2 sees SCL through R1/C4 (10 kΩ × 100 nF ≈ 1 ms). A deliberately long low followed by a high clocks a one into U2. The output is already high at that instant. Only subsequent clocks propagate. Already-open stages remain open, and the next unopened stage never saw the low. R2/C5 has a much longer nominal 100 ms time constant so the initial SCL rise is ignored.
+    25	
+    26	The hidden devices see SDA transitions while their clocks are high. They can see START/STOP conditions but should receive **zero data clocks**. Every enumeration transaction must finish with STOP. Confirm on silicon that these devices stay released, never stretch SCL, tolerate idle clock pulses and recover from incomplete STARTs [unverified]. Buffered SCL precludes clock stretching beyond the first node. This is a dedicated single-controller link.
+    27	
+    28	## Pinout and purchasing specification
+    29	
+    30	Both J1 IN and J2 OUT use **JST BM04B-GHS-TBT(LF)(SN)**, 4 circuits at 1.25 mm. See the [local JST GH drawing](../../../../electrical/datasheets/jst/jst_GH.pdf), pp. 1–3. It specifies the positive latch and polarization, contact limits and land pattern. The through-window mating direction is normal to the back. GH has a positive lock suitable for a moving arm. Ordinary SH and PH friction retention would need an additional keeper. A generic “1.25 mm” plug is insufficient.
+    31	
+    32	| Pin | J1 IN | J2 OUT |
+    33	|---|---|---|
+    34	| 1 | Switched 3V3 | Same 3V3 |
+    35	| 2 | SCL_IN | Buffered SCL_OUT |
+    36	| 3 | SDA | Same SDA |
+    37	| 4 | GND | GND |
+    38	| MP ×2 | Grounded anchor tabs | Grounded anchor tabs |
+    39	
+    40	Back view with screw holes down has **IN on right, OUT on left**, pins 1–4 left to right within each housing. Use straight **1→1, 2→2, 3→3, 4→4** cables. Verify continuity and absence of shorts before power. A reversed harness swaps supply and ground. Keying prevents plug reversal but the two sockets accept the same plug. Mark the upstream lead IN before installation. Never join two OUTs or use a 5 V autopilot port. Connect with power off. Leave final OUT empty and protected from loose metal.
+    41	
+    42	### Cable trial list
+    43	
+    44	Two GHR-04V-S housings per lead, four factory-crimped SSHL-002T-P0.2 contacts per end. Target 28 AWG stranded copper with thin silicone insulation or equivalent flexible high-strand wire, **0.76–1.00 mm insulated OD** per JST. No IDC, crimps, loose pigtails or bonded ribbon at assembly. Confirm latch, wire gauge/strand count, OD, pin map, insulation and length datum from the selected listing. No live Amazon/AliExpress listings, prices, silicone construction or availability confirmed [unverified]. Search both marketplaces for
+    45	
+    46	- `JST GH 1.25 4P GHR-04V-S to GHR-04V-S same pin straight 28AWG silicone 100mm 150mm 200mm 300mm`
+    47	- `Pixhawk JST GH 4 pin female to female 1 to 1 flexible high strand 30cm 40cm 50cm`
+    48	
+    49	| Hop | Direct L/R mm [E] | Trial lead per arm [E] | Count per pair |
+    50	|---|---:|---:|---:|
+    51	| Hub → J1 | hub position pending | 300 mm | 2 |
+    52	| J1 → J2 | 163 / 174 | 300 mm | 2 |
+    53	| J2 → J3 | 265 / 265 | 400 mm | 2 |
+    54	| J3 → J4 | 280 / 291 | 500 mm | 2 |
+    55	| J4 → J5 | 134 / 149 | 300 mm | 2 |
+    56	| J5 → J6 | 92 / 79 | 200 mm | 2 |
+    57	| J6 → spare, bench only | no seventh mount | 100 mm | 2 optional |
+    58	
+    59	Trial lengths are plug mating face to mating face including both plugs. Reserve ~6 mm at each end [E] before the wire plus straight strain relief. A 150 mm trial may suit the wrist if a sweep proves adequate slack. The two long links use the **full-size** S=1 arm. A 300 mm J3–J4 cable would barely cover the straight displacement before the dogleg, side change and moving loop. [budgets.py](budgets.py) derives the zero-pose chords from [leader_arm.py](../../cq/leader_arm.py) and the local x reversal in [pair.py](../../cq/pair.py). These are lower bounds, not routed lengths.
+    60	
+    61	Plug in with the latches visible before closing access to J1. Lay wires under removable keepers alongside the Nunchuk cable. Guide loose loops past stops and the hand at J4. Avoid twisting the crimps at J1/J5. The J6 sensor rides the housing, so an encoder lead to a rotating handle is unnecessary. Four 1 mm wires need ~2.58 mm bundle diameter at 60% fill [E]. Use ≥10 mm dynamic bend radius provisionally [E] pending the wire specification. Check the rail under J1, latch release, both full-travel arms, parking and cable-to-cable clearance on a mock-up. No swept harness or flex-life check [unverified].
+    62	
+    63	## Mechanical stack
+    64	
+    65	The 31 × 23 × 1.6 mm board has Ø2.2 NPTH at (±13.5, 8.5) mm, front SOT-23-6 package centred at (0,0), and two back GH anchors at (±6, −5.7). Confirm actual Hall centre offset and die depth against TI [unverified]. No arm CAD changes here.
+    66	
+    67	- Retain the **26.5 × 10 mm opening centred at (0, −6)** in cover_lid(). (6.35, −4.73) was the r0 IDC pin-1 anchor. GH housings are 8.25 × 4.25 mm, with outer x extent ±10.125 and y −8.20 to −3.95. The nominal aperture leaves ≥3.125 mm at each outer side and ≥2.8 mm above/below. GH signal lands 0.6 × 1.7, pitch 1.25, hold-downs 1 × 2.8 and overall pad depth 5.6 agree with the catalogue. The plug width is 6.25 mm, mated height about 7.15 mm. Reserve ≥15 mm axial withdrawal space [E] with the lid accessible. Verify release-tool access.
+    68	- **Fit one 1.5 mm thick insulating M2 spacer on each rear boss** (ID 2.2, OD ≤5 mm, 28 for 14 installed boards). This new hardware compensates for the shorter IC without changing the lid. From the current CAD, boss face z=30.50, magnet face z=23.70. With a 1.1 mm IC height [E], nominal surface gap = 30.50 − 1.50 − 1.60 − 1.10 − 23.70 = **2.60 mm**. Omitting spacers gives ~4.10 mm. Measure the actual gap through rotation, target 2–3 mm. For assembly integration use back z≈29.0 [E], not the r0 transform. Header mouth is recessed ~0.9 mm below the outer lid, mated plug stands ~2.2 mm proud [E].
+    69	- The current arm source restores Ø1.7 pilots through the lid and uses M2×5 for r0. With the spacer, prefer the earlier M2×6 if available for ~2.9 mm engagement and ~0.55 mm tip recess [E]. M2×5 yields only ~1.9 mm. Confirm thread type, pilot, engagement and pullout in PETG. No stock of spacers or screws assumed. Check the shifted IC/logic, cap and screw heads in a physical stack.
+    70	
+    71	## Hub firmware and performance
+    72	
+    73	The following sensor register details and conversion behaviour are **[unverified]**. The local KiCad 10 Sensor_Magnetic symbol for TMAG5273x1QDBV confirms the package pin names and ±80 mT description. Check TI's TMAG5273 datasheet for the exact A1 variant, TEST grounding, unused INT, address-write sequence, coherent reads, clock behaviour, conversion times, current and noise before release. Check the HCS74 and LVC1G32 packages and Schmitt thresholds against the exact ordering suffixes. The local 74HC74 and 74LVC1G32 symbols support the assumed pad order. Do not substitute a plain HC74 with slow RC inputs.
+    74	
+    75	### Cold start per arm
+    76	
+    77	1. Keep both GPIOs released, internal pulls off. Cycle the arm supply to discharge the rail and both timing capacitors. Allow ≥1 s off and 500 ms on [E]. Confirm SCL and SDA high. All joints start at the same 7-bit address (A1 expected 0x35). Start each arm independently.
+    78	2. For each slot i = 0…6, expect one factory responder and no response at target 0x40+i. Wait ≥5 ms idle high **between individual transactions** during enumeration. Use short, bounded 350 kHz transfers ≤150 µs each, ending in STOP. Read the device ID. Write the volatile address field with address update enabled (expected register 0x0C, payload `(target << 1) | 1`). Confirm target ID, read back the setting and require factory NACK. Never burn OTP.
+    79	3. With SDA high and no transaction in progress, pull SCL low 8 ms, release high 8 ms [E]. This opens just that stage. For the next slot repeat step 2. After opening the seventh, require no eighth factory responder. Require all seven unique targets and check again after configuration. Identical simultaneous ACKs alone cannot prove uniqueness. Count and physical motion tests are mandatory.
+    80	4. Configure continuous XY, ±80 mT, angle calculation from XY, integrity/status checks and the highest averaging setting that gives fresh conversions ≥1 kHz [E]. Begin with 4× [E]. Prove data freshness and coherent angle-byte reads. A six-board installation with an unmounted service spare must explicitly select count six and check that the seventh is absent. Never infer a smaller expected count from a fault.
+    81	
+    82	**RC check [E].** Assume 0.65–1.30 ms effective ADVANCE time constant including bias and temperature. After 5 ms high, even a whole 150 µs transaction modelled as low leaves ≥0.793 VCC at these corners. Eight ms low brings it to ≤0.0022 VCC. Require actual falling threshold between these bounds, rising threshold reached before the next transaction and /CLR held active past the initial charge. Check startup slopes and RC leakage across tolerances. A preempted enumeration that holds SCL low can open multiple stages. Abort on timing overruns and fully restart. Once assigned, D stays high and later clock pulses cannot undo the latch.
+    83	
+    84	### 500 Hz read loop
+    85	
+    86	Drive two electrically separate GPIO clock/data pairs **in parallel**, setting both clock bits together and sampling both SDA bits together. Avoid assuming two hardware I²C masters on the C3. Use a timer and bounded GPIO code in internal RAM. Keep BLE and USB work out of the timing loop. Generate an explicit register-pointer write, repeated START, two-byte angle read (expected 0x19/0x1A), NACK last byte and STOP. At 350 kHz the five 9-clock bytes take 128.6 µs. Allow 12 µs per transfer [E] for conditions and overhead. Seven paired reads take **984 µs per 2 ms frame** [E]. Reading four bytes instead for raw XY or extra diagnostics takes 63 clocks each, **1,344 µs** for both arms. A sequential implementation of the short reads would leave only ~32 µs for everything else.
+    87	
+    88	Timestamp each slot, track conversion status, use per-joint zero/sign and wrap-aware differences. Poll Nunchuks separately at a lower rate, split transactions across slack periods and budget any stretching. Queue a binary frame with sequence, timestamps, validity bits and CRC every 2 ms. Host or radio delivery can be slower. Verify deadline jitter under real radio and wired loads.
+    89	
+    90	- **Data line [E].** 2.1 m × 90 pF/m + 7 × 15 pF for pads, pins and traces + 25 pF hub = 319 pF. A single 1.00 kΩ hub pull-up gives 30–70% rise ≈0.8473 RC = 270 ns against a 300 ns design limit. Limit is ~350 pF at +1% resistance. At 3.3 V and VOL 0.4 V the sink is 2.9 mA. Verify actual IOL/VOL at maximum rail and ground offset before choosing a stronger pull-up. No parallel pull-ups on joint SDA.
+    91	- **Clock [E].** Only one hop per driver. At 70 pF per segment, first 1.5 kΩ pull-up gives ~89 ns rise, then ~6 ns RC contribution per 100 Ω series resistor. Target ≤200 ns total far-end skew. Hold SDA stable for ≥300 ns after clock falls before changing it and sample late in high. Scope first and last ACKs, low/high widths, setup, hold, overshoot, VI levels and return current on real cables. Excess capacitance or skew can invalidate this architecture.
+    92	- **Angle [E] [unverified].** Expected CORDIC format is 1/16° per count, 5,760 codes per turn versus 4,096 required. Resolution alone does not establish effective bits or accuracy. The repo's [magnet model](../../calc/gello_calcs.py) for a 6 × 2.5 mm diametric disc at Br=1.20 T gives ~62 mT at 2.6 mm and ~47 mT at 3.2 mm. At 2.0 mm it gives 83 mT, which can clip ±80 mT. Aim for 2.6 mm to the package, measure die field, eccentricity and tilt with the real shaft. At 50 mT, 0.088° RMS requires ≤77 µT RMS transverse noise [E]. Log ≥10,000 stationary samples at several angles, test a slow full rotation and rapid reversals, check field, wrap, missing codes, RMS and latency. Accept only after ≤0.088° RMS [E] at 500 fresh frames/s with no saturation. If necessary read XY and calibrate gain/offset on the hub.
+    93	- **Faults.** On a missing ACK, factory address reappearing, stuck bit, invalid field, stale sample or missed deadline, invalidate the affected arm, suppress motion commands and require successful re-enumeration and re-enable. Test individual opens on all four wires and six pair shorts using current-limited fixtures. Open GND or power can backfeed through signal clamps. SCL faults can hide all later nodes. SDA shorts can disable the whole arm. A supply short needs independent current limiting. Do not hot-plug or assume the logic survives a hard short. No fault injection or physical bus tests performed.
+    94	
+    95	## Power
+    96	
+    97	C1/C2/C3 are 100 nF at the three ICs and C6 is 1 µF bulk. C4 and C5 are timing capacitors. Budget **8 mA per board** [E] (5 mA sensor, 3 mA for logic, RC, switching and margin), plus 6 mA per chain for bus loads. Seven boards draw ≤62 mA per arm under this model, 124 mA total [E]. Check maximum silicon currents and rail sequencing before release.
+    98	
+    99	Use 0.25 Ω/m per hot 28 AWG conductor [E]. Count four mated contacts per hop loop at 50 mΩ each after test (JST p. 1), plus 0.10 Ω for board paths [E]. At 300 mm this is 0.45 Ω loop. Segment current is 62, 54, 46, 38, 30, 22, 14 mA, treating the extra 6 mA as far-end load. Sum of IR drops = 119.7 mV. The trial lengths give 123.3 mV, leaving **3.177 V nominal or 2.977 V from a 3.10 V port** [E]. Require all ICs and logic thresholds to work there with transient margin [unverified]. See the hub delta for the 556 mA pair peak allowance and regulator change.
+   100	
+   101	## Sourcing and unit economics
+   102	
+   103	No evidence of bought compatible GH4 cables, populated joint boards or these ICs was found in the GELLO files. Reuse the magnet, lid, mounting pattern and suitable fasteners. The new ICs provide angle sensing and automatic slot selection. The two GH headers replace the ribbon tap. The R/C parts provide bypass, timing, input bias and edge damping.
+   104	
+   105	The [local 2026-12-09 JLC snapshot](../../../../electrical/kicad/v2_e1/out/lcsc_live_2026-12-09.txt) supports these Basic 0603 selections. They are the lowest-cost exact matches found there. Live cheapest stock [unverified].
+   106	
+   107	| Part | LCSC | Snapshot stock | USD each |
+   108	|---|---|---:|---:|
+   109	| 100 nF X7R CC0603KRX7R9BB104 | C14663 | 33,906,524 | 0.0051 |
+   110	| 1 µF X5R CL10A105KB8NNNC | C15849 | 15,972,337 | 0.0087 |
+   111	| 100 Ω 0603WAF1000T5E | C22775 | 12,422,353 | 0.0016 |
+   112	| 10 kΩ 0603WAF1002T5E | C25804 | 48,849,700 | 0.0017 |
+   113	| 100 kΩ 0603WAF1003T5E | C25803 | 18,787,107 | 0.0020 |
+   114	
+   115	**[unverified]** No local LCSC matches for BM04B-GHS-TBT(LF)(SN), TMAG5273A1QDBVR, SN74HCS74DR or SN74LVC1G32DBVR. The local KiCad MCP parts database has zero component rows. Stock, lead time, assembly support and cheapest alternatives remain unknown. BOM leaves these four codes empty deliberately. Verify genuine GH4 **top entry** and require 28 headers plus 14 of each IC before attrition for the first lot. Do not load a side-entry substitute.
+   116	
+   117	| Per board, USD [E] | 14 boards | 100+ at 100 |
+   118	|---|---:|---:|
+   119	| U1 | 1.15 | 0.80 |
+   120	| U2 + U3 | 0.44 | 0.27 |
+   121	| Two GH4 | 0.80 | 0.60 |
+   122	| Ten passives | 0.045 | 0.045 |
+   123	| Bare board + placement | 0.75 | 0.37 |
+   124	| Setup, stencil and extended fees, $60/lot [E] | 4.29 | 0.60 |
+   125	| **Assembled board** | **7.48** | **2.69** |
+   126	
+   127	Planning allowances only. Excludes cables, spacer hardware, hub, freight, taxes and attrition. Two-sided assembly, panel minimums and actual setup fees need a quote. The r0 Astra review flagged double-sided setup cost, via-in-pad and lid pilots. The r1 mask/drill check below addresses the via issue. The current pilot fix is visible in the arm source. No independent r1 Astra review under the local-only constraint.
+   128	
+   129	## Rebuild and checks
+   130	
+   131	Run `bash build.sh` here. Uses KiCad 9.0.3 Python and the sibling handle router with bytecode disabled, then the installed 10.0.8 CLI under `/Applications/KiCad 10` for refill, DRC, Gerbers, separate drills, placement, STEP and three PNGs. The unversioned CLI path in the brief points to the older app and aborted on version query. This small standalone PCB requires no heavy CAD build. No schematic, ERC or schematic parity test. [verify.py](verify.py) compares the saved board to an independent pad table, checks Gerber openings and creates the JLC-format CPL and ZIP. [budgets.py](budgets.py) reproduces the estimates.
+   132	
+   133	- DRC after refill and save, 0 errors, 0 warnings, 0 unconnected. Both ground zones filled. 59 pads including NC, tabs and holes checked. Altered mechanical pad number detected in memory. Nominal outline follows the Edge.Cuts centreline. Two Ø2.2 NPTH and 22 Ø0.3 plated drills. Minimum conservative drill-to-mask/paste gap ≥0.275 mm. ZIP includes nine artwork layers and both drills.
+   134	- All 15 fitted references present in positions, BOM and STEP. [Front](top.png), [back](bottom.png) and [iso](iso.png) inspected. KiCad logged wx initialization and STEP reader unresolved-reference diagnostics. The exported STEP has all six package types and the board, with no missing numeric entity IDs found. Solid validity and fit in the arm assembly [unverified].
+   135	- CPL coordinates use the board origin and Gerber +Y up. IC rotations are provisional offsets from the repo JLC tool, GH rotations are KiCad bottom-side values. Compare each with its exact EasyEDA land and placement preview, especially the anchor versus housing centre and pin 1. U1/U2/U3 pin 1 faces upper left on the front. No approved placement preview [unverified]. The ID table, current stock, drawings, harness and hardware performance remain release gates.
+     1	# GELLO hub r1 interface specification
+     2	
+     3	Delta against `../hub/make_pcb.py`. One ESP32-C3-WROOM-02 per pair. No hub files changed. Part selection, PCB implementation and firmware are pending. Values marked [E] are design allowances.
+     4	
+     5	## Netlist edits
+     6	
+     7	Remove J3/J4 IDC, U6/U7 74HC138 and all CSL1–8, CSR1–8, CLK, DATA, A0–2 copper. Retain R7/R8 as 10 kΩ enable pull-downs. Repurpose C7/C8 as 100 nF switch input bypasses.
+     8	
+     9	| New function | Left | Right |
+    10	|---|---|---|
+    11	| Chain clock | U1.3 IO4 → CK_L | U1.5 IO6 → CK_R |
+    12	| Chain data | U1.4 IO5 ↔ DAT_L | U1.6 IO7 ↔ DAT_R |
+    13	| Active-high power enable | U1.18 IO0 ENL, R7 to GND | U1.17 IO1 ENR, R8 to GND |
+    14	| Current-limited 3.3 V load switch | U6 IN=3V3 EN=ENL OUT=ARM_L GND=GND | U7 IN=3V3 EN=ENR OUT=ARM_R GND=GND |
+    15	| JST BM04B-GHS-TBT, vertical, positive latch | J3.1 ARM_L, .2 CK_L, .3 DAT_L, .4 GND | J4.1 ARM_R, .2 CK_R, .3 DAT_R, .4 GND |
+    16	| Clock pull-up [E] | R13 1.5 kΩ CK_L to ARM_L | R15 1.5 kΩ CK_R to ARM_R |
+    17	| Data pull-up [E] | R14 1.00 kΩ DAT_L to ARM_L | R16 1.00 kΩ DAT_R to ARM_R |
+    18	| Output bypass [E] | C9 1 µF ARM_L to GND | C10 1 µF ARM_R to GND |
+    19	
+    20	Tie connector MP tabs to GND. Leave U1.10 IO10 spare. Use independent open-drain GPIO pairs, external pull-ups only. No bus mux or intermediate hub buffer. Match GH pin numbers exactly. Keep Nunchuks on J5/J6 at 0x52, shared SCL IO2 and separate SDA_L IO3 / SDA_R IO8, existing R9–11 4.7 kΩ and strapping unchanged. Verify high levels at reset, inactive SDA released, stretching and cable rise times. Keep IO9 BOOT, EN, LED, both USB functions, UART and BLE. Keep the module antenna clearance.
+    21	
+    22	## Power and firmware constraints
+    23	
+    24	- Use switches with active discharge, controlled rise and short protection. Target 100–150 mA limiting per arm [E], ≥62 mA continuous, ≤0.25 Ω on resistance [E], ≥3.10 V at each connector under load. Allow ~11 µF immediately across a populated chain plus switch bypass [E]. A ~2 ms ramp adds ~20 mA [E]. Verify ramp, fault recovery and discharge with all seven boards. Output capacitors and current programming must follow the actual selected switch [unverified]. Start arms sequentially. Inhibit streaming until enumeration passes.
+    25	- The two ports together reserve 124 mA. With the r0 allowances of 350 mA BLE peak and 12 mA CH340C, plus 2 × 30 mA handles and 10 mA overhead [E], allow 556 mA peak on 3V3. Replace the marginal AMS1117 path with a 1 A, 3.3 V buck [E], local bulk and close module bypass. At 4.3 V post-OR and 85% efficiency this is ~502 mA input [E] before inrush. Re-size OR losses and F1 for the supported source and wire protection. Do not assume two USB hosts share current or an unconfigured phone supplies this load. Require an authorized adequate supply before enabling both chains and radio. Validate source detection, both VBUS paths, thermal and transient performance.
+    26	- Keep pins high impedance when their rail is off. Wait ≥1 s [E] off and verify full discharge on qualification, then wait 0.5 s [E] on with SCL/SDA released before address assignment. See [DESIGN.md](DESIGN.md) for the long-low advance waveform and paired read loop. Do not multiplex these GPIOs with debug signals. Never allow a second clock driver or clock stretching downstream of a joint.
+    27	- Before reusing any r0 layout, resolve the exposed pad drills, USB connector drawing and supply/attachment concerns in `../../calc/astra_review_arm_electronics_1215.md`. Check both plug service envelopes, ESD capacitance, short protection and the switched-rail pull-ups on the revised hub. No revised hub DRC or electrical test is implied.
+
+exec
+/bin/bash -lc 'for f in make_pcb.py verify.py budgets.py BOM_r1.csv CPL_r1.csv drc.rpt positions.csv; do echo $f; cat -n "$f"; done; file *.png; grep -n -i -E "magnet|b_field|field" ../../calc/gello_calcs.py' in /Users/yl526/helpfulcad/mobile_manipulator/cad/gello/pcb/joint_chain
+ succeeded in 6620ms:
+make_pcb.py
+     1	"""GELLO joint_chain r1. Run with KiCad 9 Python, then refill with KiCad 10 (build.sh).
+     2	Joint axis at (0,0), +y down, magnet on front. All references in board coordinates.
+     3	"""
+     4	import csv
+     5	import json
+     6	from pathlib import Path
+     7	import sys
+     8	
+     9	import pcbnew as pcb
+    10	
+    11	HERE = Path(__file__).resolve().parent
+    12	sys.dont_write_bytecode = True
+    13	sys.path.insert(0, str(HERE.parent / 'handle'))
+    14	import autoroute as maze
+    15	
+    16	LIB = Path('/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints')
+    17	MM = pcb.VECTOR2I_MM
+    18	board = pcb.BOARD()
+    19	board.SetCopperLayerCount(2)
+    20	nets, parts = {}, {}
+    21	outline = [(-15.5, -11.5), (15.5, -11.5), (15.5, 11.5), (-15.5, 11.5), (-15.5, -11.5)]
+    22	holes = [(-13.5, 8.5), (13.5, 8.5)]
+    23	
+    24	
+    25	def net(name):
+    26	    if name not in nets:
+    27	        nets[name] = pcb.NETINFO_ITEM(board, name)
+    28	        board.Add(nets[name])
+    29	    return nets[name]
+    30	
+    31	
+    32	def place(ref, value, library, name, x, y, pins, rot=0, back=False, lcsc=''):
+    33	    fp = pcb.FootprintLoad(str(LIB / (library + '.pretty')), name)
+    34	    if not fp:
+    35	        raise ValueError(name)
+    36	    fp.SetReference(ref)
+    37	    fp.SetValue(value)
+    38	    board.Add(fp)
+    39	    fp.SetOrientationDegrees(rot)
+    40	    if back:
+    41	        fp.Flip(fp.GetPosition(), pcb.FLIP_DIRECTION_LEFT_RIGHT)
+    42	    fp.SetPosition(MM(x, y))
+    43	    fp.Reference().SetLayer(pcb.B_Fab if back else pcb.F_Fab)
+    44	    fp.Reference().SetMirrored(back)
+    45	    expected = {str(i): n for i, n in enumerate(pins, 1)}
+    46	    if back:
+    47	        expected['MP'] = 'GND'  # both metal anchor tabs
+    48	    if ref.startswith('H'):
+    49	        expected = {'': None}
+    50	    if set(expected) != {p.GetNumber() for p in fp.Pads()}:
+    51	        raise ValueError(f'{ref}: unexpected footprint pinout')
+    52	    for pad in fp.Pads():
+    53	        n = expected[pad.GetNumber()]
+    54	        if n:
+    55	            pad.SetNet(net(n))
+    56	    if pins:
+    57	        parts[ref] = (value, name, lcsc)
+    58	
+    59	
+    60	# SCL reaches this board's sensor immediately. U2 /Q forces the next clock high
+    61	# until the hub releases a deliberate long-low clock pulse. See DESIGN.md.
+    62	sot = 'Package_TO_SOT_SMD'
+    63	place('U1', 'TMAG5273A1QDBVR', sot, 'SOT-23-6', 0, 0,
+    64	      ['SCL_IN', 'GND', 'GND', '3V3', None, 'SDA'])
+    65	place('U2', 'SN74HCS74DR', 'Package_SO', 'SOIC-14_3.9x8.7mm_P1.27mm', -8, 0.6,
+    66	      ['RESET_N', '3V3', 'ADVANCE', '3V3', None, 'BLOCK', 'GND',
+    67	       None, None, '3V3', 'GND', 'GND', '3V3', '3V3'])
+    68	place('U3', 'SN74LVC1G32DBVR', sot, 'SOT-23-5', 7.6, 0,
+    69	      ['SCL_IN', 'BLOCK', 'GND', 'DRIVE', '3V3'])
+    70	for ref, x, clk in [('J1', -6, 'SCL_IN'), ('J2', 6, 'SCL_OUT')]:
+    71	    place(ref, 'BM04B-GHS-TBT(LF)(SN)', 'Connector_JST',
+    72	          'JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical',
+    73	          x, -5.7, ['3V3', clk, 'SDA', 'GND'], back=True)
+    74	for i, (x, y) in enumerate(holes, 1):
+    75	    place(f'H{i}', 'M2', 'MountingHole', 'MountingHole_2.2mm_M2', x, y, [])
+    76	
+    77	# Basic 0603 parts from electrical/kicad/v2_e1/out/lcsc_live_2026-12-09.txt
+    78	codes = {'100nF': 'C14663', '1uF': 'C15849', '100R': 'C22775',
+    79	         '10k': 'C25804', '100k': 'C25803'}
+    80	for ref, value, x, y, rot, a, b in [
+    81	        ('C1', '100nF', 1.0, 2.9, 180, '3V3', 'GND'),
+    82	        ('C2', '100nF', -4.7, -5.3, 180, '3V3', 'GND'),
+    83	        ('C3', '100nF', 11.6, -0.9, 0, '3V3', 'GND'),
+    84	        ('C4', '100nF', -13.2, -0.6, 180, 'ADVANCE', 'GND'),
+    85	        ('C5', '1uF', -13.2, -3.9, 180, 'RESET_N', 'GND'),
+    86	        ('C6', '1uF', -1.5, -5.3, 0, '3V3', 'GND'),
+    87	        ('R1', '10k', -13.2, 1.0, 0, 'SCL_IN', 'ADVANCE'),
+    88	        ('R2', '100k', -13.2, -2.3, 180, 'RESET_N', '3V3'),
+    89	        ('R3', '100R', 11.6, 1.0, 0, 'DRIVE', 'SCL_OUT'),
+    90	        ('R4', '100k', -3.3, -7.3, 0, 'SCL_IN', '3V3')]:
+    91	    kind = 'Capacitor' if ref[0] == 'C' else 'Resistor'
+    92	    place(ref, value, kind + '_SMD', ref[0] + '_0603_1608Metric',
+    93	          x, y, [a, b], rot, lcsc=codes[value])
+    94	
+    95	for a, b in zip(outline, outline[1:]):
+    96	    edge = pcb.PCB_SHAPE(board)
+    97	    edge.SetShape(pcb.SHAPE_T_SEGMENT)
+    98	    edge.SetStart(MM(*a))
+    99	    edge.SetEnd(MM(*b))
+   100	    edge.SetLayer(pcb.Edge_Cuts)
+   101	    edge.SetWidth(pcb.FromMM(0.1))
+   102	    board.Add(edge)
+   103	for layer in (pcb.F_Cu, pcb.B_Cu):
+   104	    zone = pcb.ZONE(board)
+   105	    zone.SetLayer(layer)
+   106	    zone.SetNet(net('GND'))
+   107	    poly = zone.Outline()
+   108	    poly.NewOutline()
+   109	    for x, y in outline[:-1]:
+   110	        poly.Append(MM(x, y))
+   111	    zone.SetLocalClearance(pcb.FromMM(0.25))
+   112	    zone.SetMinThickness(pcb.FromMM(0.25))
+   113	    zone.SetPadConnection(pcb.ZONE_CONNECTION_FULL)
+   114	    zone.SetIslandRemovalMode(pcb.ISLAND_REMOVAL_MODE_ALWAYS)
+   115	    board.Add(zone)
+   116	
+   117	
+   118	def label(s, x, y, back=False, h=0.85):
+   119	    t = pcb.PCB_TEXT(board)
+   120	    t.SetText(s)
+   121	    t.SetPosition(MM(x, y))
+   122	    t.SetLayer(pcb.B_SilkS if back else pcb.F_SilkS)
+   123	    t.SetMirrored(back)
+   124	    t.SetTextSize(MM(h, h))
+   125	    t.SetTextThickness(pcb.FromMM(0.15))
+   126	    board.Add(t)
+   127	
+   128	
+   129	label('GELLO  /  JOINT r1', 0, 9.4, h=1.2)
+   130	label('MAGNET', 0, 5)
+   131	label('U1', 0, -2.8)
+   132	label('U2', -8, 6)
+   133	label('U3', 7.6, 2.9)
+   134	for ref, x, y in [('R4', -3.3, -8.8), ('C2', -5.9, -6.8), ('C6', 1, -5.3),
+   135	                  ('C5', -13.2, -5.4), ('R1', -13.2, 2.4), ('C3', 11.6, -2.4),
+   136	                  ('R3', 11.6, 2.5), ('C1', 3.6, 2.9)]:
+   137	    label(ref, x, y, h=0.8)
+   138	label('J1  IN', -6, -9.9, True, 1.1)
+   139	label('J2  OUT', 6, -9.9, True, 1.1)
+   140	label('IN', -12, -6, True)
+   141	label('OUT', 12.5, -6, True)
+   142	label('1 3V3    2 SCL    3 SDA    4 GND', 0, 4.1, True)
+   143	label('GELLO     /     r1', 0, 8.9, True, 1.1)
+   144	
+   145	
+   146	# Same A* as hub r0. Block via centres even on their own SMD lands.
+   147	router = maze.Router(board, outline, [(x, y, 2.7) for x, y in holes], -15.5, -11.5, 15.5, 11.5)
+   148	for pad in router.pads:
+   149	    blocked = router._pad_dist(pad) < 0.42
+   150	    for layer in router.vmap:
+   151	        layer[blocked] = -2
+   152	
+   153	
+   154	def add_copper(name, segments, vias):
+   155	    maze.add_copper(board, nets[name], segments, [])
+   156	    for x, y in vias:
+   157	        via = pcb.PCB_VIA(board)
+   158	        via.SetPosition(MM(float(x), float(y)))
+   159	        via.SetDrill(pcb.FromMM(0.3))
+   160	        for layer in (pcb.F_Cu, pcb.B_Cu):
+   161	            via.SetWidth(layer, pcb.FromMM(0.6))
+   162	        via.SetNet(nets[name])
+   163	        board.Add(via)
+   164	
+   165	
+   166	for n in ['RESET_N', 'ADVANCE', 'DRIVE', 'SCL_OUT', 'SDA', 'SCL_IN', 'BLOCK', '3V3']:
+   167	    pads = [p for p in router.pads if p.GetNetname() == n]
+   168	    result = router.route_net(pads[0].GetNetCode(), pads)
+   169	    if result is None:
+   170	        raise RuntimeError('Cannot route ' + n)
+   171	    add_copper(n, *result)
+   172	    print(n, 'vias', result[1])
+   173	
+   174	# Stitch pours away from pads. The saved-board check also tests via/pad spacing.
+   175	for x, y in [(-14, -6), (-9, -9), (-7, -2), (-6, 5), (-3, -1), (-2, 2),
+   176	             (0, -8), (2, -3), (5, 1), (8, -9), (11, -3), (13, 2),
+   177	             (-9, 8), (0, 7), (9, 8)]:
+   178	    i, j = router.cell(x, y)
+   179	    if router.via_ok(i, j, nets['GND'].GetNetCode()):
+   180	        add_copper('GND', [], [(x, y)])
+   181	
+   182	# BOARD.Save may also create/overwrite a default project in KiCad 9.
+   183	project = HERE / 'joint_chain.kicad_pro'
+   184	template = project if project.exists() else HERE.parent / 'joint_sensor/joint_sensor.kicad_pro'
+   185	config = json.loads(template.read_text())
+   186	config['meta']['filename'] = project.name
+   187	config['board']['design_settings']['rules'].update(min_clearance=0.2, min_track_width=0.2)
+   188	board.Save(str(HERE / 'joint_chain.kicad_pcb'))
+   189	project.write_text(json.dumps(config, indent=2) + '\n')
+   190	with (HERE / 'BOM_r1.csv').open('w', newline='') as f:
+   191	    w = csv.writer(f)
+   192	    w.writerow(['Comment', 'Designator', 'Footprint', 'LCSC Part #'])
+   193	    for value, name, code in dict.fromkeys(parts.values()):
+   194	        refs = [k for k, v in parts.items() if v == (value, name, code)]
+   195	        w.writerow([value, ','.join(refs), name, code])
+verify.py
+     1	"""Checks specific to the KiCad 10 r1 exports. Run here with python3 verify.py."""
+     2	import csv
+     3	import math
+     4	from collections import Counter
+     5	from pathlib import Path
+     6	import re
+     7	import zipfile
+     8	
+     9	# Independent pin table, in ascending pin order. Include NC, mechanical pads and NPTH.
+    10	pins = {
+    11	    'U1': 'SCL_IN GND GND 3V3 NC SDA',
+    12	    'U2': 'RESET_N 3V3 ADVANCE 3V3 NC BLOCK GND NC NC 3V3 GND GND 3V3 3V3',
+    13	    'U3': 'SCL_IN BLOCK GND DRIVE 3V3',
+    14	    'J1': '3V3 SCL_IN SDA GND', 'J2': '3V3 SCL_OUT SDA GND',
+    15	    'C1': '3V3 GND', 'C2': '3V3 GND', 'C3': '3V3 GND', 'C6': '3V3 GND',
+    16	    'C4': 'ADVANCE GND', 'C5': 'RESET_N GND', 'R1': 'SCL_IN ADVANCE',
+    17	    'R2': 'RESET_N 3V3', 'R3': 'DRIVE SCL_OUT', 'R4': 'SCL_IN 3V3',
+    18	}
+    19	expected = Counter((ref, str(i), n) for ref, names in pins.items()
+    20	                   for i, n in enumerate(names.split(), 1))
+    21	for i in (1, 2):
+    22	    expected[f'J{i}', 'MP', 'GND'] = 2
+    23	    expected[f'H{i}', '', 'NC'] = 1
+    24	
+    25	
+    26	def read_pins(board):
+    27	    found = Counter()
+    28	    for fp in re.findall(r'^\t\(footprint .*?^\t\)$', board, re.M | re.S):
+    29	        ref = re.search(r'\(property "Reference" "(.*?)"', fp)[1]
+    30	        for number, body in re.findall(r'^\t\t\(pad "(.*?)" (.*?)^\t\t\)$', fp, re.M | re.S):
+    31	            n = re.search(r'\(net "([^"]+)"\)', body)
+    32	            found[ref, number, n[1] if n else 'NC'] += 1
+    33	    return found
+    34	
+    35	
+    36	board = Path('joint_chain.kicad_pcb').read_text()
+    37	actual = read_pins(board)
+    38	assert actual == expected, (actual - expected, expected - actual)
+    39	assert read_pins(board.replace('(pad "MP"', '(pad "99"', 1)) != expected
+    40	print(f'{sum(actual.values())} pads match including NC, both pairs of tabs and holes. Extra pin fault detected.')
+    41	zones = re.findall(r'^\t\(zone\n(.*?)^\t\)$', board, re.M | re.S)
+    42	assert len(zones) == 2
+    43	for zone in zones:
+    44	    area = 0
+    45	    for poly in zone.split('(filled_polygon')[1:]:
+    46	        pts = [(float(x), float(y)) for x, y in re.findall(r'\(xy (\S+) ([^ )]+)\)', poly)]
+    47	        area += abs(sum(x*v - y*u for (x, y), (u, v) in zip(pts, pts[1:] + pts[:1]))) / 2
+    48	    assert 0 < area <= 31*23
+    49	    print(re.search(r'\(layer "(.*?)"\)', zone)[1], f'GND fill {area:.1f} / 713 mm²')
+    50	
+    51	fab = Path('fab')
+    52	npth = (fab / 'joint_chain-NPTH.drl').read_text()
+    53	assert 'T1C2.200' in npth and set(re.findall('^X.*', npth, re.M)) == {'X-13.5Y-8.5', 'X13.5Y-8.5'}
+    54	pth = (fab / 'joint_chain-PTH.drl').read_text()
+    55	vias = [(float(x), float(y)) for x, y in re.findall(r'^X(.*)Y(.*)$', pth, re.M)]
+    56	assert 'T1C0.300' in pth and len(vias) == board.count('\n\t(via\n') > 0
+    57	assert board.count('(size 0.6)') == len(vias)
+    58	edge = (fab / 'joint_chain-Edge_Cuts.gm1').read_text()
+    59	assert set(re.findall(r'X(-?\d+)Y(-?\d+)D0[12]', edge)) == {
+    60	    (str(x), str(y)) for x in (-15500000, 15500000) for y in (-11500000, 11500000)}
+    61	print(f'31 x 23 outline, two 2.2 mm NPTH, {len(vias)} plated 0.6/0.3 vias')
+    62	
+    63	# Conservative bounding boxes for KiCad RoundRect and circular flashes.
+    64	for side, count in [('F', 45), ('B', 12)]:
+    65	    for film, ext in [('Paste', 'p'), ('Mask', 's')]:
+    66	        path = fab / f'joint_chain-{side}_{film}.g{("t" if side == "F" else "b")}{ext}'
+    67	        dims, gaps = {}, []
+    68	        for line in path.read_text().splitlines():
+    69	            spec = re.fullmatch(r'%ADD(\d+)(RoundRect|C),(.+)\*%', line)
+    70	            select = re.fullmatch(r'D(\d+)\*', line)
+    71	            flash = re.fullmatch(r'X(-?\d+)Y(-?\d+)D03\*', line)
+    72	            if spec:
+    73	                r, *p = map(float, spec[3].split('X'))
+    74	                if spec[2] == 'C':
+    75	                    dims[spec[1]] = r/2, r/2
+    76	                else:
+    77	                    assert len(p) == 9 and p[-1] == 0
+    78	                    dims[spec[1]] = r + max(map(abs, p[:8:2])), r + max(map(abs, p[1:8:2]))
+    79	            elif select:
+    80	                w, h = dims[select[1]]
+    81	            elif flash:
+    82	                x, y = int(flash[1])/1e6, int(flash[2])/1e6
+    83	                gaps.append(min(math.hypot(max(0, abs(x-u)-w), max(0, abs(y-v)-h))
+    84	                                for u, v in vias) - 0.15)
+    85	        assert len(gaps) == count + (2 if film == 'Mask' else 0) and min(gaps) > 0
+    86	        print(path.name, len(gaps), f'flashes, drill edge gap >= {min(gaps):.3f} mm')
+    87	
+    88	with open('BOM_r1.csv') as f:
+    89	    bom = list(csv.DictReader(f))
+    90	with open('positions.csv') as f:
+    91	    pos = list(csv.DictReader(f))
+    92	assert Counter(r['Ref'] for r in pos) == Counter(pins.keys()) == Counter(
+    93	    ref for row in bom for ref in row['Designator'].split(','))
+    94	step = Path('joint_chain.step').read_text()
+    95	assert set(re.findall(r"NEXT_ASSEMBLY_USAGE_OCCURRENCE\('\d+','([JCUR]\d+)'", step)) == set(pins)
+    96	assert 'END-ISO-10303-21;' in step
+    97	print('All 15 components in BOM, positions and STEP')
+    98	print('LCSC matches still required:', [r['Comment'] for r in bom if not r['LCSC Part #']])
+    99	
+   100	# Provisional JLC rotations using electrical/kicad/tools/jlc_assembly_any.py.
+   101	# Header anchor is centre of paste extents. Verify land origin and rotation in preview.
+   102	with open('CPL_r1.csv', 'w', newline='') as f:
+   103	    w = csv.writer(f)
+   104	    w.writerow(['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])
+   105	    for row in pos:
+   106	        ref = row['Ref']
+   107	        item, = [r for r in bom if ref in r['Designator'].split(',')]
+   108	        assert (item['Comment'], item['Footprint']) == (row['Val'], row['Package'])
+   109	        assert row['Side'] == ('bottom' if ref.startswith('J') else 'top')
+   110	        x, y = float(row['PosX']), float(row['PosY'])
+   111	        if ref in ('J1', 'J2', 'U1'):
+   112	            assert (x, y) == {'U1': (0, 0), 'J1': (-6, 5.7), 'J2': (6, 5.7)}[ref]
+   113	        offset = {'U1': 180, 'U2': 270, 'U3': 180}.get(ref, 0)
+   114	        w.writerow([ref, f'{x:.4f}mm', f'{y:.4f}mm', row['Side'].title(),
+   115	                    (int(float(row['Rot'])) + offset) % 360])
+   116	
+   117	files = sorted(fab.glob('joint_chain-*.g??')) + sorted(fab.glob('joint_chain-*.drl'))
+   118	assert len(files) == 11
+   119	with zipfile.ZipFile('joint_chain_gerbers_r1.zip', 'w', zipfile.ZIP_DEFLATED) as z:
+   120	    for path in files:
+   121	        z.write(path, path.name)
+budgets.py
+     1	"""GELLO r1 design calculations. Inputs marked [E] in DESIGN.md, not measured."""
+     2	from math import dist, exp, hypot
+     3	
+     4	# Axis frames from leader_arm.py, S=1, q=0. Reversing module x for the right
+     5	# arm is equivalent for lengths to swapping IN and OUT before global mirroring.
+     6	# The centre of the vertical header mouth is 4.05 above the back [E].
+     7	def mouth(joint, x):
+     8	    d, y = 30.50 - 1.50 + 4.05, -5.7 - 0.375
+     9	    return [
+    10	        (x, -y, 40-d),
+    11	        (-y, -25.8-d, 162.2+x),
+    12	        (264-y, -9.6-d, 162.2+x),
+    13	        (509+y, 25.8+d, 292.2+x),
+    14	        (595+x, y, 344.5+d),
+    15	        (621-d, y, 292.2+x),
+    16	    ][joint]
+    17	
+    18	
+    19	lengths = [300, 300, 400, 500, 300, 200, 100]
+    20	for i in range(5):
+    21	    spans = [dist(mouth(i, x), mouth(i+1, -x)) for x in (6, -6)]
+    22	    print(f'J{i+1} to J{i+2} straight L/R [E] {spans[0]:.1f}/{spans[1]:.1f} mm, trial {lengths[i+1]} mm')
+    23	
+    24	# Analytic integral of the transverse surface charge model, gello_calcs.py.
+    25	def field(z):
+    26	    def term(h):
+    27	        return h / hypot(3, h)
+    28	    return 1200 / 4 * (term(z + 2.5) - term(z))
+    29	
+    30	
+    31	for z in (2, 2.6, 3, 3.2):
+    32	    print(f'field [E] z={z} mm, {field(z):.1f} mT')
+    33	
+    34	# Use an entire SCL transaction continuously low as an upper bound on droop.
+    35	# Per-step dwell is idle high, followed by one low, then a high for enough
+    36	# time to cross the upper threshold before the next assignment transaction.
+    37	for tau in (0.65, 1.3):  # ms
+    38	    floor = (1-exp(-5/tau))*exp(-0.15/tau)
+    39	    low = exp(-8/tau)
+    40	    print(f'advance RC [E] tau={tau} ms, pre-step min={floor:.4f}, step low={low:.5f} V/Vcc')
+    41	    assert floor > 0.75 and low < 0.1
+    42	
+    43	for hops in ([300]*7, lengths):
+    44	    # Reserve 6 mA of extra line current, all treated as far-end load.
+    45	    drop = sum((2 * 0.25 * mm/1000 + 4*0.050 + 0.10) * ((7-i)*8+6)
+    46	               for i, mm in enumerate(hops))
+    47	    cap = sum(hops)/1000 * 90 + 7*15 + 25
+    48	    print(f'{sum(hops)} mm [E] drop {drop:.2f} mV, remote {3.10-drop/1000:.3f} V, '
+    49	          f'SDA {cap:.0f} pF, tr {0.8473*cap:.1f} ns at 1k')
+    50	    assert drop < 150 and 0.8473*cap < 300
+    51	for clocks in (45, 63):
+    52	    elapsed = 7 * (clocks / 0.35 + 12)
+    53	    print(f'{clocks} clocks per sensor [E] lockstep pair {elapsed:.0f} us, slack {2000-elapsed:.0f} us')
+    54	    assert elapsed < 2000
+BOM_r1.csv
+     1	Comment,Designator,Footprint,LCSC Part #
+     2	TMAG5273A1QDBVR,U1,SOT-23-6,
+     3	SN74HCS74DR,U2,SOIC-14_3.9x8.7mm_P1.27mm,
+     4	SN74LVC1G32DBVR,U3,SOT-23-5,
+     5	BM04B-GHS-TBT(LF)(SN),"J1,J2",JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical,
+     6	100nF,"C1,C2,C3,C4",C_0603_1608Metric,C14663
+     7	1uF,"C5,C6",C_0603_1608Metric,C15849
+     8	10k,R1,R_0603_1608Metric,C25804
+     9	100k,"R2,R4",R_0603_1608Metric,C25803
+    10	100R,R3,R_0603_1608Metric,C22775
+CPL_r1.csv
+     1	Designator,Mid X,Mid Y,Layer,Rotation
+     2	J1,-6.0000mm,5.7000mm,Bottom,180
+     3	J2,6.0000mm,5.7000mm,Bottom,180
+     4	C1,1.0000mm,-2.9000mm,Top,180
+     5	C2,-4.7000mm,5.3000mm,Top,180
+     6	C3,11.6000mm,0.9000mm,Top,0
+     7	C4,-13.2000mm,0.6000mm,Top,180
+     8	C5,-13.2000mm,3.9000mm,Top,180
+     9	C6,-1.5000mm,5.3000mm,Top,0
+    10	R1,-13.2000mm,-1.0000mm,Top,0
+    11	R2,-13.2000mm,2.3000mm,Top,180
+    12	R3,11.6000mm,-1.0000mm,Top,0
+    13	R4,-3.3000mm,7.3000mm,Top,0
+    14	U1,0.0000mm,0.0000mm,Top,180
+    15	U2,-8.0000mm,-0.6000mm,Top,270
+    16	U3,7.6000mm,0.0000mm,Top,180
+drc.rpt
+     1	** Drc report for joint_chain.kicad_pcb **
+     2	** Created on 2026-12-14T18:02:17 **
+     3	** Report includes: Errors, Warnings **
+     4	
+     5	** Found 0 DRC violations **
+     6	
+     7	** Found 0 unconnected pads **
+     8	
+     9	** Found 0 Footprint errors **
+    10	
+    11	** Ignored checks **
+    12	    - Footprint has no courtyard defined
+    13	    - Track endpoint not centered on via
+    14	    - Tuning profile track geometries
+    15	    - Footprint doesn't match symbol's footprint filters
+    16	    - PTH inside courtyard
+    17	    - NPTH inside courtyard
+    18	    - Footprint component type doesn't match footprint pads
+    19	
+    20	** End of Report **
+positions.csv
+     1	Ref,Val,Package,PosX,PosY,Rot,Side
+     2	"J1","BM04B-GHS-TBT(LF)(SN)","JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical",-6.000000,5.700000,180.000000,bottom
+     3	"J2","BM04B-GHS-TBT(LF)(SN)","JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical",6.000000,5.700000,180.000000,bottom
+     4	"C1","100nF","C_0603_1608Metric",1.000000,-2.900000,180.000000,top
+     5	"C2","100nF","C_0603_1608Metric",-4.700000,5.300000,180.000000,top
+     6	"C3","100nF","C_0603_1608Metric",11.600000,0.900000,0.000000,top
+     7	"C4","100nF","C_0603_1608Metric",-13.200000,0.600000,180.000000,top
+     8	"C5","1uF","C_0603_1608Metric",-13.200000,3.900000,180.000000,top
+     9	"C6","1uF","C_0603_1608Metric",-1.500000,5.300000,0.000000,top
+    10	"R1","10k","R_0603_1608Metric",-13.200000,-1.000000,0.000000,top
+    11	"R2","100k","R_0603_1608Metric",-13.200000,2.300000,180.000000,top
+    12	"R3","100R","R_0603_1608Metric",11.600000,-1.000000,0.000000,top
+    13	"R4","100k","R_0603_1608Metric",-3.300000,7.300000,0.000000,top
+    14	"U1","TMAG5273A1QDBVR","SOT-23-6",0.000000,0.000000,0.000000,top
+    15	"U2","SN74HCS74DR","SOIC-14_3.9x8.7mm_P1.27mm",-8.000000,-0.600000,0.000000,top
+    16	"U3","SN74LVC1G32DBVR","SOT-23-5",7.600000,0.000000,0.000000,top
+bottom.png: PNG image data, 1176 x 928, 8-bit/color RGBA, non-interlaced
+iso.png:    PNG image data, 1176 x 928, 8-bit/color RGBA, non-interlaced
+top.png:    PNG image data, 1176 x 928, 8-bit/color RGBA, non-interlaced
+4:1. Magnet field at the sensor vs air gap (diametric NdFeB disc, surface-charge model) -> usable gap window
+18:# ---------------- 1. magnet field ----------------
+20:    """|B| in the sensor plane on the magnet axis, z mm above the top face of a diametric disc (D x T mm).
+21:    Model: magnetisation M along x; surface charge sigma = M cos(phi) on the curved face only.
+40:    # die depth: the Hall array sits ~0.4 mm below the SOP-8 top surface; datasheet gap is magnet-to-IC-surface
+42:    mag[name] = dict(field_mT_vs_gap=rows, mt6701_window_mm=(min(win), max(win)) if win else None)
+43:OUT['magnet'] = mag
+47:CART_KG = 0.095          # one joint cartridge: printed housing + flange + magnet carrier (~35 g PLA), 2 x 608 (24 g), M8x55 bolt + nut + washers (30 g), sensor board + cap (6 g) [E]
+
+web search: 
+web search: https://www.ti.com/lit/ds/symlink/tmag5273.pdf
+web search: 
+web search: https://www.ti.com/lit/ds/symlink/tmag5273.pdf
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: site:lcsc.com TMAG5273A1QDBVR price stock ...
+web search: site:lcsc.com SN74LVC1G32DBVR ...
+web search: site:lcsc.com JST BM04B-GHS-TBT stock price ...
+web search: site:jlcpcb.com programming IC cost chip flash fees per piece supported devices JLCPCB ...
+web search: JST GH 4 pin 500mm 400mm cables same 1:1 Pixhawk GH 4P cable 30cm 20cm ...
+web search: site:amazon.com JST GH 4 pin Pixhawk GH1.25 4p 30cm 50cm cable same direction 1 to 1 ...
+web search: site:lcsc.com SN74HCS74DR stock price ...
+web search: site:jst-mfg.com pdf GH JST top entry BM04B
+web search: 
+web search: 
+codex
+TI’s datasheet confirms the address write and angle format. It also shows two issues that change the recommendation. The proposed SDA pull-up exceeds the sensor’s 2 mA rating, and addressing the sensor clears its latched interrupt. I’ll check ways to solve both while keeping the boards identical.
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: https://jlcpcb.com/partdetail/JST-BM04B_GHS_TBT_LF_SN/C161692
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: https://www.lcsc.com/product-detail/C3716049.html
+web search: https://jlcpcb.com/partdetail/TexasInstruments-TMAG5273A1QDBVR/C3716049
+web search: https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf
+web search: https://jlcpcb.com/partdetail/TexasInstruments-SN74HCS74DR/C2862638
+web search: https://www.ti.com/lit/ds/symlink/sn74lvc1g32.pdf
+web search: https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf
+web search: https://www.lcsc.com/product-detail/C2862638.html
+web search: https://jlcpcb.com/partdetail/TexasInstruments-SN74LVC1G32DBVR/C10096
+web search: https://jlcpcb.com/help/article/pcba-programming-service
+web search: https://jlcpcb.com/help/article/pcb-assembly-price
+web search: https://www.nxp.com/docs/en/user-guide/UM10204.pdf
+web search: https://www.jst-mfg.com/product/pdf/eng/eGH.pdf
+web search: https://www.lcsc.com/product-detail/C161692.html
+web search: https://www.ti.com/lit/ds/symlink/tca9517.pdf
+web search: https://www.ti.com/lit/ds/symlink/tca4307.pdf
+web search: https://www.lcsc.com/product-detail/C10096.html
+web search: https://www.ti.com/lit/ds/symlink/tca9803.pdf
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: "JST GH" 4 "pin 1" to pin 1 200mm 300mm 400mm 500mm straight through GHR-04V-S wires JST GH harness order
+web search: site:e2e.ti.com tmag5273 hall sensor position depth package from top 0.68 1.85 location
+web search: site:aliexpress.com/item/ "JST" "GH" 1.25mm cable 4Pin GH1.25 4 Pin 50cm
+web search: i2c automatic address assignment chip daisy chain same device I2C LTC4316 XOR identical daisy chain NXP PCA9846 I2c
+web search: site:e2e.ti.com TMAG5273 I2C 2mA sda current 1k resistor maximum current tmag5273
+web search: "JST GH" "4 pin" "Amazon.com" 30cm double ended Pixhawk 1.25mm GH amazon.com/dp cable 20cm
+web search: site:e2e.ti.com TMAG5273 INT pin open drain float power up pull up address change i2c ...
+web search: "GH1.25" "4P" double head same direction JST GH 50cm aliexpress.com/item 4pin 1.25mm JST
+web search: "JST-GH" "400mm" "500mm" 4pin cable 1:1 premium DroneCAN silicone twisted
+web search: "JST GH" cables "aliexpress" 4Pin 1 to 1 aliexpress link pixhawk Dronecan GH1.25 double end same
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: "SN74HCS74DR" "C2862638" "In-Stock" "10+" price LCSC site:lcsc.com
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: "40CM" "JST GH" Double head 4 Pin GH1.25 "40CM" 1.25mm 400mm Pixhawk aliexpress cable female
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: "4-pin" "JST-GH" "40cm" CAN cables 20 30 40 50cm 4p pixhawk cable kaufen ready
+web search: "TMAG5273" "INT" power up state pin high "pull" tmag5273 INT pin default startup site:ti.com
+web search: "TMAG5273" "0.68" mm top bottom PCB height 0.73 distance surface hall location package axis z TI
+web search: site:ti.com SN74LVC1G97 Schmitt OR gate inputs logic function
+web search: "40cm" "GH1.25" "Double" "4P" site:pricearchive.org JST connector 40cm 28AWG
+web search: "TMAG5273" "open drain" INT pullup floating INT TI pin active-low site:e2e.ti.com/support/sensors-group
+web search: "30CM" "JST GH" "double" "20CM" site:pricearchive.org GH1.25 same 28awg straight
+web search: "4-pin" "JST-GH" "400 mm" DroneCAN cable 4-pin 400mm 1.25 cables pixhawk 4pin to 4pin
+web search: 
+web search: 
+exec
+/bin/bash -lc "which pdftotext pdftoppm python3; python3 -B -c 'import importlib.util as u;print([m for m in [\"fitz\",\"pypdf\",\"Quartz\",\"PyPDF2\",\"PIL\"] if u.find_spec(m)])'; grep -n -E 'BOSS|magnet|MAG_|30.5|23.7|pilot|pcb' ../../cq/leader_arm.py | head -65; ls ../../../../electrical/datasheets/jst; grep -n -E 'TMAG|tmag' ../../../../electrical/datasheets/*/*txt | head" in /Users/yl526/helpfulcad/mobile_manipulator/cad/gello/pcb/joint_chain
+ succeeded in 5156ms:
+/opt/homebrew/bin/pdftotext
+/opt/homebrew/bin/pdftoppm
+/opt/homebrew/bin/python3
+[]
+29:  shaft: M8x40 bolt, head in the hub's hex socket; metal-only clamp stack + DIN 985 nyloc. magnet cap on the bolt tip:
+30:  d6x2.5 diametric magnet 3.4 below the TLE5012B (sensor board ../pcb/joint_sensor under the lid).
+39:BOARD_STEP = os.path.join(HERE, '..', 'pcb', 'joint_sensor', 'joint_sensor.step')
+55:CAP_Z0 = Z_NUT[1]; CAP_BORE_TOP = Z_TIP + 0.6; CAP_FLOOR = 1.0; MAG_T = 2.5; MAG_POCKET = 2.6; CAP_ROOF = 0.0   # 12-15 user: magnet pressed in from the open top (was sealed under 0.8 roof = print pause)
+57:Z_MAG1 = Z_MAG0 + MAG_T                        # 23.7
+58:CAP_TOP = Z_MAG0 + MAG_POCKET + CAP_ROOF       # 24.6
+59:GAP = 3.4                                      # magnet top -> IC top (TLE5012B 30-60 mT window: ~2.7-4.1 mm for 6x2.5 N35)
+165:def magnet(): return cyl(6.0, Z_MAG0, Z_MAG1)
+227:        l = l.cut(cyl(1.7, BOARD_BACK - 0.1, LID_OUT + 1.0, sx * 13.5, 8.5))          # 12-15 Astra #4: M2 pilot (was commented out), through the lid
+230:def magnet_cap():
+237:        c = c.union(box(0.6, 0.6, MAG_POCKET - 0.4, (0, 0, Z_MAG0 + (MAG_POCKET - 0.4) / 2)).translate((3.225, 0, 0))
+259:    # 12-15 Astra #14: radial 14 -> 22; blind d6.2 pocket r 13.3..17 for a d6 x 3 felt pad, then a d2.5 pilot r 17..22 for an M3x8 set
+341:    hw['nyloc'] = nyloc8(Z_NUT[0]); hw['magnet'] = magnet()
+347:    pr = {'cover_frame': cover_frame(), 'cover_lid': cover_lid(), 'magnet_cap': magnet_cap(), 'outer_spacer': outer_spacer()}
+357:    # KiCad STEP: front copper at +z (top 1.6), y = -KiCad y. Module: board front faces -z (the magnet), local y = KiCad y.
+702:# under the beam's bottom edge and is screwed down into the top face (M3x10 thread-forming into a d2.5 pilot, no nut). Slides on
+706:    """(clip, screw, pilot) for a beam h tall, local frame centred on the beam's mid-height."""
+713:    pilot = cyl(2.5, h / 2 - 9.0, h / 2 + 0.1, 0, 5.0).val()
+714:    return clip, screw, pilot
+881:            child = p + 1 if k in ('bolt', 'nyloc', 'washer0', 'washer1', 'washer2', 'washer3', 'washer4', 'magnet') else p
+883:        parts['%s_magnet_cap' % j] = (pr['magnet_cap'], p + 1)      # the cap turns with the bolt
+887:    for k, f in [('cover_frame', cover_frame), ('cover_lid', cover_lid), ('magnet_cap', magnet_cap), ('outer_spacer', outer_spacer)]:
+903:                                                   else (0.1, 0.45, 0.2) if 'board' in k else (0.6, 0.6, 0.62) if 'magnet' == k[3:] else (0.85, 0.85, 0.88))
+ls: ../../../../electrical/datasheets/jst: No such file or directory
+grep: ../../../../electrical/datasheets/*/*txt: No such file or directory
+
+exec
+/bin/bash -lc "sed -n '45,68p;215,232p' ../../cq/leader_arm.py; pwd; ls ../../../.. | head -35; ls ../../../../../electrical/datasheets/jst; which pdftocairo" in /Users/yl526/helpfulcad/mobile_manipulator/cad/gello/pcb/joint_chain
+ succeeded in 3477ms:
+BW, BD, Bd = 7.0, 22.0, 8.0                    # 608: B, D, d
+POCKET = 22.25; LIP_ID = 18.6; LIP_T = 2.0; SP_T = 3.2
+HZ0 = -(LIP_T + 2 * BW + SP_T)                 # -19.2 housing hub-side face
+B1 = (HZ0 + LIP_T, HZ0 + LIP_T + BW)           # bearing 1 z range (-17.2, -10.2)
+B2 = (-BW, 0.0)                                # bearing 2
+WT = 1.6
+Z_HEAD = B1[0] - 2 * WT                        # -20.4 head underside
+HEAD_K = 5.3; BOLT_L = 40.0
+Z_TIP = Z_HEAD + BOLT_L                        # 19.6
+Z_NUT = (WT, WT + 8.0)                         # 1.6 .. 9.6
+CAP_Z0 = Z_NUT[1]; CAP_BORE_TOP = Z_TIP + 0.6; CAP_FLOOR = 1.0; MAG_T = 2.5; MAG_POCKET = 2.6; CAP_ROOF = 0.0   # 12-15 user: magnet pressed in from the open top (was sealed under 0.8 roof = print pause)
+Z_MAG0 = CAP_BORE_TOP + CAP_FLOOR              # 21.2
+Z_MAG1 = Z_MAG0 + MAG_T                        # 23.7
+CAP_TOP = Z_MAG0 + MAG_POCKET + CAP_ROOF       # 24.6
+GAP = 3.4                                      # magnet top -> IC top (TLE5012B 30-60 mT window: ~2.7-4.1 mm for 6x2.5 N35)
+IC_TOP = Z_MAG1 + GAP                          # 27.1
+IC_H = 1.75
+BOARD_FRONT = IC_TOP + IC_H                    # 28.85
+BOARD_BACK = BOARD_FRONT + 1.6                 # 30.45
+LID_IN = BOARD_BACK + 1.5                      # 31.95
+LID_OUT = LID_IN + 2.0                         # 33.95
+HF = Z_HEAD + 0.6                              # -19.8 hub face (0.6 from the housing face)
+HUB_D = 26.0; HUB_Z = (HF - 12.0, HF)          # hub disc / beam plane -31.8 .. -19.8
+SCREW_XY = 15.0
+            x, y = sx * SCREW_XY, sy * SCREW_XY
+            f = f.union(box(7.5, 7.5, LID_IN, (sx * (HALF - 3.75), sy * (HALF - 3.75), LID_IN / 2)).intersect(sq_prism(0, LID_IN)))
+            f = f.cut(cyl(M3_CLR, -1, LID_IN + 1, x, y))
+    return f
+
+def cover_lid():
+    l = sq_prism(LID_IN, LID_OUT).faces('>Z').edges().fillet(1.2)
+    l = l.cut(box(26.5, 10.0, 10, (0, -6.0, LID_IN + 1)))                # IDC header window (board coords: header centre y -6)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            l = l.cut(cyl(M3_CLR, LID_IN - 1, LID_OUT + 1, sx * SCREW_XY, sy * SCREW_XY))
+        l = l.union(cyl(5.0, BOARD_BACK + 0.05, LID_IN + 0.01, sx * 13.5, 8.5))       # +0.05: back copper/silk on the board STEP
+        l = l.cut(cyl(1.7, BOARD_BACK - 0.1, LID_OUT + 1.0, sx * 13.5, 8.5))          # 12-15 Astra #4: M2 pilot (was commented out), through the lid
+    return l
+
+def magnet_cap():
+    c = hexp(13.0, CAP_Z0, CAP_TOP, rot=30)
+    c = c.cut(cyl(7.0, CAP_Z0 - 0.1, CAP_BORE_TOP))
+/Users/yl526/helpfulcad/mobile_manipulator/gello/pcb/joint_chain
+DESIGN_NOTES.md
+helpful-machines
+helpful-machines_PR_DRAFTS.md
+hm_robot_order1
+mobile_manipulator
+ls: ../../../../../electrical/datasheets/jst: No such file or directory
+/opt/homebrew/bin/pdftocairo
+
+exec
+/bin/bash -lc 'curl -fsSL --max-time 25 https://www.ti.com/lit/ds/symlink/tmag5273.pdf | pdftocairo -png -singlefile -f 13 -l 13 -r 108 -x 45 -y 550 -W 820 -H 565 - - | base64' in /Users/yl526/helpfulcad/mobile_manipulator
+2026-12-15T02:09:56.833341Z ERROR codex_app_server::bespoke_event_handling: client approval request failed
+ exited 1:
+2026-12-15T02:09:57.016037Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"approval request failed\")" }
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: "JST" "GHR-04V-S" "500mm" "to" 4 cable 500 mm double ended assembled GH GH straight harness same pin
+web search: 'void message'
+web search: "JST-GH" "50 cm" "4-pin" CAN 4pin to 4pin drone 50cm JST GH cable 4P
+web search: site:analog.com LTC4316 XOR address translator multiple identical i2c
+web search: site:ti.com TMAG5273 address write change two steps update bit need to write 0x0C
+web search: "JST" "GH" "500mm" "1:1" 4 pin JST-GH cable straight through pin mapping 50 cm drone CAN
+web search: JST GH JST GH 4-pin cable 500mm pin to pin 4 circuits JST GHR-04V-S 50cm standard JST custom cable straight-through GH series robot cable graphic double ended robotshop
+web search: i2c angle sensor 8 selectable addresses pin resistor magnetic encoder 3D hall 8 hardware selectable addresses AS5048B pin A1 A2 programmable angle 3 axes
+web search: "GH1.25" "30CM" "Double" double female 30cm JST GH soft silicone 30cm "aliexpress" 4P double end 20cm
+web search: "TMAG5273" "open-drain" INT interrupt line pull-up resistor TI INT
+web search: "50cm" "JST GH" "4" cable "1:1" straight through CAN 50cm Pixhawk 4p JST GH
+web search: site:analog.com LTC4311 rise time accelerator threshold slew rate open drain 400 pF i2c datasheet
+web search: site:ti.com SN74LVC2G66 capacitance on 3.3 ron pF switch
+exec
+/bin/bash -lc "ls -ld /Users/yl526/helpfulcad/mobile_manipulator/cad/gello /Users/yl526/helpfulcad/mobile_manipulator/cad /Users/yl526/helpfulcad/mobile_manipulator/electrical/datasheets/jst; cat -n ../../cq/leader_arm.py | sed -n '48,65p;220,228p'; grep -n -E 'B-GHS|GHS-TBT|\\(pad \"MP\"|\\(net \"(3V3|SDA|SCL_OUT|SCL_IN)\"\\)' joint_chain.kicad_pcb | head -50; grep -n -Ei 'WROOM|IO4|IO5|IO6|IO7|74hc138' ../hub/make_pcb.py | head -22" in /Users/yl526/helpfulcad/mobile_manipulator/cad/gello/pcb/joint_chain
+ succeeded in 2551ms:
+drwxr-xr-x@ 50 yl526  11103514  1600 Dec 14 18:07 /Users/yl526/helpfulcad/mobile_manipulator/cad
+lrwxr-xr-x@  1 yl526  11103514     8 Dec 14 18:07 /Users/yl526/helpfulcad/mobile_manipulator/cad/gello -> ../gello
+drwxr-xr-x@  6 yl526  11103514   192 Dec  5 02:45 /Users/yl526/helpfulcad/mobile_manipulator/electrical/datasheets/jst
+    48	B1 = (HZ0 + LIP_T, HZ0 + LIP_T + BW)           # bearing 1 z range (-17.2, -10.2)
+    49	B2 = (-BW, 0.0)                                # bearing 2
+    50	WT = 1.6
+    51	Z_HEAD = B1[0] - 2 * WT                        # -20.4 head underside
+    52	HEAD_K = 5.3; BOLT_L = 40.0
+    53	Z_TIP = Z_HEAD + BOLT_L                        # 19.6
+    54	Z_NUT = (WT, WT + 8.0)                         # 1.6 .. 9.6
+    55	CAP_Z0 = Z_NUT[1]; CAP_BORE_TOP = Z_TIP + 0.6; CAP_FLOOR = 1.0; MAG_T = 2.5; MAG_POCKET = 2.6; CAP_ROOF = 0.0   # 12-15 user: magnet pressed in from the open top (was sealed under 0.8 roof = print pause)
+    56	Z_MAG0 = CAP_BORE_TOP + CAP_FLOOR              # 21.2
+    57	Z_MAG1 = Z_MAG0 + MAG_T                        # 23.7
+    58	CAP_TOP = Z_MAG0 + MAG_POCKET + CAP_ROOF       # 24.6
+    59	GAP = 3.4                                      # magnet top -> IC top (TLE5012B 30-60 mT window: ~2.7-4.1 mm for 6x2.5 N35)
+    60	IC_TOP = Z_MAG1 + GAP                          # 27.1
+    61	IC_H = 1.75
+    62	BOARD_FRONT = IC_TOP + IC_H                    # 28.85
+    63	BOARD_BACK = BOARD_FRONT + 1.6                 # 30.45
+    64	LID_IN = BOARD_BACK + 1.5                      # 31.95
+    65	LID_OUT = LID_IN + 2.0                         # 33.95
+   220	def cover_lid():
+   221	    l = sq_prism(LID_IN, LID_OUT).faces('>Z').edges().fillet(1.2)
+   222	    l = l.cut(box(26.5, 10.0, 10, (0, -6.0, LID_IN + 1)))                # IDC header window (board coords: header centre y -6)
+   223	    for sx in (-1, 1):
+   224	        for sy in (-1, 1):
+   225	            l = l.cut(cyl(M3_CLR, LID_IN - 1, LID_OUT + 1, sx * SCREW_XY, sy * SCREW_XY))
+   226	        l = l.union(cyl(5.0, BOARD_BACK + 0.05, LID_IN + 0.01, sx * 13.5, 8.5))       # +0.05: back copper/silk on the board STEP
+   227	        l = l.cut(cyl(1.7, BOARD_BACK - 0.1, LID_OUT + 1.0, sx * 13.5, 8.5))          # 12-15 Astra #4: M2 pilot (was commented out), through the lid
+   228	    return l
+382:			(net "SCL_IN")
+406:			(net "3V3")
+421:			(net "SDA")
+737:			(net "3V3")
+753:			(net "3V3")
+798:			(net "3V3")
+822:			(net "3V3")
+830:			(net "3V3")
+1016:			(net "3V3")
+1210:			(net "SCL_IN")
+1404:			(net "3V3")
+1598:			(net "SCL_IN")
+1606:			(net "3V3")
+1914:			(net "SCL_IN")
+1946:			(net "3V3")
+2422:			(net "3V3")
+2818:			(net "SCL_OUT")
+3012:			(net "3V3")
+3198:			(net "3V3")
+3318:	(footprint "JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical"
+3322:		(descr "JST GH series connector, BM04B-GHS-TBT (http://www.jst-mfg.com/product/pdf/eng/eGH.pdf), generated with kicad-footprint-generator")
+3336:		(property "Value" "BM04B-GHS-TBT(LF)(SN)"
+3717:			(net "3V3")
+3725:			(net "SCL_IN")
+3733:			(net "SDA")
+3744:		(pad "MP" smd roundrect
+3752:		(pad "MP" smd roundrect
+3761:		(model "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical.step"
+3773:	(footprint "JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical"
+3777:		(descr "JST GH series connector, BM04B-GHS-TBT (http://www.jst-mfg.com/product/pdf/eng/eGH.pdf), generated with kicad-footprint-generator")
+3791:		(property "Value" "BM04B-GHS-TBT(LF)(SN)"
+4172:			(net "3V3")
+4180:			(net "SCL_OUT")
+4188:			(net "SDA")
+4199:		(pad "MP" smd roundrect
+4207:		(pad "MP" smd roundrect
+4216:		(model "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical.step"
+4488:		(net "SCL_IN")
+4496:		(net "SCL_IN")
+4504:		(net "SCL_IN")
+4512:		(net "SCL_IN")
+4520:		(net "SCL_IN")
+4528:		(net "SCL_IN")
+4536:		(net "SCL_IN")
+4544:		(net "SCL_IN")
+4552:		(net "SCL_IN")
+4560:		(net "SCL_IN")
+4568:		(net "SCL_IN")
+4576:		(net "SCL_IN")
+4594:		(net "SCL_IN")
+6:- ESP32-C3-WROOM-02 module (pre-certified PCB antenna; the antenna overhangs the top edge). Its BLE reaches a phone / PC with no cable.
+12:  pinout as pcb/joint_sensor). SSC: CLK and DATA are shared by both arms. Chip selects come from one 74HC138 per arm, which shares
+20:ESP32-C3-WROOM-02 pins (KiCad RF_Module symbol): 1 3V3, 2 EN, 3 IO4, 4 IO5, 5 IO6, 6 IO7, 7 IO8, 8 IO9, 9 GND, 10 IO10, 11 IO20/RXD,
+22:Use: IO4 CLK, IO5 DATA, IO6 / IO7 / IO10 A0 / A1 / A2, IO0 ENL, IO1 ENR, IO2 SCL, IO3 SDA_L, IO8 SDA_R, IO9 BOOT, IO18 / 19 USB,
+25:74HC138: 1 A0 2 A1 3 A2 4 /E0 5 /E1 6 E2 7 /Y7 8 GND 9 /Y6 10 /Y5 11 /Y4 12 /Y3 13 /Y2 14 /Y1 15 /Y0 16 VCC. /Yk -> CS(k+1).
+59:U1 = place('RF_Module', 'ESP32-C3-WROOM-02', 'U1', 'ESP32-C3-WROOM-02-N4', 40.0, 15.2, 0,
+92:# 74HC138 per arm + IDC ribbons at the left / right edges
+97:    return place('Package_SO', 'SOIC-16_3.9x9.9mm_P1.27mm', ref, '74HC138', x, y, 0, pn)
+153:    # drop GND stitch vias under the WROOM module (tented, touch no pour there) and any exact duplicate via
+179:    # solid (not thermal) pour joints on the small GND SMD pads of the USB-C, ESD and 74HC138 parts (1-spoke starved thermals)
+
+exec
+/bin/bash -lc 'pdftocairo -png -singlefile -f 2 -l 2 -r 100 -x 35 -y 60 -W 500 -H 400 ../../../electrical/datasheets/jst/jst_GH.pdf - | base64' in /Users/yl526/helpfulcad/mobile_manipulator/cad/gello/pcb/joint_chain
+ succeeded in 5104ms:
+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
+
+exec
+/bin/bash -lc "sed -n '3318,3328p;3712,3760p' joint_chain.kicad_pcb; find ../../../electrical -iname '*tmag*'" in /Users/yl526/helpfulcad/mobile_manipulator/cad/gello/pcb/joint_chain
+ succeeded in 2463ms:
+	(footprint "JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical"
+		(layer "B.Cu")
+		(uuid "39cb0e6d-afe1-4b17-b716-de86de51aabb")
+		(at -6 -5.7 180)
+		(descr "JST GH series connector, BM04B-GHS-TBT (http://www.jst-mfg.com/product/pdf/eng/eGH.pdf), generated with kicad-footprint-generator")
+		(tags "connector JST GH vertical")
+		(property "Reference" "J1"
+			(at 0 4 0)
+			(layer "B.Fab")
+			(uuid "2c91e29c-5d65-4e17-afa0-afaa8dae56f5")
+			(effects
+		(pad "1" smd roundrect
+			(at -1.875 -1.95 180)
+			(size 0.6 1.7)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "3V3")
+			(uuid "fcb19feb-b3d2-4b5f-94d2-36e6ef2b2d85")
+		)
+		(pad "2" smd roundrect
+			(at -0.625 -1.95 180)
+			(size 0.6 1.7)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "SCL_IN")
+			(uuid "533964dd-ed13-4fe4-8b67-cd5138815083")
+		)
+		(pad "3" smd roundrect
+			(at 0.625 -1.95 180)
+			(size 0.6 1.7)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "SDA")
+			(uuid "bda6a698-2503-4156-b03c-d1700a931fcb")
+		)
+		(pad "4" smd roundrect
+			(at 1.875 -1.95 180)
+			(size 0.6 1.7)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "GND")
+			(uuid "15b6baf1-077c-468b-9a62-57cf265b01ef")
+		)
+		(pad "MP" smd roundrect
+			(at -3.725 1.4 180)
+			(size 1 2.8)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "GND")
+			(uuid "2da4777c-3544-44a8-9aac-53857c066baa")
+		)
+		(pad "MP" smd roundrect
+			(at 3.725 1.4 180)
+			(size 1 2.8)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "GND")
+			(uuid "199883e0-4169-43b8-bb64-e0f36b8a7da7")
+		)
+		(embedded_fonts no)
+
+codex
+The IC and GH pin maps match the drawings, including the back-side orientation. I found a separate clock issue in the OR gate’s input slew limit. I’m checking the harness listings for explicit pin maps, since a reversed cable would swap power and ground.
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: https://www.aliexpress.com/item/1005007490429601.html
+web search: https://www.pricearchive.org/aliexpress.com/item/1005009294680802
+web search: https://www.aliexpress.com/item/1005012751738998.html
+web search: https://www.pricearchive.org/aliexpress.com/item/1005007490429601
+web search: https://e2e.ti.com/support/sensors-group/sensors/f/sensors-forum/1189429/tmag5273-exact-sensor-location-of-hall-elements-center-of-housing-as-reference-position
+web search: https://www.aliexpress.com/item/1005010357259488.html
+web search: https://aerotate.com/products/dronecan-i2c-cable-jst-gh-4pin
+web search: https://www.aliexpress.com/item/1005009294680802.html
+web search: https://www.amazon.com/s?k=JST+GH+1.25mm+4+pin+pixhawk+double+ended+cable
+web search: https://www.analog.com/media/en/technical-documentation/data-sheets/4311fa.pdf
+web search: https://www.ti.com/lit/ds/symlink/sn74lvc1g66.pdf
+web search: https://www.pricearchive.org/aliexpress.com/item/1005010357259488
+web search: https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: "30cm" "JST GH" "double" "4P" site:pricearchive.org/aliexpress.com/item
+web search: "JST GH" 4 pin "500 mm" dronecan cables JST-GH "50cm" 4pin cable airmodel CUAV 50 cm 4 pin to 4 pin Pixhawk
+web search: "JST GH" "4-pin" 0.5m droneCAN cable four 50cm 0.5m shielded GH I2C 4 pin pinout twisted pair JST GH cable CAN "0.5m"
+web search: site:espressif.com esp32 c3 datasheet gpio glitch power pin GPIO4 IO5 GPIO6 GPIO7 IO0 IO1 MTCK MTDO boot glitch pull downs
+web search: "JST GH" "500mm" 4pin to 4pin I2C GH 4P 500 mm mRo 50 cm double end cable pixhawk Cube CAN cable 0.5m cable drone
+web search: "TMAG5273" "0.68mm" position Hall 0.73mm 1.85mm z height with respect to PCB TI package sensor hall axis
+web search: site:ti.com TMAG5273 I2C interrupt "pin" open drain INT power-up status "floating" interrupt lines
+web search: "TMAG5273" Hall location 1.85 mm "bottom" Z-axis die depth TMAG5273 distance top SOT23 height TMAG5273 surface mm center TI 0.73mm or 0.68mm
+web search: site:ti.com/lit "Location of X, Y, Z Hall Elements" "TMAG5273" height dimension bottom surface 0.68-mm schematic diagram package labeled
+web search: "GH" "20CM" "Double" 28AWG 10 SETS JST GH 1.25 female double wire site:pricearchive.org/aliexpress.com/item
+web search: site:espressif.com ESP32-C3-WROOM-02 datasheet IO0 IO1 MTDO IO7 pins JTAG boot
+web search: "JST GH" double end pixhawk "20cm" "30cm" 4 pin both end connectors site:pricearchive.org/aliexpress.com/item
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: site:ti.com tmag5273 "SCL" clock stretching held low I2C glitch timer hold low SCL clock stretch SCL long I2C "clock stretching" TMAG5273
+web search: site:espressif.com GPIO6 MTCK GPIO7 MTDO ESP32-C3 WROOM
+web search: 
+web search: site:ti.com "DBV0006" 1.45 SOT 23 6 pins body 1.6 2.9 tmag5273 1.75
+web search: site:beyondrobotix.com cable pinout straight through 4pin JST GH CAN High low schematic pin 1 pin 4 shielded cable
+web search: site:jlcpcb.com economic standard double-sided board minimum sizes panel 31x23 order rails
+web search: site:digikey.com "Aerotate" 20 cm 40 cm I2C Dronecan 30cm 40cm cable price AER-DAT-1120
+web search: magnetic angle Hall rotary sensor "eight" addresses I2C hardware sensor 8 addresses strap resistor 3d magnetic  I2C rotary Hall 8 different address selectable chip magnetic sensor I2C
+web search: site:digikey.com "AER"  "DroneCAN" I2C "Cable" 400mm JST Aerotate 200mm 300mm
+web search: "Shielded CAN Cable" "0.5m" Beyond Robotix 0.5m price £ JST GH CAN Buy 50cm in stock
+mcp: cua_repl/js started
+mcp: cua_repl/js (failed)
+mcp: cua_repl/js started
+mcp: cua_repl/js (failed)
+codex
+::browser-complete{title="Found browser access unavailable"}
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: site:ti.com I2C actual maximum pullup resistor 0.8473 SLVA689 p2
+web search: "500mm" "CAN Cable" Pixhawk JST-GH airspeed 4 pin Drone CAN cable 500mm JST GH1.25 4 pin wire CAN site:3dxr.co.uk OR site:holybro.com OR site:shop.cubepilot.org OR site:aliexpress.us OR site:aliexpress.com OR site:amazon.com OR site:getfpv.com
+web search: "50cm" "CAN" "JST-GH" 4pin 4-pin cable drone cable to CAN JST-GH CAN Cable 50cm DroneCAN UAVCAN Canada 50 cm CAN JST-GH JST-GH
+web search: site:wch-ic.com CH32V003 programming interface single wire bootloader programming chip CH32V003 SWIO
+web search: site:ti.com dynamic i2c addresses TCAL9539 PCAL GPIO i2c address variable tied to output gpio 8bit different addresses address pin sampled continuously
+web search: 
+web search: "JST-GH" 4 pin same pin 50cm wire cable GHR-04V-S JST GH GH4 orders assembled cable 4P-4P 500mm "straight" 1.25 Picoblade drone custom premade cable 1:1 500mm
+web search: site:ti.com "DBV0006A" "1.45" SOT23 SOT-23 DBV 6 1.75 3.05 transistor outline drawing
+web search: Thunderfly TFCAB50CAN01 50cm length 500 mm cable 50 4 pin JST GH cable pixhawk TFCAB50 JST GH pinout 50cm
+web search: site:ti.com TMAG5273 DBV0006 package outline 6 pin 1.45 mm 2.90mm 1.6mm
+web search: PY32F002A PY32F003 boot loader I2C UART supported boot from system memory SWD ISP programming site:puya.oss-cn-shanghai.aliyuncs.com OR site:puyasemi.com OR site:github.com
+2026-12-15T02:14:21.512546Z ERROR codex_rollout::recorder: rollout writer failed for /Users/yl526/.codex/sessions/2026/12/14/rollout-2026-12-14T18-05-05-01a27772-3cb6-7fc0-8025-8a0f5415f43a.jsonl; buffered rollout items will be retried: No space left on device (os error 28); error_kind=StorageFull; raw_os_error=Some(28)
+2026-12-15T02:14:21.634567Z ERROR codex_core::session: failed to record rollout items: thread-store internal error: No space left on device (os error 28)
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: "HX4-06296" pinout cable 50cm 1 to 1 price JST GH pin to pin pinout "CAN" cable
+web search: site:digikey.com/en/products/detail/aerotate "04270004048409"
+web search: site:digikey.com/en/products/detail/aerotate "04270004048408"
+web search: "HX4-06296" aliexpress amazon cable Cubepilot 50cm "CAN" open source wiring pinout 1 to 1 CubePilot JST GH twisted
+web search: "HX4-06296" "1:1" pinout cable straight through DroneCAN 1:1 "50cm" 4 pin Cube can straight
+web search: site:digikey.com/en/products/detail/aerotate "04270004048406"
+web search: "DBV0006A-C02" "3.05" TMAG5273 2.75 3.05 side dimensions SOT "1.4" 0.73
+web search: "TMAG5273" "0.73" sensor position height "PCB" 0.73 mm from PCB package z-axis hall center E2E bottom face magnetic sensing location
+web search: site:digikey.com/en/products/detail/aerotate "04270004048407"
+web search: site:docs.cubepilot.org CAN CAN1 CAN2 cable GND CAN_H CAN_L pin 1 JST GH connector
+web search: "HX4-06296" price $ 50cm US CAN CAN cable cubepilot pin 1 JST 50cm cubepilot store
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: site:jlcpcb.com/partdetail/ "C161692" "In Stock" $ BM04B-GHS-TBT
+web search: site:jlcpcb.com/partdetail/ "C10096" SN74LVC1G32DBVR "In Stock" $ 10+
+web search: site:jlcpcb.com/partdetail/ "C2862638" "In Stock" SN74HCS74DR $ 5+
+web search: site:lcsc.com/product-detail "TMAG5273A1QDBVR" "In-Stock" "10+" C3716049
+web search: site:ti.com "TMAG5273" I2C "clock stretching" TMAG5273 clock stretching I2C start stop no support TMAG5273 SCL
+web search: site:ti.com SN74LVC1G97 max input rise time schmitt 3.3V schmitt trigger input architecture transition slew 10 ns/v new schmitt trigger
+web search: site:ti.com TMAG5273A1QDBVR address write I2C_address_update_en single write Sparkfun github changing register I2C address 5273 reset i2c address
+web search: "TMAG5273" "held low" SCL clock time out I2C "interrupt" TMAG5273 address bus TMAG5273 SDA
+web search: site:ti.com SN74HCS74 clamp resistor protection voltage positive supply input discharge RC power down overvoltage current resistor capacitor supply positive diode
+web search: site:ti.com TMAG5273 address "INT" pin "floating" INT floating issue connect to ground MASK_INTB pullup TMAG5273 unused standby site:e2e.ti.com
+codex
+I found all four exact parts and confirmed JLC can place the headers on the back with Standard assembly. I also found documented 1:1 cables in three lengths. The 500 mm listings still lack a verified pin map, so I’ll separate those leads from the confirmed options.
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: site:lcsc.com/category/974.html "SN74HCS74DR" "C2862638" "In Stock" TI SN74HCS74DR C2862638 Flip Flops
+web search: site:lcsc.com "C10096" "SN74LVC1G32DBVR" "In-Stock" "10+" TI
+web search: site:lcsc.com "C161692" "BM04B-GHS-TBT(LF)(SN)" "In-Stock" 5+ unit price
+web search: site:lcsc.com "C3716049" "TMAG5273A1QDBVR" "in-stock" price "$" 10+ TMAG5273A1QDBVR 19,894 in stock
+web search: site:lcsc.com "C2862638" "In Stock" TI SN74HCS74DR $ price 5+ Flip Flops
+web search: site:lcsc.com/category/975.html "C10096" "SN74LVC1G32DBVR" "In Stock" 10+ TI
+web search: site:lcsc.com/category/ "C161692" "BM04B-GHS-TBT(LF)(SN)" "In Stock" 5+ GST
+exec
+/bin/bash -lc "python3 -B budgets.py; python3 -B -c 'import pathlib, zipfile; z=zipfile.ZipFile(\"joint_chain_gerbers_r1.zip\"); print(\"compared archived fab layers:\",len(z.namelist()),\"different:\",[f for f in z.namelist() if z.read(f)"'!=pathlib.Path("fab",f).read_bytes()])'"'; sed -n '374,425p;724,833p;1907,1949p' joint_chain.kicad_pcb | grep -E '\\(pad |\\(net |\\(at '" in /Users/yl526/helpfulcad/mobile_manipulator/cad/gello/pcb/joint_chain
+ succeeded in 3005ms:
+J1 to J2 straight L/R [E] 162.8/174.2 mm, trial 300 mm
+J2 to J3 straight L/R [E] 264.8/264.8 mm, trial 400 mm
+J3 to J4 straight L/R [E] 280.1/291.0 mm, trial 500 mm
+J4 to J5 straight L/R [E] 133.9/148.9 mm, trial 300 mm
+J5 to J6 straight L/R [E] 92.3/79.4 mm, trial 200 mm
+field [E] z=2 mm, 83.2 mT
+field [E] z=2.6 mm, 62.1 mT
+field [E] z=3 mm, 51.2 mT
+field [E] z=3.2 mm, 46.6 mT
+advance RC [E] tau=0.65 ms, pre-step min=0.7936, step low=0.00000 V/Vcc
+advance RC [E] tau=1.3 ms, pre-step min=0.8720, step low=0.00213 V/Vcc
+2100 mm [E] drop 119.70 mV, remote 2.980 V, SDA 319 pF, tr 270.3 ns at 1k
+2100 mm [E] drop 123.30 mV, remote 2.977 V, SDA 319 pF, tr 270.3 ns at 1k
+45 clocks per sensor [E] lockstep pair 984 us, slack 1016 us
+63 clocks per sensor [E] lockstep pair 1344 us, slack 656 us
+compared archived fab layers: 11 different: []
+		(pad "1" smd roundrect
+			(at -1.1375 -0.95)
+			(net "SCL_IN")
+		(pad "2" smd roundrect
+			(at -1.1375 0)
+			(net "GND")
+		(pad "3" smd roundrect
+			(at -1.1375 0.95)
+			(net "GND")
+		(pad "4" smd roundrect
+			(at 1.1375 0.95)
+			(net "3V3")
+		(pad "5" smd roundrect
+			(at 1.1375 0)
+		(pad "6" smd roundrect
+			(at 1.1375 -0.95)
+			(net "SDA")
+		(pad "1" smd roundrect
+			(at -2.475 -3.81)
+			(net "RESET_N")
+		(pad "2" smd roundrect
+			(at -2.475 -2.54)
+			(net "3V3")
+		(pad "3" smd roundrect
+			(at -2.475 -1.27)
+			(net "ADVANCE")
+		(pad "4" smd roundrect
+			(at -2.475 0)
+			(net "3V3")
+		(pad "5" smd roundrect
+			(at -2.475 1.27)
+		(pad "6" smd roundrect
+			(at -2.475 2.54)
+			(net "BLOCK")
+		(pad "7" smd roundrect
+			(at -2.475 3.81)
+			(net "GND")
+		(pad "8" smd roundrect
+			(at 2.475 3.81)
+		(pad "9" smd roundrect
+			(at 2.475 2.54)
+		(pad "10" smd roundrect
+			(at 2.475 1.27)
+			(net "3V3")
+		(pad "11" smd roundrect
+			(at 2.475 0)
+			(net "GND")
+		(pad "12" smd roundrect
+			(at 2.475 -1.27)
+			(net "GND")
+		(pad "13" smd roundrect
+			(at 2.475 -2.54)
+			(net "3V3")
+		(pad "14" smd roundrect
+			(at 2.475 -3.81)
+			(net "3V3")
+		(pad "1" smd roundrect
+			(at -1.1375 -0.95)
+			(net "SCL_IN")
+		(pad "2" smd roundrect
+			(at -1.1375 0)
+			(net "BLOCK")
+		(pad "3" smd roundrect
+			(at -1.1375 0.95)
+			(net "GND")
+		(pad "4" smd roundrect
+			(at 1.1375 0.95)
+			(net "DRIVE")
+		(pad "5" smd roundrect
+			(at 1.1375 -0.95)
+			(net "3V3")
+
+codex
+# Independent review — GELLO joint_chain r1
+
+**I would hold fabrication.** The sensor choice and volatile addressing are sound, and I found no IC pin-numbering errors. However, two electrical specifications are violated by the proposed design, and the enumeration scheme depends on undocumented sensor behavior.
+
+My recommendation is to keep the TMAG5273A1, use its interrupt to set a hardware latch, and fix the SDA electrical budget at the hub. This preserves four wires, identical boards, automatic physical-order enumeration, and zero firmware on the joints.
+
+I inspected all the requested files and renders, ran the read-only budget calculations, and compared the eleven archived fabrication files against their exported originals. I made no file changes.
+
+## 1. Findings, in severity order
+
+### 1. Blocker — The SDA pull-up cannot meet both electrical requirements
+
+**Evidence:** `DESIGN.md:90`, `hub_changes.md:16–17`, `budgets.py:43–50`.
+
+The [TMAG5273 datasheet, revision C, pp. 5–6 and 10](https://www.ti.com/lit/ds/symlink/tmag5273.pdf#page=5) specifies:
+
+- Recommended maximum SDA/INT output current of **2 mA**.
+- Guaranteed low output voltage of 0.4 V at 2 mA.
+- Maximum Fast-mode rise time of 300 ns.
+
+The proposed 1 kΩ resistor demands 2.9 mA at 0.4 V. The 10 mA absolute maximum is irrelevant to guaranteed normal operation.
+
+Using [TI's pull-up calculation, p. 3](https://www.ti.com/lit/an/slva689a/slva689a.pdf#page=3), I independently calculated the following.
+
+| Parameter | Six installed boards | Seven-board test chain |
+|---|---:|---:|
+| Estimated SDA capacitance | 295 pF | 319 pF |
+| Minimum resistance using 2 mA at 0.4 V | 1,450 Ω | 1,450 Ω |
+| Maximum resistance for 300 ns rise | 1,200 Ω | 1,110 Ω |
+| Rise time with 1,450 Ω | 362 ns | 392 ns |
+
+**There is no valid passive pull-up value under the design's own capacitance assumptions.** Supply tolerance makes the margin worse.
+
+**Fix:** Start with a 2.2 kΩ pull-up and an [LTC4311 rise-time accelerator](https://www.analog.com/media/en/technical-documentation/data-sheets/4311fa.pdf#page=3) on each hub bus, powered from the corresponding switched rail. It provides transient pull-up assistance without continuously demanding that current from the sensor. Verify rise and fall times, ACK voltage, overshoot and timing on the complete harness. Alternatively, demonstrate sufficiently low measured bus capacitance to eliminate the accelerator.
+
+Simply lowering the clock frequency does not establish compliance with the sensor's specified edge timing.
+
+### 2. Blocker — The first SN74LVC1G32 receives an excessively slow clock edge
+
+**Evidence:** `make_pcb.py:68–69,89–90`, `DESIGN.md:91`.
+
+The [SN74LVC1G32 datasheet §5.3, p. 6](https://www.ti.com/lit/ds/symlink/sn74lvc1g32.pdf#page=6) limits input transition time to **10 ns/V** at 3.3 V.
+
+The proposed first-hop 1.5 kΩ pull-up and 70 pF load produce an estimated 89 ns rise between 30% and 70% of VCC. That averages approximately **67 ns/V**, over six times the recommended limit.
+
+The Schmitt-trigger clock input on U2 does not protect the separate U3 input.
+
+**Fix:** Replace U3 with a genuine Schmitt-input gate. The [SN74LVC1G97, pp. 9–11](https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf#page=9) supports both AND and OR configurations. It requires a six-pin footprint change. Retain a source-series damping resistor and determine its value experimentally.
+
+### 3. Blocker — Holding downstream SCL high creates invalid I²C messages
+
+**Evidence:** `DESIGN.md:24–26`, `make_pcb.py:60–73`.
+
+The reasoning that hidden devices receive no data clocks is correct. The assumption that they harmlessly ignore everything else is **UNCONFIRMED**.
+
+Every SDA transition with SCL high represents a START or STOP. The [NXP I²C specification §3.1.4, p. 9, and §3.1.10, p. 14](https://www.nxp.com/docs/en/user-guide/UM10204.pdf#page=9) explicitly identifies a START immediately followed by STOP as an illegal empty message.
+
+Consequently, the hidden sensors experience many malformed transactions during enumeration. I found no TI guarantee covering this usage.
+
+There is another concern. TMAG5273 SCL is an I/O pin, and the sensor can actively pull it low for selected interrupt modes. A downstream push-pull clock driver cannot accommodate that. I also found no explicit guarantee ruling out all clock stretching.
+
+**Fix:** With the interrupt-latched architecture described below, hold downstream SCL **low** while blocked. SDA can then toggle without generating START or STOP conditions. Release the clock only while SDA is high and the controller is idle.
+
+Do not simply change the existing OR to AND. That would allow the RC-driven advance to ripple through downstream stages.
+
+### 4. Blocker — The RC enumeration scheme lacks deterministic reset and fault recovery
+
+**Evidence:** `DESIGN.md:75–82`, `budgets.py:33–41`, `hub_changes.md:24–26`.
+
+The nominal timing arithmetic checks out. I reproduced the minimum 0.7936 VCC pre-step voltage and maximum 0.00213 VCC after the long low pulse.
+
+The [SN74HCS74 datasheet, pp. 4–5](https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf#page=4) confirms Schmitt inputs. There is substantial separation between the intended short and long pulses.
+
+The remaining problems concern system state.
+
+| Failure | Consequence | Required mitigation |
+|---|---|---|
+| Slow or interrupted power ramp | Incorrect initial latch state | Defined power-on reset and rail qualification |
+| Missed advance pulse | Next sensor remains inaccessible | Require factory ACK before continuing |
+| Partial pulse or firmware stall | Unintended advance while addressing | Abort and cold-restart entire arm |
+| Prematurely open stage | Multiple sensors accept the same address | Exact-count checks, address readback and physical motion validation |
+| Hub watchdog reset | Sensors and latches retain partial enumeration | Hardware switch-off on reset, discharge, full restart |
+| EMI or contact bounce | False clocks, corrupted reads or sustained low | Schmitt inputs, damping, integrity checks and fault injection |
+
+Short EMI spikes are unlikely to cross the 1 ms filter on their own. They can still corrupt I²C traffic.
+
+The [ESP32-C3 datasheet, Table 2-2](https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf#page=18) documents approximately 5 ns startup glitches on MTCK and MTDO, corresponding to GPIO6 and GPIO7. These are far too short to intentionally advance the RC latch, but the switched-arm power sequencing remains important.
+
+**Fix:** Keep the proposed hardware enable pull-downs, active discharge and independent switched supplies. Use a proper voltage supervisor to clear the latch. Require a complete restart after any enumeration anomaly. Test interrupted power ramps, brownouts and resets at every enumeration stage.
+
+Also review C4/C5 discharge. Both capacitors connect directly to HCS74 inputs. Rapid rail discharge can dump their stored charge through the input protection diodes. The HCS74 specifies ±20 mA maximum input clamp current. A supervisor removes the large reset capacitor from this problem.
+
+### 5. Should-fix — Direct INT gating will not remain enabled, but INT plus a latch is promising
+
+**Evidence:** [TMAG5273 §6.3.3, pp. 14–16, and Table 8-11, p. 46](https://www.ti.com/lit/ds/symlink/tmag5273.pdf#page=46).
+
+The important register is `INT_CONFIG_1`, address `0x08`.
+
+| Field | Function |
+|---|---|
+| Bit 7 `RSLT_INT` | Interrupt on completed conversion |
+| Bit 6 `THRSLD_INT` | Interrupt on threshold crossing |
+| Bit 5 `INT_STATE` | Latched or 10 µs pulsed |
+| Bits 4–2 `INT_MODE` | Route interrupt to INT or SCL |
+
+Reset configuration is `0x00`, with interrupts disabled. Use an external pull-up on INT. The datasheet specifies disabled-output leakage, although glitch-free behavior throughout power-up remains unconfirmed.
+
+**The decisive detail is that a latched INT clears when the controller addresses that sensor.** Normal polling would therefore disconnect the downstream chain.
+
+A P-FET, analog switch or enabled buffer driven directly by INT would be unreliable. Conversion-complete interrupts would repeatedly reconnect it, possibly during another transaction.
+
+**Fix:** Capture one conversion-complete interrupt in a local flip-flop. The flip-flop retains the enabled state regardless of subsequent sensor reads. See the proposed netlist below.
+
+### 6. Should-fix — The proposed two-byte loop cannot verify sample freshness
+
+**Evidence:** `DESIGN.md:84–93`.
+
+The angle registers are correct, but the proposed two-byte read omits the conversion status and magnetic magnitude.
+
+The [TMAG5273 Table 6-1, p. 14](https://www.ti.com/lit/ds/symlink/tmag5273.pdf#page=14) describes suppression of result updates while communicating with the addressed sensor. §7.3, p. 39 nevertheless advises synchronizing reads with conversion updates.
+
+More importantly, `SET_COUNT` is only three bits. At 4× averaging, the approximately 4.4 kHz conversion rate yields around nine conversions per 500 Hz frame. An unchanged counter can represent eight successful conversions.
+
+**Fix:** Read four consecutive bytes beginning at `0x18`.
+
+| Register | Data |
+|---|---|
+| `0x18` | Conversion count, POR, diagnostics, ready |
+| `0x19` | Angle MSB |
+| `0x1A` | Angle LSB |
+| `0x1B` | Magnitude |
+
+At 350 kHz, six parallel paired reads consume approximately **1,152 µs per 2 ms frame**, leaving 848 µs under the existing overhead model.
+
+I would start at 16× averaging, which gives approximately 1.2 kHz XY conversions, and evaluate 8× if latency or motion error warrants it.
+
+A particularly useful alternative is TI's documented **general-call conversion trigger**, §6.5.1.3.2, p. 20. Once all six sensors have unique addresses, stay in standby, trigger them together, wait for conversion completion, then read each result. This provides substantially better inter-joint timing alignment. Verify its aggregate frame budget and readback before selection.
+
+### 7. Should-fix — The package is centred, but the Hall element is offset
+
+**Evidence:** `make_pcb.py:63–64`, `DESIGN.md:63–69,92`, `../../cq/leader_arm.py:51–65,226`, `budgets.py:24–32`.
+
+The mechanical arithmetic is correct.
+
+\[
+30.50-1.50-1.60-1.10-23.70
+=\boxed{2.60\text{ mm}}
+\]
+
+The 30.50 mm boss face includes the 0.05 mm protrusion in the lid CAD. Without spacers, the nominal gap is 4.10 mm.
+
+The [TI sensor-location drawing, Figure 6-2, p. 13](https://www.ti.com/lit/ds/symlink/tmag5273.pdf#page=13) specifies the Hall location at 0.68 mm and 1.85 mm from package edges. Using the nominal 1.60 × 2.90 mm body dimensions, the sensing point is approximately **0.12 mm horizontally and 0.40 mm vertically off centre**. [TI confirms using average package dimensions](https://e2e.ti.com/support/sensors-group/sensors/f/sensors-forum/1309963/tmag5273-hall-element-location-unclear).
+
+The resulting nominal radial offset is approximately 0.42 mm. That is significant relative to a 3 mm magnet radius.
+
+TI also shows a 0.73 mm vertical Hall-location dimension. I could not independently confirm its reference plane clearly enough to approve an exact die-gap calculation. Using 0.73 mm below the top surface provisionally gives a 3.33 mm magnetic gap.
+
+The repository's field model reproduces as follows.
+
+| Magnet face to sensing point | Estimated field |
+|---:|---:|
+| 2.00 mm | 83.2 mT |
+| 2.08 mm | 80.0 mT |
+| 2.60 mm | 62.1 mT |
+| 3.20 mm | 46.6 mT |
+| 3.33 mm | 43.9 mT |
+| 4.10 mm | 31.0 mT |
+
+**Clipping is unlikely at the nominal spacer stack**, but the 2.0 mm lower bound in the design is too aggressive if interpreted as sensing distance. Magnet strength, temperature, shaft runout and sensitivity variation reduce margin.
+
+TI specifies up to ±20% sensitivity error at room temperature and typical XY angular error of ±0.5° at 32× averaging. The required 0.088° RMS precision therefore needs experimental qualification independently of output resolution.
+
+**Fix:** Offset U1 to centre the Hall element, confirm the vertical datum, and test the real magnet with several spacer thicknesses. Target roughly 40–55 mT at the sensing element and measure peak raw XY values throughout rotation. Include shaft hardware and bearing steel in the test.
+
+### 8. Should-fix — Manufacturing data still needs assembly validation
+
+**Evidence:** `BOM_r1.csv:2–5`, `CPL_r1.csv:2–3,14–16`, `verify.py:100–115`.
+
+All four previously missing LCSC matches exist. The placement rotations remain provisional.
+
+The placement generator adds 180° to U1/U3 and 270° to U2. These are assembly-library conventions that the PCB's DRC cannot validate.
+
+**Fix:** Populate the exact component codes and inspect the JLC placement preview against actual pin-one positions, especially the bottom-side connectors. Check the connector body centre against the footprint origin.
+
+For this prototype quantity, I would request both a double-sided quote and a one-sided quote with hand-installed headers.
+
+### 9. Nit — No pin-map or obvious layout error found
+
+I checked the actual saved PCB pads alongside the generator and all three renders.
+
+| Device | Verified mapping | Result |
+|---|---|---|
+| U1 TMAG5273 | 1 SCL, 2 GND, 3 TEST/GND, 4 VCC, 5 INT, 6 SDA | Correct |
+| U2 HCS74 | 1 CLR, 2 D, 3 CLK, 4 PRE, 5 Q, 6 inverted Q, 7 GND, 14 VCC | Correct |
+| U2 unused half | Control inputs high, D and CLK low, outputs unconnected | Correct |
+| U3 LVC1G32 | 1 A, 2 B, 3 GND, 4 Y, 5 VCC | Correct |
+| J1/J2 GH4 | 1 3V3, 2 clock, 3 SDA, 4 GND | Correct |
+
+References: [TMAG5273 p. 4](https://www.ti.com/lit/ds/symlink/tmag5273.pdf#page=4), [HCS74 p. 3](https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf#page=3), [LVC1G32 p. 3](https://www.ti.com/lit/ds/symlink/sn74lvc1g32.pdf#page=3), [JST GH drawing pp. 2–3](https://www.jst-mfg.com/product/pdf/eng/eGH.pdf#page=2).
+
+The GH footprint matches the manufacturer's mounting-side drawing after rotation. Signal lands, anchor dimensions, pitch and rear-view numbering agree.
+
+The supplied DRC reports zero violations and zero unconnected pads. All eleven archived fabrication files match the exported files. `verify.py` is useful for consistency, although its duplicated pin table cannot independently establish datasheet correctness.
+
+I would add pin-one silkscreen marks immediately beside both headers and expose test pads for SCL_IN, SCL_OUT, SDA, INT and the latch output.
+
+---
+
+## 2. TMAG5273 datasheet verification
+
+All section numbers below refer to [TI SLYS045C, revised April 2026](https://www.ti.com/lit/ds/symlink/tmag5273.pdf).
+
+| Design assumption | Verdict | Evidence |
+|---|---|---|
+| A1 default 7-bit address `0x35` | **Confirmed** | §6.3.4, Table 6-2, p. 16 |
+| Volatile address assignment | **Confirmed** | §8.1.13, Table 8-15, p. 47 |
+| Address update at register `0x0C`, new address in bits 7–1, enable bit 0 | **Confirmed** | Table 8-15, p. 47 |
+| Reverts to factory address after power cycle | **Confirmed** | pp. 37, 47 |
+| Hidden device harmlessly ignores SDA changes with SCL high | **UNCONFIRMED** | §6.5.1, p. 20 provides no such guarantee |
+| Never stretches SCL | **UNCONFIRMED** | SCL is bidirectional, with selectable interrupt functionality |
+| Angle registers `0x19/0x1A` | **Confirmed** | §§8.1.26–27, p. 50 |
+| 1/16° resolution, 5,760 increments per revolution | **Confirmed** | Equation 14, p. 26 |
+| XY conversion at 4× averaging | **4.4 kSPS** | Table 6-4, p. 17 |
+| XY conversion at 8× / 16× / 32× | **2.4 / 1.2 / 0.6 kSPS** | Table 6-4, p. 17 |
+| Active current | **2.3 mA typical, 3.0 mA typical in low-noise mode** | Electrical characteristics, p. 6 |
+| TEST pin grounded | **Confirmed** | Table 4-1, p. 4, §7.4, p. 40 |
+| ±80 mT XY measurement range | **Confirmed, requires configuration** | `X_Y_RANGE=1`, p. 44 |
+| Latched INT remains low during subsequent reads | **False** | Table 8-11, p. 46 |
+
+The existing 5 mA sensor allowance is a reasonable preliminary budget. TI's quoted typical currents do not establish its worst-case maximum.
+
+An example address write for the first joint is:
+
+```text
+START
+0x6A       A1 factory address, write
+0x0C       I2C_ADDRESS register
+0x81       (0x40 << 1) | 1
+STOP
+```
+
+Then read back `0x0C` at `0x40`, confirm the device version and manufacturer ID, and require a NACK at `0x35` before enabling the next stage.
+
+Use `0x40–0x45` for the six installed sensors. Reserve `0x46` for the optional seventh-board bench test.
+
+---
+
+## 3. Ranked architecture alternatives
+
+Ranking prioritizes the original three requirements.
+
+| Rank | Architecture | Identical assemblies | No joint flashing | Assessment |
+|---:|---|:---:|:---:|---|
+| **1** | **TMAG5273 INT → hardware latch → Schmitt clock gate** | Yes | Yes | Recommended prototype. Removes the long-low protocol and hidden START/STOP problem. |
+| 2 | Existing RC enumeration with corrected electrical design | Yes | Yes | Viable experimental fallback after qualification of the hidden-sensor behavior and reset circuitry. |
+| 3 | A1/B1/D1 on two independent buses per arm | No | Yes | Electrically simplest option if the identical-board and continuous-chain requirements can be relaxed. |
+| 4 | Hardware-address sensor or address translator | Conditional | Yes | Requires joint-specific addressing or another enumeration mechanism. |
+| 5 | CH32V003/PY32 with contract programming | Yes | No | Potentially practical if outsourced programming becomes acceptable. |
+| 6 | Direct INT-driven switch or downstream power switch | Yes | Yes | Reject. INT clears on addressing, and switching power introduces additional backfeed concerns. |
+
+### Recommended netlist sketch
+
+Retain the TMAG5273, the existing HCS74 for the prototype, both connectors and normal supply bypass capacitors.
+
+```text
+J1.1  3V3 ─────────────────────────────── J2.1
+J1.4  GND ─────────────────────────────── J2.4
+J1.3  SDA ────────── U1.6 ─────────────── J2.3
+
+J1.2  SCL_IN ─────── U1.1
+             └────── U3.3  A
+
+U1  TMAG5273A1
+  2,3 = GND
+  4   = 3V3
+  5   = INT_N ── 10k ── 3V3
+             └───────── U2.3 CLK
+
+U2  SN74HCS74
+  1  /CLR = active-low supply supervisor reset
+  2  D    = 3V3
+  3  CLK  = INT_N
+  4  /PRE = 3V3
+  5  Q    = OPEN
+  6  /Q   = NC
+  Unused half terminated as in r1
+
+U3  SN74LVC1G97
+  1  B   = GND
+  2      = GND
+  3  A   = SCL_IN
+  4  Y   ── 100R ─────────────────────── J2.2
+  5      = 3V3
+  6  C   = OPEN
+
+SCL_OUT = SCL_IN AND OPEN
+```
+
+The configurable gate's truth table is documented in [SN74LVC1G97 Table 7-1, p. 10](https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf#page=10).
+
+**Enumeration sequence**
+
+1. Power up with latch reset active and INT externally pulled high.
+2. Verify and readdress the first visible `0x35` sensor.
+3. Configure standby XY measurement and a pulsed conversion-complete interrupt through INT. `INT_CONFIG_1 = 0xA4` is the corresponding initial candidate.
+4. Issue a single conversion trigger, finish the transaction, and keep the bus idle.
+5. INT pulses low for approximately 10 µs. Its rising edge clocks the permanent `OPEN` state into U2.
+6. Verify that the next sensor appears at `0x35`. Disable unnecessary interrupt generation on the assigned sensor.
+7. Repeat, require exactly six assigned sensors, then start acquisition.
+
+Use a conversion duration comfortably longer than the remaining trigger transaction. The controller should also enforce a timeout and restart the switched arm on failure.
+
+This removes R1/C4 and replaces R2/C5 with deterministic reset circuitry. A smaller single flip-flop can be investigated after validating the concept, provided its clock input tolerates the INT pull-up's rise time.
+
+**This is a proposed circuit requiring bench validation.** In particular, confirm interrupt startup behavior, first conversion timing, and the absence of downstream SCL drive contention.
+
+### Factory-address alternatives
+
+TI's Table 6-2 gives the following factory addresses.
+
+| Variant | x1 range | x2 range |
+|---|---:|---:|
+| A | `0x35` | `0x35` |
+| B | `0x22` | `0x22` |
+| C | `0x78` | `0x78` |
+| D | `0x44` | `0x44` |
+
+The x2 variants provide different magnetic ranges without adding addresses. `0x78` also occupies a reserved 10-bit addressing prefix under [NXP Table 4, p. 16](https://www.nxp.com/docs/en/user-guide/UM10204.pdf#page=16).
+
+If simplifying the requirements becomes acceptable, use two independent three-joint chains per arm, each populated A1/B1/D1. That eliminates all joint enumeration logic and substantially reduces bus capacitance.
+
+### Address translators and MCUs
+
+The [LTC4316](https://www.analog.com/media/en/technical-documentation/product-selector-card/4316.pdf) performs XOR address translation. Cascading identical XOR settings alternates between two address mappings because applying the same XOR twice cancels it. Unique resistor selections or separate branches are required.
+
+The [AS5048B](https://www.mouser.com/datasheet/3/70/2/infineon_as5048a_as5048b_datasheet_en.pdf#page=28) provides two hardware address bits, insufficient for six identical unprogrammed joints. I did not establish a suitable six-address hardware-strapped angle sensor that also satisfies automatic physical-order assignment.
+
+**JLC programming is available.** Its [official programming service](https://jlcpcb.com/help/article/pcba-programming-service) specifies:
+
+- Standard PCBA orders only.
+- Approximately **$8 engineering plus $8/hour operator labor**.
+- Post-assembly programming through an interface designed into the PCB.
+- Individual review of the requested MCU, firmware and programming procedure.
+
+Specific CH32V003 or PY32 support requires a quote. An illustrative one-hour programming job would add $16 per lot, or $1.14 per board at fourteen boards, before fixture and other assembly charges.
+
+I found no verified method for loading blank CH32V003/PY32 devices sequentially over this four-wire chain without additional bootstrap circuitry. Outsourcing the work still entails programming every board.
+
+---
+
+## 4. Parts and assembly
+
+All four exact requested parts have LCSC identifiers and JLC assembly-library entries.
+
+The following are indexed LCSC stock and USD price snapshots at small-lot quantities. Inventory is dynamic, and JLC's own assembly inventory and pricing can differ. I could not verify a live checkout quote.
+
+| Part | LCSC # | Stock snapshot | USD each | JLC |
+|---|---|---:|---:|---|
+| TI TMAG5273A1QDBVR | [C3716049](https://www.lcsc.com/product-detail/C3716049.html) | [19,894](https://www.lcsc.com/category/1244.html?brand=100&s_z=n_3D-15) | $2.9170 @10 | [Extended](https://jlcpcb.com/partdetail/TexasInstruments-TMAG5273A1QDBVR/C3716049) |
+| TI SN74HCS74DR, SOIC-14 | [C2862638](https://www.lcsc.com/product-image/C2862638.html) | 1,665 | $0.3819 @5 | [Extended](https://jlcpcb.com/partdetail/TexasInstruments-SN74HCS74DR/C2862638) |
+| TI SN74LVC1G32DBVR | [C10096](https://www.lcsc.com/product-detail/C10096.html) | [128,260](https://www.lcsc.com/category/975.html?lcsc_vid=EVlZVV1eFgdfAlECTwINXgJWRFZbVgdXQFlaU1FUFgQxVlNeQFlfXlRQR1laUDtW) | $0.0636 @10 | [Extended](https://jlcpcb.com/partdetail/TexasInstruments-SN74LVC1G32DBVR/C10096) |
+| JST BM04B-GHS-TBT(LF)(SN) | [C161692](https://www.lcsc.com/product-image/C161692.html?whichImg=sch) | 49,170 | $0.3036 @5 | [Extended SMT](https://jlcpcb.com/partdetail/JST-BM04B_GHS_TBT_LF_SN/C161692) |
+
+The sensor price is especially variable. An older [LCSC listing](https://www.lcsc.com/de/product-detail/C3716049.html) shows $1.6782 at ten, and a JLC snapshot showed $1.6630. I would budget using the higher figure until quoting the actual assembly order.
+
+At the displayed prices, r1's components cost approximately **$4.01 per board**, including two connectors and the estimated passives, before PCB fabrication, assembly and attrition.
+
+### Can JLC assemble the rear headers?
+
+**Yes.** C161692 is specifically listed as vertical SMT, with Economic and Standard placement support.
+
+However, the complete r1 board requires double-sided placement.
+
+| Assembly approach | Published setup + stencil | Recommendation |
+|---|---:|---|
+| Economic, front only | $9.71 | Hand-solder both GH headers for the prototype |
+| Standard, single side | $33.77 | Less attractive for this particular board |
+| Standard, double side | $67.54 | Factory placement of everything |
+
+Sources: [JLC assembly pricing](https://jlcpcb.com/help/article/pcb-assembly-price) and [assembly capabilities](https://jlcpcb.com/capabilities/pcb-assembly-capabilities).
+
+Standard assembly also has a 70 × 70 mm minimum working dimension, so the 31 × 23 mm boards need suitable panelization or rails. Additional handling, feeders and fixture charges apply.
+
+For fourteen boards, the published setup-and-stencil difference alone is approximately $4.13 per board. The GH headers have accessible solder tails and mechanical tabs. Hand assembly is economically reasonable at this quantity, provided the grounded anchors receive adequate heat and every connection is inspected.
+
+---
+
+## 5. Pre-made cables
+
+The correct mating housing is **GHR-04V-S**, using four SSHL-002T-P0.2 contacts per end. The [JST GH catalogue, pp. 1–3](https://www.jst-mfg.com/product/pdf/eng/eGH.pdf) specifies 26–30 AWG wire and 0.76–1.00 mm insulation diameter for those contacts.
+
+I could verify commercial straight-through cables in three requested lengths. Amazon US and direct AliExpress product pages were inaccessible during this review. I found indexed AliExpress listings but could not establish their exact four-position option prices or wiring from the seller pages. I have separated those from the verified alternatives.
+
+### Cable listings
+
+| Listing | Length | Price per cable | Pin mapping |
+|---|---:|---:|---|
+| [Aerotate 04270004048406 — DigiKey](https://www.digikey.com/en/products/filter/specialized-cable-assemblies/467?s=N4IgjCBcoLQBxVAYygMwIYBsDOBTANCAPZQDaIArAOwCcAzCALoC%2BrQA) | 200 mm | $6.00 | **Confirmed 1:1** |
+| [Aerotate 04270004048407 — DigiKey](https://www.digikey.com/en/products/filter/specialized-cable-assemblies/467?s=N4IgjCBcoLQBxVAYygMwIYBsDOBTANCAPZQDaIArAOwCcAzCALoC%2BrQA) | 300 mm | $7.00 | **Confirmed 1:1** |
+| [Aerotate 04270004048408 — DigiKey](https://www.digikey.com/en/products/filter/specialized-cable-assemblies/467?s=N4IgjCBcoLQBxVAYygMwIYBsDOBTANCAPZQDaIArAOwCcAzCALoC%2BrQA) | 400 mm | $8.00 | **Confirmed 1:1** |
+| [3DXR GH4–GH4 soft silicone](https://www.3dxr.co.uk/products/3dxr-jst-gh-4pin-to-4pin-cable) | 400 mm | £1.95 | Pixhawk compatible, explicit mapping unconfirmed |
+| [CubePilot HX4-06296 — NW Blue](https://nwblue.com/products/can-cable) | 500 mm | From $3.00, exact variant unconfirmed | GH4 both ends, mapping unconfirmed |
+| [Beyond Robotix shielded CAN](https://www.beyondrobotix.com/products/shielded-can-cable) | 500 mm | From £3.60, exact variant unconfirmed | GH4 both ends, mapping unconfirmed |
+| [Aerotate 04270004048409 — DigiKey](https://www.digikey.com/en/products/filter/specialized-cable-assemblies/467?s=N4IgjCBcoLQBxVAYygMwIYBsDOBTANCAPZQDaIArAOwCcAzCALoC%2BrQA) | 600 mm | $9.00 | **Confirmed 1:1**, fallback for 500 mm |
+| [AliExpress 1005008300769381](https://www.aliexpress.com/item/1005008300769381.html) · [price archive](https://www.pricearchive.org/aliexpress.com/item/1005008300769381) | 200 mm | $0.115 indicative, ten-pack | Double-ended option, 4P mapping unconfirmed |
+| [AliExpress 1005009294680802](https://www.aliexpress.com/item/1005009294680802.html) · [price archive](https://www.pricearchive.org/aliexpress.com/item/1005009294680802) | 200/300 mm | Exact option unconfirmed | Both-end termination unconfirmed |
+| [AliExpress 1005012751738998](https://www.aliexpress.com/item/1005012751738998.html) · [price archive](https://fr.pricearchive.org/aliexpress.com/item/1005012751738998) | 500 mm | $0.40 indicative, ten-pack | 28 AWG double-ended, mapping unconfirmed |
+
+Aerotate explicitly specifies straight-through wiring in its [manufacturer cable datasheet](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8901/DroneCAN%20%20I2C%20Distribution%20Cable%20Datenblatt.pdf) and [product description](https://aerotate.com/products/dronecan-i2c-cable-jst-gh-4pin).
+
+### Recommended trial purchase for two arms
+
+| Length | Quantity | Intended hop |
+|---|---:|---|
+| 200 mm | 2 | J5–J6 |
+| 300 mm | 6 | Hub–J1, J1–J2, J4–J5 |
+| 400 mm | 2 | J2–J3 |
+| 500 mm | 2 | J3–J4 |
+
+The four-wire mapping must be `1→1, 2→2, 3→3, 4→4`. Verify all four conductors and absence of shorts before applying power. A reversed assembly puts 3.3 V on ground.
+
+If an exact verified 500 mm cable remains unavailable, the documented 600 mm option brings the installed six-board harness to 2.1 m. The resulting estimated SDA capacitance is 304 pF, reinforcing the need for the electrical fix above. Confirm that the extra slack clears the moving joints.
+
+**Release recommendation:** Prototype the interrupt-latched design, validate one complete six-node harness through repeated cold starts and injected resets, and measure angle noise and bus waveforms before committing to the full fourteen-board batch.
+
+**Verdict: NOT ORDER-READY**
+tokens used
+156,720
+# Independent review — GELLO joint_chain r1
+
+**I would hold fabrication.** The sensor choice and volatile addressing are sound, and I found no IC pin-numbering errors. However, two electrical specifications are violated by the proposed design, and the enumeration scheme depends on undocumented sensor behavior.
+
+My recommendation is to keep the TMAG5273A1, use its interrupt to set a hardware latch, and fix the SDA electrical budget at the hub. This preserves four wires, identical boards, automatic physical-order enumeration, and zero firmware on the joints.
+
+I inspected all the requested files and renders, ran the read-only budget calculations, and compared the eleven archived fabrication files against their exported originals. I made no file changes.
+
+## 1. Findings, in severity order
+
+### 1. Blocker — The SDA pull-up cannot meet both electrical requirements
+
+**Evidence:** `DESIGN.md:90`, `hub_changes.md:16–17`, `budgets.py:43–50`.
+
+The [TMAG5273 datasheet, revision C, pp. 5–6 and 10](https://www.ti.com/lit/ds/symlink/tmag5273.pdf#page=5) specifies:
+
+- Recommended maximum SDA/INT output current of **2 mA**.
+- Guaranteed low output voltage of 0.4 V at 2 mA.
+- Maximum Fast-mode rise time of 300 ns.
+
+The proposed 1 kΩ resistor demands 2.9 mA at 0.4 V. The 10 mA absolute maximum is irrelevant to guaranteed normal operation.
+
+Using [TI's pull-up calculation, p. 3](https://www.ti.com/lit/an/slva689a/slva689a.pdf#page=3), I independently calculated the following.
+
+| Parameter | Six installed boards | Seven-board test chain |
+|---|---:|---:|
+| Estimated SDA capacitance | 295 pF | 319 pF |
+| Minimum resistance using 2 mA at 0.4 V | 1,450 Ω | 1,450 Ω |
+| Maximum resistance for 300 ns rise | 1,200 Ω | 1,110 Ω |
+| Rise time with 1,450 Ω | 362 ns | 392 ns |
+
+**There is no valid passive pull-up value under the design's own capacitance assumptions.** Supply tolerance makes the margin worse.
+
+**Fix:** Start with a 2.2 kΩ pull-up and an [LTC4311 rise-time accelerator](https://www.analog.com/media/en/technical-documentation/data-sheets/4311fa.pdf#page=3) on each hub bus, powered from the corresponding switched rail. It provides transient pull-up assistance without continuously demanding that current from the sensor. Verify rise and fall times, ACK voltage, overshoot and timing on the complete harness. Alternatively, demonstrate sufficiently low measured bus capacitance to eliminate the accelerator.
+
+Simply lowering the clock frequency does not establish compliance with the sensor's specified edge timing.
+
+### 2. Blocker — The first SN74LVC1G32 receives an excessively slow clock edge
+
+**Evidence:** `make_pcb.py:68–69,89–90`, `DESIGN.md:91`.
+
+The [SN74LVC1G32 datasheet §5.3, p. 6](https://www.ti.com/lit/ds/symlink/sn74lvc1g32.pdf#page=6) limits input transition time to **10 ns/V** at 3.3 V.
+
+The proposed first-hop 1.5 kΩ pull-up and 70 pF load produce an estimated 89 ns rise between 30% and 70% of VCC. That averages approximately **67 ns/V**, over six times the recommended limit.
+
+The Schmitt-trigger clock input on U2 does not protect the separate U3 input.
+
+**Fix:** Replace U3 with a genuine Schmitt-input gate. The [SN74LVC1G97, pp. 9–11](https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf#page=9) supports both AND and OR configurations. It requires a six-pin footprint change. Retain a source-series damping resistor and determine its value experimentally.
+
+### 3. Blocker — Holding downstream SCL high creates invalid I²C messages
+
+**Evidence:** `DESIGN.md:24–26`, `make_pcb.py:60–73`.
+
+The reasoning that hidden devices receive no data clocks is correct. The assumption that they harmlessly ignore everything else is **UNCONFIRMED**.
+
+Every SDA transition with SCL high represents a START or STOP. The [NXP I²C specification §3.1.4, p. 9, and §3.1.10, p. 14](https://www.nxp.com/docs/en/user-guide/UM10204.pdf#page=9) explicitly identifies a START immediately followed by STOP as an illegal empty message.
+
+Consequently, the hidden sensors experience many malformed transactions during enumeration. I found no TI guarantee covering this usage.
+
+There is another concern. TMAG5273 SCL is an I/O pin, and the sensor can actively pull it low for selected interrupt modes. A downstream push-pull clock driver cannot accommodate that. I also found no explicit guarantee ruling out all clock stretching.
+
+**Fix:** With the interrupt-latched architecture described below, hold downstream SCL **low** while blocked. SDA can then toggle without generating START or STOP conditions. Release the clock only while SDA is high and the controller is idle.
+
+Do not simply change the existing OR to AND. That would allow the RC-driven advance to ripple through downstream stages.
+
+### 4. Blocker — The RC enumeration scheme lacks deterministic reset and fault recovery
+
+**Evidence:** `DESIGN.md:75–82`, `budgets.py:33–41`, `hub_changes.md:24–26`.
+
+The nominal timing arithmetic checks out. I reproduced the minimum 0.7936 VCC pre-step voltage and maximum 0.00213 VCC after the long low pulse.
+
+The [SN74HCS74 datasheet, pp. 4–5](https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf#page=4) confirms Schmitt inputs. There is substantial separation between the intended short and long pulses.
+
+The remaining problems concern system state.
+
+| Failure | Consequence | Required mitigation |
+|---|---|---|
+| Slow or interrupted power ramp | Incorrect initial latch state | Defined power-on reset and rail qualification |
+| Missed advance pulse | Next sensor remains inaccessible | Require factory ACK before continuing |
+| Partial pulse or firmware stall | Unintended advance while addressing | Abort and cold-restart entire arm |
+| Prematurely open stage | Multiple sensors accept the same address | Exact-count checks, address readback and physical motion validation |
+| Hub watchdog reset | Sensors and latches retain partial enumeration | Hardware switch-off on reset, discharge, full restart |
+| EMI or contact bounce | False clocks, corrupted reads or sustained low | Schmitt inputs, damping, integrity checks and fault injection |
+
+Short EMI spikes are unlikely to cross the 1 ms filter on their own. They can still corrupt I²C traffic.
+
+The [ESP32-C3 datasheet, Table 2-2](https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf#page=18) documents approximately 5 ns startup glitches on MTCK and MTDO, corresponding to GPIO6 and GPIO7. These are far too short to intentionally advance the RC latch, but the switched-arm power sequencing remains important.
+
+**Fix:** Keep the proposed hardware enable pull-downs, active discharge and independent switched supplies. Use a proper voltage supervisor to clear the latch. Require a complete restart after any enumeration anomaly. Test interrupted power ramps, brownouts and resets at every enumeration stage.
+
+Also review C4/C5 discharge. Both capacitors connect directly to HCS74 inputs. Rapid rail discharge can dump their stored charge through the input protection diodes. The HCS74 specifies ±20 mA maximum input clamp current. A supervisor removes the large reset capacitor from this problem.
+
+### 5. Should-fix — Direct INT gating will not remain enabled, but INT plus a latch is promising
+
+**Evidence:** [TMAG5273 §6.3.3, pp. 14–16, and Table 8-11, p. 46](https://www.ti.com/lit/ds/symlink/tmag5273.pdf#page=46).
+
+The important register is `INT_CONFIG_1`, address `0x08`.
+
+| Field | Function |
+|---|---|
+| Bit 7 `RSLT_INT` | Interrupt on completed conversion |
+| Bit 6 `THRSLD_INT` | Interrupt on threshold crossing |
+| Bit 5 `INT_STATE` | Latched or 10 µs pulsed |
+| Bits 4–2 `INT_MODE` | Route interrupt to INT or SCL |
+
+Reset configuration is `0x00`, with interrupts disabled. Use an external pull-up on INT. The datasheet specifies disabled-output leakage, although glitch-free behavior throughout power-up remains unconfirmed.
+
+**The decisive detail is that a latched INT clears when the controller addresses that sensor.** Normal polling would therefore disconnect the downstream chain.
+
+A P-FET, analog switch or enabled buffer driven directly by INT would be unreliable. Conversion-complete interrupts would repeatedly reconnect it, possibly during another transaction.
+
+**Fix:** Capture one conversion-complete interrupt in a local flip-flop. The flip-flop retains the enabled state regardless of subsequent sensor reads. See the proposed netlist below.
+
+### 6. Should-fix — The proposed two-byte loop cannot verify sample freshness
+
+**Evidence:** `DESIGN.md:84–93`.
+
+The angle registers are correct, but the proposed two-byte read omits the conversion status and magnetic magnitude.
+
+The [TMAG5273 Table 6-1, p. 14](https://www.ti.com/lit/ds/symlink/tmag5273.pdf#page=14) describes suppression of result updates while communicating with the addressed sensor. §7.3, p. 39 nevertheless advises synchronizing reads with conversion updates.
+
+More importantly, `SET_COUNT` is only three bits. At 4× averaging, the approximately 4.4 kHz conversion rate yields around nine conversions per 500 Hz frame. An unchanged counter can represent eight successful conversions.
+
+**Fix:** Read four consecutive bytes beginning at `0x18`.
+
+| Register | Data |
+|---|---|
+| `0x18` | Conversion count, POR, diagnostics, ready |
+| `0x19` | Angle MSB |
+| `0x1A` | Angle LSB |
+| `0x1B` | Magnitude |
+
+At 350 kHz, six parallel paired reads consume approximately **1,152 µs per 2 ms frame**, leaving 848 µs under the existing overhead model.
+
+I would start at 16× averaging, which gives approximately 1.2 kHz XY conversions, and evaluate 8× if latency or motion error warrants it.
+
+A particularly useful alternative is TI's documented **general-call conversion trigger**, §6.5.1.3.2, p. 20. Once all six sensors have unique addresses, stay in standby, trigger them together, wait for conversion completion, then read each result. This provides substantially better inter-joint timing alignment. Verify its aggregate frame budget and readback before selection.
+
+### 7. Should-fix — The package is centred, but the Hall element is offset
+
+**Evidence:** `make_pcb.py:63–64`, `DESIGN.md:63–69,92`, `../../cq/leader_arm.py:51–65,226`, `budgets.py:24–32`.
+
+The mechanical arithmetic is correct.
+
+\[
+30.50-1.50-1.60-1.10-23.70
+=\boxed{2.60\text{ mm}}
+\]
+
+The 30.50 mm boss face includes the 0.05 mm protrusion in the lid CAD. Without spacers, the nominal gap is 4.10 mm.
+
+The [TI sensor-location drawing, Figure 6-2, p. 13](https://www.ti.com/lit/ds/symlink/tmag5273.pdf#page=13) specifies the Hall location at 0.68 mm and 1.85 mm from package edges. Using the nominal 1.60 × 2.90 mm body dimensions, the sensing point is approximately **0.12 mm horizontally and 0.40 mm vertically off centre**. [TI confirms using average package dimensions](https://e2e.ti.com/support/sensors-group/sensors/f/sensors-forum/1309963/tmag5273-hall-element-location-unclear).
+
+The resulting nominal radial offset is approximately 0.42 mm. That is significant relative to a 3 mm magnet radius.
+
+TI also shows a 0.73 mm vertical Hall-location dimension. I could not independently confirm its reference plane clearly enough to approve an exact die-gap calculation. Using 0.73 mm below the top surface provisionally gives a 3.33 mm magnetic gap.
+
+The repository's field model reproduces as follows.
+
+| Magnet face to sensing point | Estimated field |
+|---:|---:|
+| 2.00 mm | 83.2 mT |
+| 2.08 mm | 80.0 mT |
+| 2.60 mm | 62.1 mT |
+| 3.20 mm | 46.6 mT |
+| 3.33 mm | 43.9 mT |
+| 4.10 mm | 31.0 mT |
+
+**Clipping is unlikely at the nominal spacer stack**, but the 2.0 mm lower bound in the design is too aggressive if interpreted as sensing distance. Magnet strength, temperature, shaft runout and sensitivity variation reduce margin.
+
+TI specifies up to ±20% sensitivity error at room temperature and typical XY angular error of ±0.5° at 32× averaging. The required 0.088° RMS precision therefore needs experimental qualification independently of output resolution.
+
+**Fix:** Offset U1 to centre the Hall element, confirm the vertical datum, and test the real magnet with several spacer thicknesses. Target roughly 40–55 mT at the sensing element and measure peak raw XY values throughout rotation. Include shaft hardware and bearing steel in the test.
+
+### 8. Should-fix — Manufacturing data still needs assembly validation
+
+**Evidence:** `BOM_r1.csv:2–5`, `CPL_r1.csv:2–3,14–16`, `verify.py:100–115`.
+
+All four previously missing LCSC matches exist. The placement rotations remain provisional.
+
+The placement generator adds 180° to U1/U3 and 270° to U2. These are assembly-library conventions that the PCB's DRC cannot validate.
+
+**Fix:** Populate the exact component codes and inspect the JLC placement preview against actual pin-one positions, especially the bottom-side connectors. Check the connector body centre against the footprint origin.
+
+For this prototype quantity, I would request both a double-sided quote and a one-sided quote with hand-installed headers.
+
+### 9. Nit — No pin-map or obvious layout error found
+
+I checked the actual saved PCB pads alongside the generator and all three renders.
+
+| Device | Verified mapping | Result |
+|---|---|---|
+| U1 TMAG5273 | 1 SCL, 2 GND, 3 TEST/GND, 4 VCC, 5 INT, 6 SDA | Correct |
+| U2 HCS74 | 1 CLR, 2 D, 3 CLK, 4 PRE, 5 Q, 6 inverted Q, 7 GND, 14 VCC | Correct |
+| U2 unused half | Control inputs high, D and CLK low, outputs unconnected | Correct |
+| U3 LVC1G32 | 1 A, 2 B, 3 GND, 4 Y, 5 VCC | Correct |
+| J1/J2 GH4 | 1 3V3, 2 clock, 3 SDA, 4 GND | Correct |
+
+References: [TMAG5273 p. 4](https://www.ti.com/lit/ds/symlink/tmag5273.pdf#page=4), [HCS74 p. 3](https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf#page=3), [LVC1G32 p. 3](https://www.ti.com/lit/ds/symlink/sn74lvc1g32.pdf#page=3), [JST GH drawing pp. 2–3](https://www.jst-mfg.com/product/pdf/eng/eGH.pdf#page=2).
+
+The GH footprint matches the manufacturer's mounting-side drawing after rotation. Signal lands, anchor dimensions, pitch and rear-view numbering agree.
+
+The supplied DRC reports zero violations and zero unconnected pads. All eleven archived fabrication files match the exported files. `verify.py` is useful for consistency, although its duplicated pin table cannot independently establish datasheet correctness.
+
+I would add pin-one silkscreen marks immediately beside both headers and expose test pads for SCL_IN, SCL_OUT, SDA, INT and the latch output.
+
+---
+
+## 2. TMAG5273 datasheet verification
+
+All section numbers below refer to [TI SLYS045C, revised April 2026](https://www.ti.com/lit/ds/symlink/tmag5273.pdf).
+
+| Design assumption | Verdict | Evidence |
+|---|---|---|
+| A1 default 7-bit address `0x35` | **Confirmed** | §6.3.4, Table 6-2, p. 16 |
+| Volatile address assignment | **Confirmed** | §8.1.13, Table 8-15, p. 47 |
+| Address update at register `0x0C`, new address in bits 7–1, enable bit 0 | **Confirmed** | Table 8-15, p. 47 |
+| Reverts to factory address after power cycle | **Confirmed** | pp. 37, 47 |
+| Hidden device harmlessly ignores SDA changes with SCL high | **UNCONFIRMED** | §6.5.1, p. 20 provides no such guarantee |
+| Never stretches SCL | **UNCONFIRMED** | SCL is bidirectional, with selectable interrupt functionality |
+| Angle registers `0x19/0x1A` | **Confirmed** | §§8.1.26–27, p. 50 |
+| 1/16° resolution, 5,760 increments per revolution | **Confirmed** | Equation 14, p. 26 |
+| XY conversion at 4× averaging | **4.4 kSPS** | Table 6-4, p. 17 |
+| XY conversion at 8× / 16× / 32× | **2.4 / 1.2 / 0.6 kSPS** | Table 6-4, p. 17 |
+| Active current | **2.3 mA typical, 3.0 mA typical in low-noise mode** | Electrical characteristics, p. 6 |
+| TEST pin grounded | **Confirmed** | Table 4-1, p. 4, §7.4, p. 40 |
+| ±80 mT XY measurement range | **Confirmed, requires configuration** | `X_Y_RANGE=1`, p. 44 |
+| Latched INT remains low during subsequent reads | **False** | Table 8-11, p. 46 |
+
+The existing 5 mA sensor allowance is a reasonable preliminary budget. TI's quoted typical currents do not establish its worst-case maximum.
+
+An example address write for the first joint is:
+
+```text
+START
+0x6A       A1 factory address, write
+0x0C       I2C_ADDRESS register
+0x81       (0x40 << 1) | 1
+STOP
+```
+
+Then read back `0x0C` at `0x40`, confirm the device version and manufacturer ID, and require a NACK at `0x35` before enabling the next stage.
+
+Use `0x40–0x45` for the six installed sensors. Reserve `0x46` for the optional seventh-board bench test.
+
+---
+
+## 3. Ranked architecture alternatives
+
+Ranking prioritizes the original three requirements.
+
+| Rank | Architecture | Identical assemblies | No joint flashing | Assessment |
+|---:|---|:---:|:---:|---|
+| **1** | **TMAG5273 INT → hardware latch → Schmitt clock gate** | Yes | Yes | Recommended prototype. Removes the long-low protocol and hidden START/STOP problem. |
+| 2 | Existing RC enumeration with corrected electrical design | Yes | Yes | Viable experimental fallback after qualification of the hidden-sensor behavior and reset circuitry. |
+| 3 | A1/B1/D1 on two independent buses per arm | No | Yes | Electrically simplest option if the identical-board and continuous-chain requirements can be relaxed. |
+| 4 | Hardware-address sensor or address translator | Conditional | Yes | Requires joint-specific addressing or another enumeration mechanism. |
+| 5 | CH32V003/PY32 with contract programming | Yes | No | Potentially practical if outsourced programming becomes acceptable. |
+| 6 | Direct INT-driven switch or downstream power switch | Yes | Yes | Reject. INT clears on addressing, and switching power introduces additional backfeed concerns. |
+
+### Recommended netlist sketch
+
+Retain the TMAG5273, the existing HCS74 for the prototype, both connectors and normal supply bypass capacitors.
+
+```text
+J1.1  3V3 ─────────────────────────────── J2.1
+J1.4  GND ─────────────────────────────── J2.4
+J1.3  SDA ────────── U1.6 ─────────────── J2.3
+
+J1.2  SCL_IN ─────── U1.1
+             └────── U3.3  A
+
+U1  TMAG5273A1
+  2,3 = GND
+  4   = 3V3
+  5   = INT_N ── 10k ── 3V3
+             └───────── U2.3 CLK
+
+U2  SN74HCS74
+  1  /CLR = active-low supply supervisor reset
+  2  D    = 3V3
+  3  CLK  = INT_N
+  4  /PRE = 3V3
+  5  Q    = OPEN
+  6  /Q   = NC
+  Unused half terminated as in r1
+
+U3  SN74LVC1G97
+  1  B   = GND
+  2      = GND
+  3  A   = SCL_IN
+  4  Y   ── 100R ─────────────────────── J2.2
+  5      = 3V3
+  6  C   = OPEN
+
+SCL_OUT = SCL_IN AND OPEN
+```
+
+The configurable gate's truth table is documented in [SN74LVC1G97 Table 7-1, p. 10](https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf#page=10).
+
+**Enumeration sequence**
+
+1. Power up with latch reset active and INT externally pulled high.
+2. Verify and readdress the first visible `0x35` sensor.
+3. Configure standby XY measurement and a pulsed conversion-complete interrupt through INT. `INT_CONFIG_1 = 0xA4` is the corresponding initial candidate.
+4. Issue a single conversion trigger, finish the transaction, and keep the bus idle.
+5. INT pulses low for approximately 10 µs. Its rising edge clocks the permanent `OPEN` state into U2.
+6. Verify that the next sensor appears at `0x35`. Disable unnecessary interrupt generation on the assigned sensor.
+7. Repeat, require exactly six assigned sensors, then start acquisition.
+
+Use a conversion duration comfortably longer than the remaining trigger transaction. The controller should also enforce a timeout and restart the switched arm on failure.
+
+This removes R1/C4 and replaces R2/C5 with deterministic reset circuitry. A smaller single flip-flop can be investigated after validating the concept, provided its clock input tolerates the INT pull-up's rise time.
+
+**This is a proposed circuit requiring bench validation.** In particular, confirm interrupt startup behavior, first conversion timing, and the absence of downstream SCL drive contention.
+
+### Factory-address alternatives
+
+TI's Table 6-2 gives the following factory addresses.
+
+| Variant | x1 range | x2 range |
+|---|---:|---:|
+| A | `0x35` | `0x35` |
+| B | `0x22` | `0x22` |
+| C | `0x78` | `0x78` |
+| D | `0x44` | `0x44` |
+
+The x2 variants provide different magnetic ranges without adding addresses. `0x78` also occupies a reserved 10-bit addressing prefix under [NXP Table 4, p. 16](https://www.nxp.com/docs/en/user-guide/UM10204.pdf#page=16).
+
+If simplifying the requirements becomes acceptable, use two independent three-joint chains per arm, each populated A1/B1/D1. That eliminates all joint enumeration logic and substantially reduces bus capacitance.
+
+### Address translators and MCUs
+
+The [LTC4316](https://www.analog.com/media/en/technical-documentation/product-selector-card/4316.pdf) performs XOR address translation. Cascading identical XOR settings alternates between two address mappings because applying the same XOR twice cancels it. Unique resistor selections or separate branches are required.
+
+The [AS5048B](https://www.mouser.com/datasheet/3/70/2/infineon_as5048a_as5048b_datasheet_en.pdf#page=28) provides two hardware address bits, insufficient for six identical unprogrammed joints. I did not establish a suitable six-address hardware-strapped angle sensor that also satisfies automatic physical-order assignment.
+
+**JLC programming is available.** Its [official programming service](https://jlcpcb.com/help/article/pcba-programming-service) specifies:
+
+- Standard PCBA orders only.
+- Approximately **$8 engineering plus $8/hour operator labor**.
+- Post-assembly programming through an interface designed into the PCB.
+- Individual review of the requested MCU, firmware and programming procedure.
+
+Specific CH32V003 or PY32 support requires a quote. An illustrative one-hour programming job would add $16 per lot, or $1.14 per board at fourteen boards, before fixture and other assembly charges.
+
+I found no verified method for loading blank CH32V003/PY32 devices sequentially over this four-wire chain without additional bootstrap circuitry. Outsourcing the work still entails programming every board.
+
+---
+
+## 4. Parts and assembly
+
+All four exact requested parts have LCSC identifiers and JLC assembly-library entries.
+
+The following are indexed LCSC stock and USD price snapshots at small-lot quantities. Inventory is dynamic, and JLC's own assembly inventory and pricing can differ. I could not verify a live checkout quote.
+
+| Part | LCSC # | Stock snapshot | USD each | JLC |
+|---|---|---:|---:|---|
+| TI TMAG5273A1QDBVR | [C3716049](https://www.lcsc.com/product-detail/C3716049.html) | [19,894](https://www.lcsc.com/category/1244.html?brand=100&s_z=n_3D-15) | $2.9170 @10 | [Extended](https://jlcpcb.com/partdetail/TexasInstruments-TMAG5273A1QDBVR/C3716049) |
+| TI SN74HCS74DR, SOIC-14 | [C2862638](https://www.lcsc.com/product-image/C2862638.html) | 1,665 | $0.3819 @5 | [Extended](https://jlcpcb.com/partdetail/TexasInstruments-SN74HCS74DR/C2862638) |
+| TI SN74LVC1G32DBVR | [C10096](https://www.lcsc.com/product-detail/C10096.html) | [128,260](https://www.lcsc.com/category/975.html?lcsc_vid=EVlZVV1eFgdfAlECTwINXgJWRFZbVgdXQFlaU1FUFgQxVlNeQFlfXlRQR1laUDtW) | $0.0636 @10 | [Extended](https://jlcpcb.com/partdetail/TexasInstruments-SN74LVC1G32DBVR/C10096) |
+| JST BM04B-GHS-TBT(LF)(SN) | [C161692](https://www.lcsc.com/product-image/C161692.html?whichImg=sch) | 49,170 | $0.3036 @5 | [Extended SMT](https://jlcpcb.com/partdetail/JST-BM04B_GHS_TBT_LF_SN/C161692) |
+
+The sensor price is especially variable. An older [LCSC listing](https://www.lcsc.com/de/product-detail/C3716049.html) shows $1.6782 at ten, and a JLC snapshot showed $1.6630. I would budget using the higher figure until quoting the actual assembly order.
+
+At the displayed prices, r1's components cost approximately **$4.01 per board**, including two connectors and the estimated passives, before PCB fabrication, assembly and attrition.
+
+### Can JLC assemble the rear headers?
+
+**Yes.** C161692 is specifically listed as vertical SMT, with Economic and Standard placement support.
+
+However, the complete r1 board requires double-sided placement.
+
+| Assembly approach | Published setup + stencil | Recommendation |
+|---|---:|---|
+| Economic, front only | $9.71 | Hand-solder both GH headers for the prototype |
+| Standard, single side | $33.77 | Less attractive for this particular board |
+| Standard, double side | $67.54 | Factory placement of everything |
+
+Sources: [JLC assembly pricing](https://jlcpcb.com/help/article/pcb-assembly-price) and [assembly capabilities](https://jlcpcb.com/capabilities/pcb-assembly-capabilities).
+
+Standard assembly also has a 70 × 70 mm minimum working dimension, so the 31 × 23 mm boards need suitable panelization or rails. Additional handling, feeders and fixture charges apply.
+
+For fourteen boards, the published setup-and-stencil difference alone is approximately $4.13 per board. The GH headers have accessible solder tails and mechanical tabs. Hand assembly is economically reasonable at this quantity, provided the grounded anchors receive adequate heat and every connection is inspected.
+
+---
+
+## 5. Pre-made cables
+
+The correct mating housing is **GHR-04V-S**, using four SSHL-002T-P0.2 contacts per end. The [JST GH catalogue, pp. 1–3](https://www.jst-mfg.com/product/pdf/eng/eGH.pdf) specifies 26–30 AWG wire and 0.76–1.00 mm insulation diameter for those contacts.
+
+I could verify commercial straight-through cables in three requested lengths. Amazon US and direct AliExpress product pages were inaccessible during this review. I found indexed AliExpress listings but could not establish their exact four-position option prices or wiring from the seller pages. I have separated those from the verified alternatives.
+
+### Cable listings
+
+| Listing | Length | Price per cable | Pin mapping |
+|---|---:|---:|---|
+| [Aerotate 04270004048406 — DigiKey](https://www.digikey.com/en/products/filter/specialized-cable-assemblies/467?s=N4IgjCBcoLQBxVAYygMwIYBsDOBTANCAPZQDaIArAOwCcAzCALoC%2BrQA) | 200 mm | $6.00 | **Confirmed 1:1** |
+| [Aerotate 04270004048407 — DigiKey](https://www.digikey.com/en/products/filter/specialized-cable-assemblies/467?s=N4IgjCBcoLQBxVAYygMwIYBsDOBTANCAPZQDaIArAOwCcAzCALoC%2BrQA) | 300 mm | $7.00 | **Confirmed 1:1** |
+| [Aerotate 04270004048408 — DigiKey](https://www.digikey.com/en/products/filter/specialized-cable-assemblies/467?s=N4IgjCBcoLQBxVAYygMwIYBsDOBTANCAPZQDaIArAOwCcAzCALoC%2BrQA) | 400 mm | $8.00 | **Confirmed 1:1** |
+| [3DXR GH4–GH4 soft silicone](https://www.3dxr.co.uk/products/3dxr-jst-gh-4pin-to-4pin-cable) | 400 mm | £1.95 | Pixhawk compatible, explicit mapping unconfirmed |
+| [CubePilot HX4-06296 — NW Blue](https://nwblue.com/products/can-cable) | 500 mm | From $3.00, exact variant unconfirmed | GH4 both ends, mapping unconfirmed |
+| [Beyond Robotix shielded CAN](https://www.beyondrobotix.com/products/shielded-can-cable) | 500 mm | From £3.60, exact variant unconfirmed | GH4 both ends, mapping unconfirmed |
+| [Aerotate 04270004048409 — DigiKey](https://www.digikey.com/en/products/filter/specialized-cable-assemblies/467?s=N4IgjCBcoLQBxVAYygMwIYBsDOBTANCAPZQDaIArAOwCcAzCALoC%2BrQA) | 600 mm | $9.00 | **Confirmed 1:1**, fallback for 500 mm |
+| [AliExpress 1005008300769381](https://www.aliexpress.com/item/1005008300769381.html) · [price archive](https://www.pricearchive.org/aliexpress.com/item/1005008300769381) | 200 mm | $0.115 indicative, ten-pack | Double-ended option, 4P mapping unconfirmed |
+| [AliExpress 1005009294680802](https://www.aliexpress.com/item/1005009294680802.html) · [price archive](https://www.pricearchive.org/aliexpress.com/item/1005009294680802) | 200/300 mm | Exact option unconfirmed | Both-end termination unconfirmed |
+| [AliExpress 1005012751738998](https://www.aliexpress.com/item/1005012751738998.html) · [price archive](https://fr.pricearchive.org/aliexpress.com/item/1005012751738998) | 500 mm | $0.40 indicative, ten-pack | 28 AWG double-ended, mapping unconfirmed |
+
+Aerotate explicitly specifies straight-through wiring in its [manufacturer cable datasheet](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8901/DroneCAN%20%20I2C%20Distribution%20Cable%20Datenblatt.pdf) and [product description](https://aerotate.com/products/dronecan-i2c-cable-jst-gh-4pin).
+
+### Recommended trial purchase for two arms
+
+| Length | Quantity | Intended hop |
+|---|---:|---|
+| 200 mm | 2 | J5–J6 |
+| 300 mm | 6 | Hub–J1, J1–J2, J4–J5 |
+| 400 mm | 2 | J2–J3 |
+| 500 mm | 2 | J3–J4 |
+
+The four-wire mapping must be `1→1, 2→2, 3→3, 4→4`. Verify all four conductors and absence of shorts before applying power. A reversed assembly puts 3.3 V on ground.
+
+If an exact verified 500 mm cable remains unavailable, the documented 600 mm option brings the installed six-board harness to 2.1 m. The resulting estimated SDA capacitance is 304 pF, reinforcing the need for the electrical fix above. Confirm that the extra slack clears the moving joints.
+
+**Release recommendation:** Prototype the interrupt-latched design, validate one complete six-node harness through repeated cold starts and injected resets, and measure angle noise and bus waveforms before committing to the full fourteen-board batch.
+
+**Verdict: NOT ORDER-READY**
+Error: Failed to write last message file "cad/gello/pcb/joint_chain/astra_review_r1.md"
+
+Caused by:
+    Not a directory (os error 20)

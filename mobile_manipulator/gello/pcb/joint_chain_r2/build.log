@@ -1,0 +1,298 @@
+./src/common/stdpbase.cpp(59): assert ""traits"" failed in Get(): create wxApp before calling this
+Ground return [(3.6, 0.0)]
+Ground return [(8.8, -3.0)]
+Ground return [(2.7, -2.7)]
+RESET_N vias []
+INT vias []
+DRIVE vias []
+SCL_OUT vias []
+SDA vias [(-2.3, 0.8), (0.6, -2.2)]
+SCL_IN vias [(-10.3, 2.4), (-2.2, -0.9), (2.9, -0.5)]
+OPEN vias [(7.5, -1.8), (3.0, -5.5)]
+3V3 vias [(3.0, 2.2), (8.4, 0.8), (12.2, 1.0), (-4.4, 3.9), (-6.2, 3.3)]
+Found 0 violations
+Found 0 unconnected items
+Saved DRC Report to drc.rpt
+Saved board
+Plotted to 'fab/joint_chain-F_Cu.gtl'.
+Plotted to 'fab/joint_chain-B_Cu.gbl'.
+Plotted to 'fab/joint_chain-F_Paste.gtp'.
+Plotted to 'fab/joint_chain-B_Paste.gbp'.
+Plotted to 'fab/joint_chain-F_Silkscreen.gto'.
+Plotted to 'fab/joint_chain-B_Silkscreen.gbo'.
+Plotted to 'fab/joint_chain-F_Mask.gts'.
+Plotted to 'fab/joint_chain-B_Mask.gbs'.
+Plotted to 'fab/joint_chain-Edge_Cuts.gm1'.
+Created file 'fab/joint_chain-PTH.drl'
+Created file 'fab/joint_chain-NPTH.drl'
+Done.
+Wrote position data to 'positions.csv'.
+STEP file 'joint_chain.step' created.
+
+Export time 1.231 s
+Loading…
+Build board outline
+
+Create layers
+Create tracks and vias
+Create zones
+Build Tech layers
+Build Tech layer 11
+Build Tech layer 9
+Build Tech layer 15
+Build Tech layer 13
+Build Tech layer 7
+Build Tech layer 5
+Build Tech layer 3
+Build Tech layer 1
+Build Tech layer 17
+Build Tech layer 19
+Build Tech layer 21
+Build Tech layer 23
+Build Tech layer 39
+Build Tech layer 41
+Build Tech layer 43
+Build Tech layer 45
+Build Tech layer 47
+Build Tech layer 49
+Build Tech layer 51
+Build Tech layer 53
+Build Tech layer 55
+Build Tech layer 57
+Build Tech layer 59
+Build Tech layer 61
+Build Tech layer 63
+Build Tech layer 65
+Build Tech layer 67
+Build Tech layer 69
+Build Tech layer 71
+Build Tech layer 73
+Build Tech layer 75
+Build Tech layer 77
+Build Tech layer 79
+Build Tech layer 81
+Build Tech layer 83
+Build Tech layer 85
+Build Tech layer 87
+Build Tech layer 89
+Build Tech layer 91
+Build Tech layer 93
+Build Tech layer 95
+Build Tech layer 97
+Build Tech layer 99
+Build Tech layer 101
+Build Tech layer 103
+Build Tech layer 105
+Build Tech layer 107
+Build Tech layer 109
+Build Tech layer 111
+Build Tech layer 113
+Build Tech layer 115
+Build Tech layer 117
+Build Tech layer 119
+Build Tech layer 121
+Build Tech layer 123
+Build Tech layer 125
+Build Tech layer 127
+Simplifying copper layer polygons
+Calculating plated copper
+Simplify holes contours
+Build BVH for holes and vias
+Load Raytracing: board
+Load Raytracing: layers
+Loading 3D models...
+Reload time 0.712 s
+Rendering: 34 %
+Rendering: 58 %
+Rendering: 100 %
+Rendering time 1.107 s
+Successfully created 3D render image
+Loading…
+Build board outline
+
+Create layers
+Create tracks and vias
+Create zones
+Build Tech layers
+Build Tech layer 11
+Build Tech layer 9
+Build Tech layer 15
+Build Tech layer 13
+Build Tech layer 7
+Build Tech layer 5
+Build Tech layer 3
+Build Tech layer 1
+Build Tech layer 17
+Build Tech layer 19
+Build Tech layer 21
+Build Tech layer 23
+Build Tech layer 39
+Build Tech layer 41
+Build Tech layer 43
+Build Tech layer 45
+Build Tech layer 47
+Build Tech layer 49
+Build Tech layer 51
+Build Tech layer 53
+Build Tech layer 55
+Build Tech layer 57
+Build Tech layer 59
+Build Tech layer 61
+Build Tech layer 63
+Build Tech layer 65
+Build Tech layer 67
+Build Tech layer 69
+Build Tech layer 71
+Build Tech layer 73
+Build Tech layer 75
+Build Tech layer 77
+Build Tech layer 79
+Build Tech layer 81
+Build Tech layer 83
+Build Tech layer 85
+Build Tech layer 87
+Build Tech layer 89
+Build Tech layer 91
+Build Tech layer 93
+Build Tech layer 95
+Build Tech layer 97
+Build Tech layer 99
+Build Tech layer 101
+Build Tech layer 103
+Build Tech layer 105
+Build Tech layer 107
+Build Tech layer 109
+Build Tech layer 111
+Build Tech layer 113
+Build Tech layer 115
+Build Tech layer 117
+Build Tech layer 119
+Build Tech layer 121
+Build Tech layer 123
+Build Tech layer 125
+Build Tech layer 127
+Simplifying copper layer polygons
+Calculating plated copper
+Simplify holes contours
+Build BVH for holes and vias
+Load Raytracing: board
+Load Raytracing: layers
+Loading 3D models...
+Reload time 0.789 s
+Rendering: 38 %
+Rendering: 62 %
+Rendering: 100 %
+Rendering time 1.050 s
+Successfully created 3D render image
+Loading…
+Build board outline
+
+Create layers
+Create tracks and vias
+Create zones
+Build Tech layers
+Build Tech layer 11
+Build Tech layer 9
+Build Tech layer 15
+Build Tech layer 13
+Build Tech layer 7
+Build Tech layer 5
+Build Tech layer 3
+Build Tech layer 1
+Build Tech layer 17
+Build Tech layer 19
+Build Tech layer 21
+Build Tech layer 23
+Build Tech layer 39
+Build Tech layer 41
+Build Tech layer 43
+Build Tech layer 45
+Build Tech layer 47
+Build Tech layer 49
+Build Tech layer 51
+Build Tech layer 53
+Build Tech layer 55
+Build Tech layer 57
+Build Tech layer 59
+Build Tech layer 61
+Build Tech layer 63
+Build Tech layer 65
+Build Tech layer 67
+Build Tech layer 69
+Build Tech layer 71
+Build Tech layer 73
+Build Tech layer 75
+Build Tech layer 77
+Build Tech layer 79
+Build Tech layer 81
+Build Tech layer 83
+Build Tech layer 85
+Build Tech layer 87
+Build Tech layer 89
+Build Tech layer 91
+Build Tech layer 93
+Build Tech layer 95
+Build Tech layer 97
+Build Tech layer 99
+Build Tech layer 101
+Build Tech layer 103
+Build Tech layer 105
+Build Tech layer 107
+Build Tech layer 109
+Build Tech layer 111
+Build Tech layer 113
+Build Tech layer 115
+Build Tech layer 117
+Build Tech layer 119
+Build Tech layer 121
+Build Tech layer 123
+Build Tech layer 125
+Build Tech layer 127
+Simplifying copper layer polygons
+Calculating plated copper
+Simplify holes contours
+Build BVH for holes and vias
+Load Raytracing: board
+Load Raytracing: layers
+Loading 3D models...
+Reload time 0.774 s
+Rendering: 45 %
+Rendering: 100 %
+Rendering time 0.767 s
+Successfully created 3D render image
+64 pads match including NC, both pairs of tabs and holes. Extra pin fault detected.
+F.Cu GND fill 473.1 / 713 mm²
+B.Cu GND fill 606.0 / 713 mm²
+31 x 23 outline, two 2.2 mm NPTH, 28 plated 0.6/0.3 vias
+joint_chain-F_Paste.gtp 55 flashes min ring gap 0.225 mm
+joint_chain-F_Mask.gts 64 flashes min ring gap 0.225 mm
+joint_chain-B_Paste.gbp 0 flashes 
+joint_chain-B_Mask.gbs 2 flashes min ring gap 3.100 mm
+Minimum copper clearance to M2 heads 0.394 mm
+All 13 components in BOM, positions and STEP
+C1 180 deg, exact C14663, 2 pads, max error 0.0750 mm, flipped 1.475 mm
+C2 180 deg, exact C14663, 2 pads, max error 0.0750 mm, flipped 1.475 mm
+C3 90 deg, exact C14663, 2 pads, max error 0.0750 mm, flipped 1.475 mm
+C6 180 deg, exact C15849, 2 pads, max error 0.0750 mm, flipped 1.475 mm
+C7 180 deg, exact C14663, 2 pads, max error 0.0750 mm, flipped 1.475 mm
+J1 270 deg, exact C160404, 6 pads, max error 0.0010 mm, flipped 6.810 mm
+J2 90 deg, exact C160404, 6 pads, max error 0.0010 mm, flipped 6.810 mm
+R3 0 deg, exact C22775, 2 pads, max error 0.0716 mm, flipped 1.578 mm
+R5 0 deg, exact C25804, 2 pads, max error 0.0716 mm, flipped 1.578 mm
+U1 180 deg, exact C3716049, 6 pads, max error 0.2125 mm, flipped 3.130 mm
+U2 0 deg, exact C2862638, 14 pads, max error 0.2942 mm, flipped 9.250 mm
+U3 180 deg, exact C128411, 6 pads, max error 0.2125 mm, flipped 3.130 mm
+U4 0 deg, exact C347370, 3 pads, max error 0.0625 mm, flipped 2.714 mm
+All 11 archived layers and drills match exports.
+[E] rev6j, no spacer, magnet to Hall 3.33 mm, 43.9 mT
+[E] DO NOT add 1.5 mm spacer: 1.83 mm, 90.4 mT exceeds ±80 mT
+6 nodes [E] 2000 mm, 54 mA, drop 96.00 mV, remote 3.004 V at 3.10 V, SDA 295 pF, passive rise 549.9 ns at 2k2, paired reads 1152 us, slack 848 us
+7 nodes [E] 2100 mm, 62 mA, drop 123.30 mV, remote 2.977 V at 3.10 V, SDA 319 pF, passive rise 594.6 ns at 2k2, paired reads 1344 us, slack 656 us
+15 boards [E] USD 4.4813 parts, 1.65 overhead, 0.75 fab + placement, 6.88 each
+100 boards [E] USD 4.4813 parts, 0.25 overhead, 0.37 fab + placement, 5.10 each
+STEP, 14 valid solids. Substrate bounds (-15.5, -11.5, 0.0, 15.5, 11.5, 1.51)
+Component seating plane 1.595
+Header (-15.5, -3.0, 1.595, -10.55, 3.0, 4.555)
+Header (10.55, -3.0, 1.595, 15.5, 3.0, 4.555)
+Minimum part box to screw head gap 3.250 mm
+Generic U1 model bounds (-1.28, -1.05, 1.595, 1.52, 1.85, 3.145)

@@ -1,0 +1,42 @@
+{
+ "cover_frame_J6": {
+  "n_solids": 1,
+  "valid": true,
+  "vol": 11922.245,
+  "onshape_vol": 11922.245,
+  "dvol_pct": -0.0,
+  "ok": true
+ },
+ "cover_lid_J6": {
+  "n_solids": 1,
+  "valid": true,
+  "vol": 3077.181,
+  "onshape_vol": 3077.181,
+  "dvol_pct": -0.0,
+  "ok": true
+ },
+ "link4_wrist": {
+  "n_solids": 1,
+  "valid": true,
+  "vol": 48084.704,
+  "onshape_vol": 48083.472,
+  "dvol_pct": 0.0026,
+  "ok": true
+ },
+ "link4_wrist_R": {
+  "n_solids": 1,
+  "valid": true,
+  "vol": 48084.705,
+  "onshape_vol": 48083.351,
+  "dvol_pct": 0.0028,
+  "ok": true
+ },
+ "cover_lid_J6_R": {
+  "n_solids": 1,
+  "valid": true,
+  "vol": 3077.181,
+  "onshape_vol": 3077.181,
+  "dvol_pct": -0.0,
+  "ok": true
+ }
+}
