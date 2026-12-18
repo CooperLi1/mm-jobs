@@ -1,0 +1,67 @@
+{
+ "concept": "rolling-U loop, J2 trough plane",
+ "y_band": [
+  -78.0,
+  -50.0
+ ],
+ "axis": {
+  "x": 0.0,
+  "z": 162.2,
+  "dir": "y"
+ },
+ "bend_R_centreline": 27.0,
+ "floor": 25.0,
+ "slack_mm": 162.0,
+ "full_circle_keepout_r": 72.0,
+ "hump": {
+  "r_outer": 128.0,
+  "sector_deg": [
+   95.0,
+   235.0
+  ],
+  "corners": {
+   "95": [
+    -11.2,
+    289.7
+   ],
+   "165": [
+    -123.6,
+    195.3
+   ],
+   "235": [
+    -73.4,
+    57.4
+   ]
+  }
+ },
+ "z_max": 289.7,
+ "x_min": -128.0,
+ "z_min": 57.4,
+ "rev": "2026-12-17 b: band narrowed to y -78..-50 (spring-post head at y -47.5 stays outside), fold limit V2-FOLDHUMP q3 >= -167 while q2 >= 120 | 2026-12-17 c: y -78..-55 for r >= 117 (spring-post head cover recess)",
+ "fold_rule": "q3 >= -167 while q2 >= 120 (A9: q3 >= -155 below q2 120); park q2 186 / q3 -167 / q4 85",
+ "swept_clearance_metal_to_keepout_mm": {
+  "forearm_B3c": 18.2,
+  "forearm_B3c_pose": "q2 170 / q3 -167",
+  "wrist_B4": 31.6,
+  "wrist_pose": "q2 168 / q3 -167 / q4 85",
+  "forearm_inner_wall_lateral": 4.0,
+  "forearm_inner_wall_note": "B3c inner face y -46 runs beside the band (4 mm in y) whenever the folded forearm overlaps the hump in side view; with the rule its side-view overlap is gone (>= 17.7 mm in the plane: sqrt(18.2^2 - 4^2))",
+  "spring_post_head": 2.5,
+  "spring_post_head_note": "head on the upper-arm body-side wall, r 126 about J2, y -47.5 (13 across, 6 tall): 2.5 mm beside the band, all shoulder angles",
+  "source": "diag/j2_foldlim_1217/sweep_r3.json (point clouds 1 mm, wrist sweep 2-3 mm; clouds from out_cloud_s16c)"
+ },
+ "local_narrowing": {
+  "r_min": 117.0,
+  "r_max": 128.0,
+  "sector_deg": [
+   95.0,
+   235.0
+  ],
+  "y_band": [
+   -78.0,
+   -55.0
+  ],
+  "why": "2026-12-17 covers r5c: the upper-arm cover recesses to y -52.05 around the spring-post head (r 119..132) as it sweeps the hump; loop parts (outer track r 125..128 + the U's outer turn) keep y <= -55 for r >= 117, giving 2.95 mm",
+  "loop_fit": "3 leads side by side (6.9 + 6.2 + 6.0 = 19.1) from the B1 cheek face y -76 to -55 = 21 wide: 1.9 mm total lateral play; inner part of the hump (r < 117) keeps -78..-50"
+ }
+}
