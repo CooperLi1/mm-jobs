@@ -1,0 +1,41 @@
+name: j1in-pics
+on:
+  workflow_dispatch:
+    inputs:
+      mmjobs_ref:
+        description: mm-jobs commit
+        default: HEAD
+jobs:
+  vis:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [J]
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - name: get job bundle
+        run: |
+          git clone -q https://github.com/CooperLi1/mm-jobs.git mmjobs
+          git -C mmjobs checkout -q ${{ inputs.mmjobs_ref }}
+          git -C mmjobs log -1 --oneline
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libgl1 libglu1-mesa libxrender1 libxcursor1 libxft2 libxinerama1 libxi6 libxkbcommon0 xvfb >/dev/null
+          python3 -m pip install -q "cadquery==2.8.0" numpy scipy pillow
+      - name: run part
+        run: PART=${{ matrix.part }} bash jobs/run_j1in.sh
+      - name: summary
+        if: always()
+        run: cat out/SUMMARY.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: j1in${{ matrix.part }}
+          path: out
+          retention-days: 7

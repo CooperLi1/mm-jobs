@@ -1,0 +1,79 @@
+{
+ "J1_-90_a20_90": {
+  "arm": [
+   "B2c",
+   "B2u",
+   "B3c",
+   "B3u",
+   "B4",
+   "B5",
+   "CAP4",
+   "CAP5",
+   "CV2_in",
+   "CV4_in",
+   "CV5_L",
+   "CV5_R",
+   "J3",
+   "J4",
+   "J5",
+   "J6",
+   "KP_J3A",
+   "KP_J3B",
+   "KP_J6B",
+   "KP_J6T",
+   "SH5",
+   "h_B5j5",
+   "h_CAP5s",
+   "h_J4sh",
+   "h_J5r",
+   "h_J6r",
+   "h_SS3",
+   "h_h_J3Bk",
+   "h_h_J6Bk",
+   "h_h_J6Tk"
+  ],
+  "body": [
+   "80-20_40-3915_M8_roll-in_T-nut_from_drawing_82_",
+   "80-20_40-3915_M8_roll-in_T-nut_from_drawing_83_",
+   "B0_R_B0_shoulder_hat_V2_5052-H32_.125_sheet_metal_parametric_1_",
+   "CS-R_front_shell_R_covers26_1_",
+   "Gusset_-Y_1_",
+   "KIT_mast_v4_5052_.125_channel_4_bends_1_",
+   "Seat_plate_-Y_1_",
+   "crossbar_80-20_40-4080-Lite_3_L_636_",
+   "lift#423",
+   "lift#425",
+   "lift#492",
+   "lift#493",
+   "lift#500",
+   "lift#501",
+   "lift#577",
+   "lift#578",
+   "lift#585",
+   "lift#586",
+   "lift#642",
+   "lift#643",
+   "lift#650",
+   "lift#651"
+  ]
+ },
+ "J1_-60_fold45": {
+  "arm": [
+   "B4",
+   "CV4_in",
+   "CV5_R",
+   "G0b",
+   "GRIP_REAL"
+  ],
+  "body": [
+   "CD_deck_lid_covers26_1_",
+   "CS-L_front_shell_L_covers26_1_",
+   "CS-R_front_shell_R_covers26_1_",
+   "TI_top_inner_1_"
+  ]
+ },
+ "J1_-50_a20_90": {
+  "arm": [],
+  "body": []
+ }
+}
