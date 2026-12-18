@@ -37,7 +37,7 @@ echo "SETUP 7 j1in $(md5sum $VJ/scripts/render_j1in.py $R/cloud_jobs/v2_arm_j1in
 cd $W
 s=$(date +%s)
 case $PART in
-  J) timeout 60m xvfb-run -a python3 -u $VJ/scripts/render_j1in.py $O/out_j1in $R/cloud_jobs/v2_arm_j1in_pics_1217/red_parts.json > $O/logs/render_j1in.log 2>&1; rc=$? ;;
+  J) timeout 60m xvfb-run -a python3 -u $W/render_j1in.py $O/out_j1in $R/cloud_jobs/v2_arm_j1in_pics_1217/red_parts.json > $O/logs/render_j1in.log 2>&1; rc=$? ;;
   P) timeout 100m xvfb-run -a python3 -u render_parts.py $VJ/inputs/metal $O/parts > $O/logs/render_parts.log 2>&1; rc=$? ;;
   A1|A2) SCENE_PART=${PART#A} timeout 100m xvfb-run -a python3 -u render_asm.py $O/asm > $O/logs/render_asm.log 2>&1; rc=$? ;;
   C1|C2) SCENE_PART=${PART#C} CHECK_MIN=100 timeout 115m python3 -u check_asm.py $O/check > $O/logs/check_asm.log 2>&1; rc=$? ;;
