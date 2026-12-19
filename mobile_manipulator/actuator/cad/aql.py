@@ -190,7 +190,7 @@ PLATE_Z = (-1.25, 3.05)
 PL_FLOOR = 1.2
 car = cyl(MAG_OUT["id"] - 0.1, CAR_Z0, MAG_Z[1])
 car = car.union(cyl(58.0, MAG_Z[1], CRB_Z[0]))
-car = car.union(tube(CRB["in_sh"], 72.0, OSH_Z[0] + 0.5, CRB_Z[0]))           # inner-race shoulder Ø84 (ID 72: clear of the encoder board)
+car = car.union(tube(CRB["in_sh"], 72.0, OSH_Z[0] + 1.0, CRB_Z[0]))           # inner-race shoulder Ø84 (ID 72: clear of the encoder board)
 car = car.union(tube(CRB["d"], 70.0, CRB_Z[0], CRB_Z[1] - 0.15))              # journal Ø80, 0.15 short: the flange clamps the inner race
 car = car.union(tube(70.0, 30.0, CRB_Z[0], 37.35))                             # front disc (rear side: open from the front)
 car = holes(car, posts, 6.05, CAR_Z0 - 0.1, CAR_Z0 + 1.5)
@@ -216,14 +216,13 @@ pl8 = csk(pl8, posts, PLATE_Z[0], 6.8, 3.4, +1)
 P["carrier_plate"] = (pl8, "aluminium 7075, hard anodised, integral posts", ALU)
 
 OF_Z = (CRB_Z[1], CRB_Z[1] + 7.0)                                              # 7 mm 7075 flange: clamps the inner race, carries the link
-of = tube(CRB["in_sh"], 30.0, *OF_Z)
+of = tube(CRB["in_sh"], 42.0, *OF_Z)                                          # Ø42 bore doubles as the link pilot
 of = of.union(tube(69.9, 60.0, 37.5, OF_Z[0]))                                 # spigot: centres in the Ø70 journal bore, carries the dowels
 OUT_LINK = ring_at(6, 24.0, 30 * DEG)
 of = holes(of, OUT_LINK, 3.41, OF_Z[0] - 0.1, OF_Z[1] + 0.1)                   # 6 x M4 link, tapped through 7
 of = holes(of, FLANGE_SCREWS, 3.4, 37.4, OF_Z[1] + 0.1)
 of = holes(of, FLANGE_SCREWS, 6.2, OF_Z[1] - 3.2, OF_Z[1] + 0.1)
 of = holes(of, DOWELS_OUT, 4.0, 37.4, OF_Z[1] + 0.1)
-of = of.cut(cyl(30.0, OF_Z[1] - 2.0, OF_Z[1] + 0.1))                           # Ø30 x 2 pilot (open bore)
 P["output_flange"] = (of, "aluminium 7075, hard anodised", FACE)
 for i, (x, y) in enumerate(DOWELS_OUT):
     P[f"dowel_out_{i}"] = (cyl(4.0, 33.95, OF_Z[1] + 3.5, x, y), "bought", STEEL)
