@@ -16,7 +16,7 @@ def items(tag, skip=()):
 shots = [("iso_front", "full", (1.0, -0.9, 0.6), ()), ("iso_rear", "full", (-1.0, -0.9, 0.6), ()),
          ("iso_rear_open", "full", (-1.0, -0.9, 0.6), ("rear_cap",)),
          ("section_side", "sec", (0, -1, 0), ()), ("section_iso", "sec", (0.6, -1.0, 0.5), ()),
-         ("gears_only", "full", (1.0, -0.7, 0.8), ("front_housing", "rear_housing", "rear_cap", "rotor_cup", "rotor_ring", "stator", "moteus", "drv_spacer", "crossed_roller", "output_flange", "carrier", "output_magnet", "output_encoder", "b684", "b6803", "rotor_magnet", "b3803", "snap_ring", "dowel", "phase_leads", "encoder_cable", "clamp_washer", "stator_hub", "ring_retainer", "bearing_retainer", "coupling", "rotor_nut", "thrust_button", "heat_spreader", "ring_key", "carrier_plate"))]
+         ("gears_only", "full", (1.0, -0.7, 0.8), ("front_housing", "stator_housing", "bearing_cover", "tie_screw", "rear_housing", "rear_cap", "rotor_cup", "rotor_ring", "stator", "moteus", "drv_spacer", "crossed_roller", "output_flange", "carrier", "output_magnet", "output_encoder", "b684", "b6803", "rotor_magnet", "b3803", "snap_ring", "dowel", "phase_leads", "encoder_cable", "clamp_washer", "stator_hub", "ring_retainer", "bearing_retainer", "coupling", "rotor_nut", "thrust_button", "heat_spreader", "ring_key", "carrier_plate"))]
 for name, tag, d, skip in shots:
     p = viz.shot(items(tag, skip), os.path.join(R, f"{name}.png"), d, persp=(name != "section_side"), size=(1100, 900), ss=2, ground=False)
     print(p)
