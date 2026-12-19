@@ -1,31 +1,32 @@
-"""AQ2 rev C: machined-metal pancake actuator. CubeMars RO100 Lite frameless outrunner, one 9:1 planetary stage nested
+"""AQ2 rev G: machined-metal pancake actuator. CubeMars RO100 Lite frameless outrunner, one 9:1 planetary stage nested
 inside the stator (Mini Cheetah layout), RB6013 crossed-roller output, moteus-r5 on the back.   Run: python -I aq2.py out2
-Rev B = Codex review r1 applied; rev C = Codex review r2 (review/aq2_r2.md) + the DFM pass (NOTES.md), both verified.
+Revs B-G = Codex reviews r1-r6 (review/aq2_r*.md) + the DFM pass, each verified (NOTES.md). Threads, fits and blind
+depths are controlled by ../MACHINING_SCHEDULE.md and ../GDT.md, not by the simplified STEP cylinders.
 
 Layout (Z axis, output toward +Z):
-- STATIONARY: stator bonded on the aluminium hub, located by 2 x Ø1.9 dowels in its R1 notches. The steel ring insert
-  sits in the hub bore, driven by 3 x Ø2.5 hardened keys (drilled + reamed at the seam). It is clamped forward against
+- STATIONARY: stator bonded on the aluminium hub (fixtured, 0.05-0.10 radial bond gap; no dowels). The steel ring insert
+  sits in the hub bore, driven by 3 x Ø2.5 hardened keys (drilled + reamed at the seam, 0.2 below the ring face). It is clamped forward against
   the hub shoulder by a threaded M74x1 ring retainer (Ø66 bore, Ø70.6 contact nose). Hub flange -> RB6013 outer race -> front housing
   (8 x M3, 2 dowels, Ø104 register). Shell -> rear housing: 6 x M3, continuous Ø116 register. The rear housing rim
   is the arm-link mount (6 x M4) and the heat path.
 - ROTOR: aluminium cup on one 3803-2RS in the rear housing. The inner race is clamped by a 3 mm M16x0.75 nut, the
   outer race by an M28x0.75 ring. A hardened steel coupling insert (through-broached hex, 2 dowels) drives the
-  FLOATING sun, a crowned hex, 0.015 per flat. Sun axial float 0.2 between the insert face and a hardened thrust button.
+  FLOATING sun: 8.000 AF hex in 8.030 AF, 10-20 um crown per flat (drawing note). Sun axial float 0.2 between the insert face and a hardened thrust button.
 - OUTPUT: 3 planets (20.3 wide, 0.15 end float, ground washers) on HK0810 pairs on Ø8 pins. Pins are pressed in the
   carrier and captured by the blind holes of a 4140 rear plate (Ø54 x 4), which is clamped to the carrier through
   3 turned Ø8 steel spacer posts (M3). Carrier on the RB6013; 9 mm 7075 presser, Ø24 pilot, 2 x Ø5 dowels into the link.
-- ENCODERS: the r5's own Ø6 magnet in the cup hub end, 1.6 mm from the MA600 (B.Cu, facing the rotor). Output: ring
-  magnet on the carrier, read side-on by an MA600 board in a slot milled from the front, 0.4 mm off mid-plane.
-- WIRES: phase leads cross over the cup edge (recess), run back in a 12 x 3.5 shell groove at 180 deg, through
-  a rear-housing pocket into the cap. Leads need extending to 150-180 mm. Encoder cable the same way at 90 deg.
-- DRIVER COOLING: moteus FETs (F.Cu) under the bought r5 heat spreader -> 0.5 mm pad -> cap heat bridge -> cap.
+- ENCODERS: the r5's own Ø6 magnet in the cup hub end, 2.1 mm from the MA600 (B.Cu, facing the rotor). Output: ring
+  magnet on the carrier, read side-on by an MA600 board bonded on the R33.05 wall of a 16-wide front pocket.
+- WIRES: phase leads cross over the cup edge (recess), run back in a Ø20 axial scallop (R51) at 180 deg, through
+  the rear housing into the cap. Leads need extending to 150-180 mm. Encoder cable: two Ø8 crossover cuts in the hub, Ø12 scallop at 90 deg.
+- DRIVER COOLING: moteus FETs (F.Cu) under the bought r5 heat spreader -> 0.5 mm pad (0.40 gap) -> flat cap land -> cap.
 
 Assembly (insertion paths checked against throats):
 1. Ring insert into hub from the rear; ream + fit the 3 keys; ring retainer from the rear.
    The planets don't need it out of the way: its bore is Ø66 > Ø64.9.
-2. Stator + 2 dowels onto the hub (fixture, bond). Encoder board into its slot from the front.
+2. Stator onto the hub (fixture, bond). Encoder board into its slot from the front.
 3. Carrier + RB6013 + presser from the FRONT (throat Ø62 > carrier Ø58); front housing over it (8 x M3, 2 dowels).
-4. From the REAR (rotor not in yet): pins pressed into the carrier; washers, needles, planets; posts; rear plate (3 x M3).
+4. From the REAR (rotor not in yet): pins pressed into the carrier (matched set with the plate); washers, needles, planets; posts; rear plate (3 x M3).
 5. Rotor: 3803 into the rear housing (M28 ring); cup journal into it (M16 nut); insert + sun into the cup.
    The rotor module slides in from the back (sun into the planets); rear housing to shell (6 x M3).
 6. moteus on the 4 bosses, spreader, pad, cap (3 x M3x25 into the rear-housing bosses).
@@ -242,7 +243,7 @@ pl8 = holes(pl8, pins, PIN_D, PLATE_Z[0] + PL_FLOOR, PLATE_Z[1] + 0.1)          
 pl8 = holes(pl8, pins, 4.0, PLATE_Z[0] - 0.1, PLATE_Z[1])
 pl8 = holes(pl8, posts, 6.05, PLATE_Z[1] - 1.5, PLATE_Z[1] + 0.1)
 pl8 = holes(pl8, posts, 3.4, PLATE_Z[0] - 0.1, PLATE_Z[1] + 0.1)
-pl8 = csk(pl8, posts, PLATE_Z[0], 6.4, 3.4, +1)
+pl8 = csk(pl8, posts, PLATE_Z[0], 6.8, 3.4, +1)                                  # Ø6.8: ISO 10642 M3 head max 6.72
 P["carrier_plate"] = (pl8, "steel 4140 QT", STEEL)
 for i, (x, y) in enumerate(posts):
     po = cyl(POST_D, PLATE_Z[1], CAR_Z0, x, y).union(cyl(6.0, PLATE_Z[1] - 1.25, PLATE_Z[1], x, y)).union(cyl(6.0, CAR_Z0, CAR_Z0 + 1.25, x, y))   # pilots 1.25 in 1.5 pockets
@@ -280,7 +281,7 @@ P["b3803"] = (tube(B6803["D"], B6803["d"], *B3803_Z), "bought", STEEL)
 BR_Z = (HUB_END, B3803_Z[0])
 br = tube(27.25, 22.0, BR_Z[0], BR_Z[1] - 0.5).union(tube(25.8, 22.0, BR_Z[1] - 0.5, BR_Z[1]))   # rev E: Ø25.8 nose on the outer race
 for a in (math.pi / 2, -math.pi / 2):
-    br = br.cut(radial(11.0, 13.7, 2.0, BR_Z[0] - 0.1, BR_Z[0] + 1.0, a))
+    br = br.cut(radial(11.0, 14.2, 2.0, BR_Z[0] - 0.1, BR_Z[0] + 1.0, a))
 P["bearing_retainer"] = (br, "steel", STEEL)                                    # M28x0.75 ring, face slots, Loctite 243
 sb = radial(31.4, 33.0, 11.4, 25.2, 31.5, A_ENC).union(radial(30.6, 31.4, 3.0, SENS_Z - 1.5, SENS_Z + 1.5, A_ENC))
 P["output_encoder_board"] = (sb, "custom PCB", PCB)
@@ -318,7 +319,7 @@ CAP_SCREWS = ring_at(3, 47.0, 30 * DEG)
 CAP_BOSS_Z0 = -15.5                                                            # rev D: standoffs deleted
 for x, y in CAP_SCREWS:
     rh = rh.union(cyl(7.0, CAP_BOSS_Z0, RH_PLATE[0], x, y))
-rh = holes(rh, CAP_SCREWS, 2.60, CAP_BOSS_Z0 - 0.1, -6.0)                      # M3x25: tip -8.1, 2.1 mm below it, 0.5 floor
+rh = holes(rh, CAP_SCREWS, 2.60, CAP_BOSS_Z0 - 0.1, -6.0)                      # M3x25: tip -8.6, 6.9 engaged, flat-bottom predrill to -6.0
 rh = holes(rh, RH_SCREWS, 3.4, RIM_Z0 - 0.1, SHELL_Z0 + 0.1)
 rh = holes(rh, RH_SCREWS, 6.2, RIM_Z0 - 0.1, RIM_Z0 + 3.2)
 rh = holes(rh, MOUNT, 3.41, RIM_Z0 - 0.1, SHELL_Z0 + 0.1)                      # 6 x M4 link mount, tapped through 8.5

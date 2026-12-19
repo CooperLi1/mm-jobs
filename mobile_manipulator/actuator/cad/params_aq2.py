@@ -25,7 +25,7 @@ RATIO = 1 + ZR / ZS
 BL = 0.02
 P_Z = (3.7, 24.0)         # planets 20.3 wide (needle cups recessed 0.15), 0.15 end float
 RING_Z = (3.5, 24.5)      # ring teeth (steel insert Ø70 OD, Z 3.0..25.0)
-RING_OD = 71.0            # 1.35 mm steel left behind the Ø3 drive keys
+RING_OD = 71.0            # 1.2 mm steel between the root and the Ø2.5 keys at R35.1
 POST_R, POST_D = 21.0, 8.0   # turned steel spacer tubes, Ø6 pilots (review r2 #4)
 
 # ---- bought parts
