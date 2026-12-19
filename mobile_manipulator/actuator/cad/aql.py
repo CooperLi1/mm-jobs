@@ -1,4 +1,4 @@
-"""AQL rev B (Codex aql_r1 fixes on rev A): lightened AQ2 (rev H) for "Damiao-like: light, cheap, powerful" (user 12-19). Codex concept review/aql_c1.md,
+"""AQL rev C (safe mass trims, Codex aql_c2 8.5) on rev B (Codex aql_r1 fixes on rev A): lightened AQ2 (rev H) for "Damiao-like: light, cheap, powerful" (user 12-19). Codex concept review/aql_c1.md,
 with the output bearing changed to a self-supported THK RA8008 crossed roller so it stays a drop-in module (no clevis bearing).
 Same RO100 Lite frameless motor, moteus-r5, 12/33/78 m0.8 7.5:1 floating-sun planetary as rev H.   Run: python -I aql.py out_aql
 Changes vs rev H:
@@ -200,6 +200,8 @@ car = holes(car, posts, 6.05, CAR_Z0 - 0.1, CAR_Z0 + 1.5)
 car = holes(car, posts, 2.60, CAR_Z0 + 1.4, CAR_Z0 + 8.5)
 car = holes(car, pins, PIN_D, CAR_Z0 - 0.1, PLATE_Z[0] + PL_FLOOR + PIN_LEN + 0.6)
 car = car.cut(cyl(5.0, CAR_Z0 - 0.1, CAR_Z0 + 4.0))
+car = car.cut(tube(24.0, 10.0, CAR_Z0 - 0.1, CAR_Z0 + 5.5))                     # rev C: centre recess r5-12 around the thrust button
+car = car.cut(tube(56.0, 32.0, 37.35 - 1.5, 37.35 + 0.1))                       # rev C: turned groove in the front disc, 1.5 deep
 car = car.cut(cyl(30.0, PLATE_Z[0] + PL_FLOOR + PIN_LEN + 2.1, CRB_Z[1] + 0.1))
 FLANGE_SCREWS = ring_at(8, 37.5, 22.5 * DEG)
 car = holes(car, FLANGE_SCREWS, 2.60, CRB_Z[1] - 0.15 - 7.0, CRB_Z[1])
@@ -272,7 +274,9 @@ SHELL_Z0 = -5.5
 RH_PLATE = (-8.0, SHELL_Z0)
 RIM_Z0 = -10.5
 rh = tube(108.0, 34.0, *RH_PLATE)
-rh = rh.union(tube(REAR_OD, 108.0, RIM_Z0, SHELL_Z0))                          # rim: tie-screw heads
+rh = rh.union(tube(REAR_OD, 108.0, RH_PLATE[0], SHELL_Z0))                      # rev C: rim only as thick as the plate
+for x, y in TIE:
+    rh = rh.union(cyl(9.0, RIM_Z0, RH_PLATE[0], x, y).cut(tube(130.0, REAR_OD, RIM_Z0 - 1, RH_PLATE[0] + 1)))   # rev C: local tie-screw head bosses, trimmed to Ø122
 rh = rh.union(tube(SHELL_OD, SHELL_ID, SHELL_Z0, WEB_Z[0], 0, 0.5))            # AQL: 1.3 mm drum, onto the front spigot
 rh = rh.union(tube(34.0, B6803["D"], HUB_END, SHELL_Z0))
 rh = rh.cut(tube(27.25, 0.0, HUB_END - 0.1, B3803_Z[0]))
@@ -311,7 +315,7 @@ P["heat_spreader"] = (vendor("heat_spreader_r5.step"), "bought", (0.75, 0.75, 0.
 CAP_T = 1.0
 CAP_OD = 106.0
 CAP_IN = FCU_Z - DRV["comp_h"] - 1.0
-CAP_Z0 = CAP_IN - 1.5
+CAP_Z0 = CAP_IN - 1.0                                                          # rev C: 1.0 base (towers are the compression stops)
 cap = tube(CAP_OD, CAP_OD - 2 * CAP_T, CAP_Z0, RH_PLATE[0], 0.5, 0)
 cap = cap.union(cyl(CAP_OD - 1.0, CAP_Z0, CAP_IN))
 cap = cap.union(cyl(36.0, CAP_IN - 0.1, SPR_Z[0] - 0.4))
