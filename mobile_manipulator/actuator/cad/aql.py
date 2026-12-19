@@ -1,4 +1,4 @@
-"""AQL rev A: lightened AQ2 (rev H) for "Damiao-like: light, cheap, powerful" (user 12-19). Codex concept review/aql_c1.md,
+"""AQL rev B (Codex aql_r1 fixes on rev A): lightened AQ2 (rev H) for "Damiao-like: light, cheap, powerful" (user 12-19). Codex concept review/aql_c1.md,
 with the output bearing changed to a self-supported THK RA8008 crossed roller so it stays a drop-in module (no clevis bearing).
 Same RO100 Lite frameless motor, moteus-r5, 12/33/78 m0.8 7.5:1 floating-sun planetary as rev H.   Run: python -I aql.py out_aql
 Changes vs rev H:
@@ -107,10 +107,11 @@ sh = sh.union(tube(SHELL_OD, 64.4, *WEB_Z))
 sh = sh.union(tube(SHELL_OD, CRB["out_sh"], *OSH_Z))
 sh = sh.union(tube(SHELL_OD, NOSE_OD, OSH_Z[1], MNT_Z1))                       # mounting ring
 sh = sh.union(tube(NOSE_OD, CRB["D"], CRB_Z[0], CRB_Z[1] - 0.15))              # nose 0.15 short: the cover clamps the split outer race
-sh = sh.union(tube(119.35, 117.4, 26.5, WEB_Z[0]))                             # spigot: registers the rear drum (Ø119.4 bore)
+sh = sh.union(tube(119.385, 117.4, 26.5, WEB_Z[0]))                            # spigot: registers the rear drum, 10-20 um selected clearance
 KEY_A = [30 * DEG, 150 * DEG, 270 * DEG]
 KEYS = [polar(34.2, a) for a in KEY_A]                                         # Ø2 seam keys, drilled + reamed after bonding
 KEY_Z = (RING_INS_Z[0], RING_INS_Z[0] + 14.0)
+sh = sh.cut(cyl(71.0, -0.1, RING_INS_Z[0]))                                    # rev B: Ø71 x 3 rear entrance: drill/ream/key access
 sh = holes(sh, KEYS, 2.0, KEY_Z[0] - 0.1, KEY_Z[1])
 MAG_Z = (25.0, 28.5)
 SENS_Z = (MAG_Z[0] + MAG_Z[1]) / 2 + SENS_OFFSET
@@ -126,7 +127,9 @@ sh = holes(sh, COV_SCREWS, 2.60, CRB_Z[1] - 0.15 - 7.0, CRB_Z[1])              #
 MOUNT = ring_at(6, 57.0, 0.0)                                                  # 6 x M4 arm mount on the front face
 sh = holes(sh, MOUNT, 3.41, WEB_Z[0] - 0.1, MNT_Z1 + 0.1)
 TIE = ring_at(3, 57.6, 30 * DEG)                                               # 3 x M3x45 from the rear rim, between the M4s
-sh = holes(sh, TIE, 2.60, WEB_Z[0] - 0.1, WEB_Z[0] + 6.5)
+sh = holes(sh, TIE, 2.60, WEB_Z[0] - 0.1, MNT_Z1 + 0.1)                         # rev B: tapped through the 7 mm mounting ring
+DOWELS_ST = [polar(57.0, 15 * DEG), polar(57.0, 195 * DEG)]
+sh = holes(sh, DOWELS_ST, 4.0, MNT_Z1 - 3.5, MNT_Z1 + 0.1)                    # rev B: 2 x Ø4 stationary torque dowels
 P["stator_housing"] = (sh, "aluminium", BODY)
 
 ring_ins = gears.ring(ZR, M, RING_INS_Z[1] - RING_INS_Z[0], RING_OD, x=XP, bl=BL, ra=RING_TIP_R).translate((0, 0, RING_INS_Z[0]))
@@ -135,9 +138,9 @@ P["ring_gear"] = (ring_ins, "steel, nitrided", STEEL)
 for i, (x, y) in enumerate(KEYS):
     P[f"ring_key_{i}"] = (cyl(2.0, KEY_Z[0] + 0.2, KEY_Z[1], x, y), "bought", STEEL)
 
-cov = tube(NOSE_OD, CRB["out_sh"], CRB_Z[1], CRB_Z[1] + 3.0, 0, 0.6)          # outer-race clamp ring, 3 mm
-cov = holes(cov, COV_SCREWS, 3.4, CRB_Z[1] - 0.1, CRB_Z[1] + 3.1)
-P["bearing_cover"] = (cov, "aluminium", FACE)
+cov = tube(NOSE_OD, CRB["out_sh"], CRB_Z[1], CRB_Z[1] + 4.0, 0, 0.6)          # rev B: 4 mm ground steel presser (THK 4-9.6)
+cov = holes(cov, COV_SCREWS, 3.4, CRB_Z[1] - 0.1, CRB_Z[1] + 4.1)
+P["bearing_cover"] = (cov, "steel, ground, black oxide", FACE)
 
 # ================= rotor =================
 CUP_OD = 111.0
@@ -152,10 +155,10 @@ cup = cup.union(cyl(15.2, HUB_END, B3803_Z[0]))
 cup = cup.union(tube(65.0, 63.0, CUP_Z[1], 2.5))                               # labyrinth rib under the ring
 cup = cup.cut(cyl(60.0, -2.0, CUP_Z[1] + 0.1))
 INS_Z = (-9.5, -2.0)
-cup = cup.cut(cyl(14.0, INS_Z[0], INS_Z[1] + 0.1))
+cup = cup.cut(cyl(14.0, INS_Z[0] - 0.2, INS_Z[1] + 0.1))                       # rev B: bore 0.2 deeper: the ears seat axially
 EARS = [0.0, math.pi]
 for a in EARS:
-    cup = cup.cut(radial(6.5, 11.5, 4.04, -4.0, CUP_Z[1] + 0.1, a))           # AQL: drive-ear pockets (no dowels)
+    cup = cup.cut(radial(6.5, 11.7, 4.04, -4.0, CUP_Z[1] + 0.1, a))           # drive-ear pockets, 0.2 radial end clearance
 cup = cup.cut(cyl(MAG_ROTOR["d"] + 0.05, HUB_END - 0.1, HUB_END + MAG_ROTOR["h"]))
 cup = cup.cut(tube(96.0, 68.0, CUP_Z[0] - 0.1, CUP_Z[0] + 1.4))                # AQL reliefs
 cup = cup.cut(tube(54.0, 34.0, CUP_Z[0] - 0.1, CUP_Z[0] + 0.65))
@@ -200,7 +203,7 @@ car = car.cut(cyl(5.0, CAR_Z0 - 0.1, CAR_Z0 + 4.0))
 car = car.cut(cyl(30.0, PLATE_Z[0] + PL_FLOOR + PIN_LEN + 2.1, CRB_Z[1] + 0.1))
 FLANGE_SCREWS = ring_at(8, 37.5, 22.5 * DEG)
 car = holes(car, FLANGE_SCREWS, 2.60, CRB_Z[1] - 0.15 - 7.0, CRB_Z[1])
-DOWELS_OUT = [polar(32.5, 0.0), polar(32.5, math.pi)]
+DOWELS_OUT = [polar(31.5, 0.0), polar(31.5, math.pi)]
 car = holes(car, DOWELS_OUT, 4.0, 33.85, 37.45)
 P["carrier"] = (car, "aluminium 7075", ALU)
 P["output_magnet"] = (tube(MAG_OUT["od"], MAG_OUT["id"], *MAG_Z), "custom magnet", MAGNET)
@@ -217,12 +220,12 @@ P["carrier_plate"] = (pl8, "aluminium 7075, hard anodised, integral posts", ALU)
 
 OF_Z = (CRB_Z[1], CRB_Z[1] + 7.0)                                              # 7 mm 7075 flange: clamps the inner race, carries the link
 of = tube(CRB["in_sh"], 42.0, *OF_Z)                                          # Ø42 bore doubles as the link pilot
-of = of.union(tube(69.9, 60.0, 37.5, OF_Z[0]))                                 # spigot: centres in the Ø70 journal bore, carries the dowels
-OUT_LINK = ring_at(6, 24.0, 30 * DEG)
+of = of.union(tube(69.9, 56.0, 37.7, OF_Z[0]))                                 # rev B: Ø56 ID (1.5 dowel ligaments), 3.8 long                                 # spigot: centres in the Ø70 journal bore, carries the dowels
+OUT_LINK = ring_at(6, 25.5, 30 * DEG)                                          # rev B: 2.5 ligament to the Ø42 bore
 of = holes(of, OUT_LINK, 3.41, OF_Z[0] - 0.1, OF_Z[1] + 0.1)                   # 6 x M4 link, tapped through 7
 of = holes(of, FLANGE_SCREWS, 3.4, 37.4, OF_Z[1] + 0.1)
 of = holes(of, FLANGE_SCREWS, 6.2, OF_Z[1] - 3.2, OF_Z[1] + 0.1)
-of = holes(of, DOWELS_OUT, 4.0, 37.4, OF_Z[1] + 0.1)
+of = holes(of, DOWELS_OUT, 4.0, 37.6, OF_Z[1] + 0.1)
 P["output_flange"] = (of, "aluminium 7075, hard anodised", FACE)
 for i, (x, y) in enumerate(DOWELS_OUT):
     P[f"dowel_out_{i}"] = (cyl(4.0, 33.95, OF_Z[1] + 3.5, x, y), "bought", STEEL)
@@ -253,14 +256,14 @@ P["output_encoder_board"] = (sb, "custom PCB", PCB)
 
 # ================= wires (routing check) =================
 ph = radial(44.0, 46.5, 7.5, ST_Z[1], 31.5, A_PH)
-ph = ph.union(radial(44.0, 59.4, 7.5, 29.0, 31.5, A_PH))
-ph = ph.union(radial(56.9, 59.4, 7.5, -8.5, 31.5, A_PH))
-ph = ph.union(radial(44.0, 59.4, 7.5, -8.5, -6.0, A_PH))
+ph = ph.union(radial(44.0, 59.2, 7.5, 29.0, 31.5, A_PH))
+ph = ph.union(radial(56.7, 59.2, 7.5, -8.5, 31.5, A_PH))
+ph = ph.union(radial(44.0, 59.2, 7.5, -8.5, -6.0, A_PH))
 ph = ph.union(radial(44.0, 46.5, 7.5, -24.0, -6.0, A_PH))
 P["phase_leads"] = (ph, "bought", WIRE)
-ec = radial(33.0, 59.4, 3.0, 28.6, 30.6, A_ENC)
-ec = ec.union(radial(57.4, 59.4, 3.0, -8.5, 30.6, A_ENC))
-ec = ec.union(radial(44.0, 59.4, 3.0, -8.5, -6.5, A_ENC))
+ec = radial(33.0, 59.2, 3.0, 28.6, 30.6, A_ENC)
+ec = ec.union(radial(57.2, 59.2, 3.0, -8.5, 30.6, A_ENC))
+ec = ec.union(radial(44.0, 59.2, 3.0, -8.5, -6.5, A_ENC))
 ec = ec.union(radial(44.0, 46.0, 3.0, -17.0, -6.5, A_ENC))
 P["encoder_cable"] = (ec, "bought", (0.9, 0.9, 0.9))
 
@@ -313,7 +316,7 @@ cap = tube(CAP_OD, CAP_OD - 2 * CAP_T, CAP_Z0, RH_PLATE[0], 0.5, 0)
 cap = cap.union(cyl(CAP_OD - 1.0, CAP_Z0, CAP_IN))
 cap = cap.union(cyl(36.0, CAP_IN - 0.1, SPR_Z[0] - 0.4))
 for x, y in CAP_SCREWS:
-    cap = cap.union(cyl(7.0, CAP_Z0, CAP_BOSS_Z0 - 0.2, x, y))                 # screw towers up to the rear-housing bosses
+    cap = cap.union(cyl(7.0, CAP_Z0, CAP_BOSS_Z0 - 0.2, x, y)).union(radial(47.0, CAP_OD / 2 - 0.5, 4.0, CAP_Z0, CAP_BOSS_Z0 - 0.2, math.atan2(y, x)))   # rev B: tower webbed to the wall
 cap = holes(cap, CAP_SCREWS, 3.4, CAP_Z0 - 0.1, CAP_BOSS_Z0)
 cap = cap.cut(radial(CAP_OD / 2 - 3, CAP_OD / 2 + 1, 6.0, RH_PLATE[0] - 3.0, RH_PLATE[0] + 0.1, A_ENC))
 cap = cap.cut(radial(CAP_OD / 2 - 3, CAP_OD / 2 + 1, 16.0, CAP_IN + 2.0, RH_PLATE[0] + 0.1, A_PH))

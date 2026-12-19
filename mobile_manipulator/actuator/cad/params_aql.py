@@ -32,7 +32,7 @@ POST_R, POST_D = 21.0, 10.5  # rev H: integral 7075 posts on the rear bridge, Ø
 PIN_D, PIN_LEN = 8.0, 30.0                  # hardened ground pin, planets on 2 x HK0810 (8x12x10)
 HK = dict(d=8.0, D=12.0, w=10.0)
 B6803 = dict(d=17.0, D=26.0, w=7.0)         # 3803-2RS double-row angular contact 17x26x7 (name kept)
-CRB = dict(name="RA8008 80x96x8", d=80.0, D=96.0, w=8.0, in_sh=84.0, out_sh=92.0)     # THK RA8008 C0 11.3 kN, 110 g; shoulders [E]: confirm from THK table
+CRB = dict(name="RA8008 80x96x8", d=80.0, D=96.0, w=8.0, in_sh=83.3, out_sh=92.0)     # THK RA8008: C0 11.3 kN, 110 g, pitch Ø87, shaft shoulder <=83.5, housing >=90.5 (aql_r1)
 DRV = dict(w=40.0, t=1.6, hole_sq=31.0, rot_deg=45.0, comp_h=10.0)   # moteus-r5, MA600 at the centre
 MAG_ROTOR = dict(d=6.0, h=2.5)              # the magnet that ships with the r5
 MAG_OUT = dict(od=58.0, id=50.0, h=3.5)     # output ring magnet (custom), sensor 0.4 mm off its mid-plane
