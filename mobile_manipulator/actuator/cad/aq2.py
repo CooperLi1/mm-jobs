@@ -144,7 +144,7 @@ ring_ins = gears.ring(ZR, M, RING_INS_Z[1] - RING_INS_Z[0], RING_OD, x=XP, bl=BL
 ring_ins = holes(ring_ins, KEYS, 2.5, KEY_Z[0] - 0.1, KEY_Z[1])
 P["ring_gear"] = (ring_ins, "steel, nitrided", STEEL)
 for i, (x, y) in enumerate(KEYS):
-    P[f"ring_key_{i}"] = (cyl(2.5, KEY_Z[0] + 0.2, KEY_Z[1], x, y)   # 0.2 below the ring rear face, "bought", STEEL)
+    P[f"ring_key_{i}"] = (cyl(2.5, KEY_Z[0] + 0.2, KEY_Z[1], x, y), "bought", STEEL)   # 0.2 below the ring rear face
 rr = tube(73.0, 66.0, RET_Z[0], RET_Z[1] - 0.5).union(tube(70.6, 66.0, RET_Z[1] - 0.5, RET_Z[1]))   # rev E: Ø70.6 nose clamps the ring, body 0.5 short of the step
 rr = holes(rr, [polar(34.8, math.pi / 2), polar(34.8, -math.pi / 2)], 1.8, RET_Z[0] - 0.1, RET_Z[0] + 1.5)   # face-spanner holes
 P["ring_retainer"] = (rr, "steel", STEEL)
@@ -268,7 +268,7 @@ for k, (x, y) in enumerate(pins):
     pl = gears.spur(ZP, M, W, bore=HK["D"], x=XP, bl=BL)
     pl = pl.cut(tube(22.0, 16.0, -0.1, 2.5)).cut(tube(22.0, 16.0, W - 2.5, W + 0.1))
     P[f"planet_{k}"] = (pl.rotate((0, 0, 0), (0, 0, 1), rot).translate((x, y, P_Z[0])), "steel, case-hardened", STEEL)
-    P[f"pin_{k}"] = (cyl(PIN_D, PLATE_Z[0] + PL_FLOOR + 0.2, PLATE_Z[0] + PL_FLOOR + 0.2 + PIN_LEN, x, y)   # 0.2 off the plate floor, "bought", STEEL)
+    P[f"pin_{k}"] = (cyl(PIN_D, PLATE_Z[0] + PL_FLOOR + 0.2, PLATE_Z[0] + PL_FLOOR + 0.2 + PIN_LEN, x, y), "bought", STEEL)   # 0.2 off the plate floor
     for j, z0 in enumerate((P_Z[0] + 0.15, P_Z[0] + 0.15 + HK["w"])):
         P[f"hk_{k}{j}"] = (tube(HK["D"], HK["d"], z0, z0 + HK["w"]).translate((x, y, 0)), "bought", (0.5, 0.5, 0.55))
     for j, (z0, z1) in enumerate(((PLATE_Z[1], PLATE_Z[1] + 0.5), (P_Z[1], CAR_Z0))):
