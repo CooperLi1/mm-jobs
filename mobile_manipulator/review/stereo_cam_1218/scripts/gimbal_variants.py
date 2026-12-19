@@ -315,7 +315,7 @@ def items_of(var, pan, tilt, dz, skip=()):
     out = []
     for k, (cl, sh, g) in VD[var]['P'].items():
         if k in skip: continue
-        V, F = VD[var]['MESH'][k]; out.append((f'GB_{k}', 'gb_' + cl, pose_pts(g, V, pan, tilt) + [0, 0, dz], F, None))
+        V, F = VD[var]['MESH'][k]; out.append((f'GB_{k}', 'gb_' + cl + ('_pan' if (cl == 'print' and g == 'pan') else ''), pose_pts(g, V, pan, tilt) + [0, 0, dz], F, None))
     return out
 def cam_rays(var, pan, tilt, nh=21, nv=13):
     """origins (glass front + 0.3) and unit directions of the frustum rays of both lenses"""
@@ -485,7 +485,7 @@ for var in VARS:
     log(var, 'mass', VD[var]['mass'])
 
 # ---------------- renders ----------------
-PAINT = {'gb_print': ('#1b1b1d', 0.16, 0.86, 0.06), 'gb_bezel': ('#0c0c0d', 0.15, 0.7, 0.35), 'gb_servo': ('#2b2b2e', 0.18, 0.75, 0.25), 'gb_board': ('#20352a', 0.2, 0.8, 0.1),
+PAINT = {'gb_print': ('#1b1b1d', 0.16, 0.86, 0.06), 'gb_print_pan': ('#29292c', 0.18, 0.86, 0.10), 'gb_bezel': ('#0c0c0d', 0.15, 0.7, 0.35), 'gb_servo': ('#2b2b2e', 0.18, 0.75, 0.25), 'gb_board': ('#20352a', 0.2, 0.8, 0.1),
          'gb_lens': ('#0d0d0e', 0.15, 0.6, 0.5), 'gb_glass': ('#2a3d5c', 0.2, 0.5, 0.9), 'gb_plug': ('#3a3a3c', 0.2, 0.8, 0.2)}
 def repaint(acts):
     for a, g, n, oc in acts:
@@ -494,7 +494,7 @@ def repaint(acts):
 def no_kit(items): return [it for it in items if not it[0].startswith(('KIT_hood', 'KIT_mask'))]
 QT = dict(R.POSES['counter']); QT['_dz'] = 439 + LOW
 IT = FR.split_plinth(no_kit(R.articulate(base, QT)))
-def close(gitems, tgt, dvec, path, title, sub, dist=640, ang=28):
+def close(gitems, tgt, dvec, path, title, sub, dist=430, ang=28):
     ren, win, acts, ALL = FR.scene(IT + gitems, []); repaint(acts)
     cam = ren.GetActiveCamera(); cam.ParallelProjectionOff(); dv = np.array(dvec, float); dv /= np.linalg.norm(dv)
     cam.SetFocalPoint(*tgt); cam.SetPosition(*(np.array(tgt) + dist * dv)); cam.SetViewUp(0, 0, 1); cam.SetViewAngle(ang); ren.ResetCameraClippingRange()
@@ -514,14 +514,14 @@ NAMES = {'V1': 'V1 fixed visors (brim + saucer)', 'V2': 'V2 fixed cage (top ring
 vp = []
 for var in VARS:
     p = OUT + f'gimbal_variant_{var}.png'; c = VD[var].get('checks', {}); ms = VD[var]['mass']; vc = {True: 'yes', False: 'no'}.get(c.get('fov_clear_all'), '?')
-    close(items_of(var, 25, 30, dzT), TG_NEW, (1.0, -0.85, 0.5), p, NAMES[var], f"pan 25 / tilt 30 down | printed {ms['printed_g']:.0f} g | view clear {vc}", dist=700); vp.append(p)
-R.sheet(vp, 2, OUT + 'gimbal_variants_sheet.png', 'Protected cantilever stereo head: 4 variants, same view (pan 25 / tilt 30 down)', 'black = printed PLA Matte Charcoal; servos, horns and board are inside')
+    close(items_of(var, 25, 30, dzT), TG_NEW, (1.0, -0.85, 0.5), p, NAMES[var], f"pan 25 / tilt 30 down | printed {ms['printed_g']:.0f} g | view clear {vc}", dist=470); vp.append(p)
+R.sheet(vp, 2, OUT + 'gimbal_variants_sheet.png', 'Protected cantilever stereo head: 4 variants, same view (pan 25 / tilt 30 down)', 'all printed PLA Matte Charcoal (moving cradle shaded lighter here only for reading); servos, horns and board are inside')
 # whole robot, favourite
 if FAV in VD:
     park = FR.split_plinth(no_kit(R.articulate(base, R.POSES['bottom_park'])))
     ren, win, acts, ALL = FR.scene(park + items_of(FAV, 0, 40, LOW), [FR.stl_item('dock_L', 'dock'), FR.stl_item('dock_R', 'dock'), FR.stl_item('T2', 'tote')]); repaint(acts)
     R.cam_parallel(ren, ALL, (1.0, -0.82, 0.45)); p = OUT + 'gimbal_enclosed_robot.png'; R.snap(win, p)
-    R.caption(p, f'Robot #1 with the enclosed cantilever stereo head ({NAMES[FAV]})', '3/4 front, lift at the low stop, camera at pan 0 / 40 deg down'); del ren, win, acts
+    R.caption(p, f'Robot #1 with the stereo head, {NAMES[FAV].split(" (")[0]}', '3/4 front, lift at the low stop, camera at pan 0 / 40 deg down'); del ren, win, acts
 for var in VARS:
     INFO['variants'][var] = dict(layout={k: round(v, 2) for k, v in VD[var]['lay'].items()}, volumes_cm3=VD[var]['vols'], valid=VD[var]['valid'], checks=VD[var].get('checks'), mass=VD[var]['mass'])
 json.dump(INFO, open(OUT + ('gimbal_variants_renderonly.json' if SKIP else 'gimbal_variants.json'), 'w'), indent=1, default=str); log('done')
