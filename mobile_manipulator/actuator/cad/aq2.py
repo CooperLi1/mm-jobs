@@ -27,7 +27,8 @@ Assembly (insertion paths checked against throats):
 2. Stator onto the hub (fixture, bond). Encoder board into its slot from the front.
 3. Carrier + RB6013 + presser from the FRONT (throat Ø62 > carrier Ø58); front housing over it (8 x M3, 2 dowels).
 4. From the REAR (rotor not in yet): pins pressed into the carrier (matched set with the plate); washers, needles, planets; posts; rear plate (3 x M3).
-5. Rotor: 3803 into the rear housing (M28 ring); cup journal into it (M16 nut); insert + sun into the cup.
+5. Rotor: coupling insert + 2 dowels into the cup, cure, verify/grind the Ø17 journal WITH the insert in; 3803 into
+   the rear housing (M28 ring); cup journal into it (M16 nut); sun into the insert.
    The rotor module slides in from the back (sun into the planets); rear housing to shell (6 x M3).
 6. moteus on the 4 bosses, spreader, pad, cap (3 x M3x25 into the rear-housing bosses).
 """
@@ -281,7 +282,7 @@ P["b3803"] = (tube(B6803["D"], B6803["d"], *B3803_Z), "bought", STEEL)
 BR_Z = (HUB_END, B3803_Z[0])
 br = tube(27.25, 22.0, BR_Z[0], BR_Z[1] - 0.5).union(tube(25.8, 22.0, BR_Z[1] - 0.5, BR_Z[1]))   # rev E: Ø25.8 nose on the outer race
 for a in (math.pi / 2, -math.pi / 2):
-    br = br.cut(radial(11.0, 14.2, 2.0, BR_Z[0] - 0.1, BR_Z[0] + 1.0, a))
+    br = br.cut(radial(10.5, 14.2, 2.0, BR_Z[0] - 0.1, BR_Z[0] + 1.0, a))
 P["bearing_retainer"] = (br, "steel", STEEL)                                    # M28x0.75 ring, face slots, Loctite 243
 sb = radial(31.4, 33.0, 11.4, 25.2, 31.5, A_ENC).union(radial(30.6, 31.4, 3.0, SENS_Z - 1.5, SENS_Z + 1.5, A_ENC))
 P["output_encoder_board"] = (sb, "custom PCB", PCB)
