@@ -751,15 +751,16 @@ def rest_parts():
     stand = blk.fuse(col).fuse(plate)
     # swept cutter: the handle's low part (cut at PARK) carried along J3 = PARK .. PARK + PARK_SWEEP (unfold lifts it out), copies +-SEAT_C
     # in x / y (not z: it sits on the floor). The piece is cut once at PARK and moved by pose(q) * pose(PARK)^-1.
+    # r6p (K-FUSEDCUTTER1): the 85 copies are cut one by one; fusing them first gave a near-empty cutter (353 of ~5800 mm3 removed)
     inv = loc.inverse
-    cut = None
+    tools = []
     for i in range(int(PARK_SWEEP / 0.25) + 1):
         q = dict(PARK); q['J3'] = PARK['J3'] + 0.25 * i
         w = low.moved(pose_locs(q)[6] * inv)
         for dx, dy in ((0, 0), (SEAT_C, 0), (-SEAT_C, 0), (0, SEAT_C), (0, -SEAT_C)):
-            c = w.translate(cq.Vector(dx, dy, 0))
-            cut = c if cut is None else cut.fuse(c)
-    stand = stand.cut(cut.clean())
+            tools.append(w.translate(cq.Vector(dx, dy, 0)))
+    for tl in tools:                                  # one copy at a time (a single 85-tool cut ran > 1 h)
+        stand = stand.cut(tl)
     for x in xm:
         stand = stand.cut(cyl(M5_CLR, Z_MOUNT - 1, Z_MOUNT + REST_PLATE_T + 1, x, 0).val())
     stand = stand.clean()
@@ -771,21 +772,25 @@ def rest_parts():
     return stand, list(xm), inf
 
 def post_parts(link2):
-    """rest post (world, at PARK): column under the upper arm's beam + foot plate on the bar. Returns (solid, info)."""
+    """rest post (world, at PARK): column under the upper arm's beam (top = a plane through the beam's underside at the column's two x ends,
+    0.05 below it: the underside falls ~1.4 mm over the 20 mm, so a level top would touch on one edge only) + foot plate on the bar.
+    Returns (solid, info)."""
     beam = link2.moved(pose_locs(PARK)[2])
-    win = box(POST_X[1] - POST_X[0], 2 * POST_Y, 120.0, (sum(POST_X) / 2, 0, 140.0)).val()
-    zc = beam.intersect(win).BoundingBox().zmin                                # beam bottom over the post
-    assert zc > 120.0, zc
+    def zlow(x): return beam.intersect(box(0.5, 2 * POST_Y, 60.0, (x, 0, 150.0)).val()).BoundingBox().zmin - 0.05
+    za, zb_ = zlow(POST_X[0] + 0.25), zlow(POST_X[1] - 0.25)
+    assert min(za, zb_) > 120.0, (za, zb_)
     zp = Z_MOUNT + REST_PLATE_T
-    col = box(POST_X[1] - POST_X[0], 2 * POST_Y, zc - zp + 1.0, (sum(POST_X) / 2, 0, (zc + zp - 1.0) / 2)).edges('|Z').fillet(3.0).val()
+    prof = [(POST_X[0], zp - 1.0), (POST_X[1], zp - 1.0), (POST_X[1], zb_), (POST_X[0], za)]
+    col = cq.Workplane('XZ').polyline(prof).close().extrude(-2 * POST_Y).translate((0, -POST_Y, 0)).edges('|Z').fillet(3.0).val()
     plate = box(POST_PLATE_X[1] - POST_PLATE_X[0], 30.0, REST_PLATE_T, (sum(POST_PLATE_X) / 2, 0, Z_MOUNT + REST_PLATE_T / 2)).edges('|Z').fillet(6.0).val()
-    post = col.fuse(plate)                                    # flat top at the beam's lowest point; no foot gussets (M5 heads 1.75 / 2.75 from the column)
+    post = col.fuse(plate)                                    # no foot gussets (M5 heads 1.75 / 2.75 from the column)
     for x in POST_M5_X:
         post = post.cut(cyl(M5_CLR, Z_MOUNT - 1, zp + 1, x, 0).val())
     post = post.clean()
     assert post.isValid() and len(post.Solids()) == 1, 'rest post (K-FUSE1): %d solids' % len(post.Solids())
-    inf = dict(x=list(POST_PLATE_X), M5_x=list(POST_M5_X), contact=[round(sum(POST_X) / 2, 2), 0.0, round(zc, 2)], top_z=round(zc, 2),
-               col_x=list(POST_X), col_half_y=POST_Y)
+    assert beam.intersect(post).Volume() < 0.01, 'post cuts into the beam'
+    inf = dict(x=list(POST_PLATE_X), M5_x=list(POST_M5_X), contact=[round(sum(POST_X) / 2, 2), 0.0, round((za + zb_) / 2, 2)], top_z=[round(za, 3), round(zb_, 3)],
+               col_x=list(POST_X), col_half_y=POST_Y, col_xz=[[round(x, 4), round(z, 4)] for x, z in prof])
     return post, inf
 
 # ------------------------------------------------------------------ cable keepers (rev3): one printed C-clip + 1 screw each
