@@ -49,7 +49,7 @@ def rbox(x0, x1, y0, y1, z0, z1, r, axis='z'):
         else: w = cq.Workplane('YZ').center((y0 + y1) / 2, (z0 + z1) / 2).rect(y1 - y0, z1 - z0).extrude(x1 - x0).edges('|X').fillet(r).translate((x0, 0, 0))
         return w.val()
     except Exception as e:
-        log('rbox fillet failed', e); return box(x0, x1, y0, y1, z0, z1)
+        log('rbox fillet failed', e, x0, x1, y0, y1, z0, z1, r, axis); return box(x0, x1, y0, y1, z0, z1)
 def soft(sh, r):
     """try to round every edge of a solid a little (visual); keep the sharp one if OCC refuses"""
     try:
@@ -100,13 +100,13 @@ ys = sorted({round(f.Center().y, 2) for f in SV.Faces() if f.geomType() == 'PLAN
 log('servo planar faces normal to the horn axis at y =', ys)
 
 # ---------------- layout ----------------
-PAN_DX = float(os.environ.get('PAN_DX', '84')); XP = CB[0] + PAN_DX
+PAN_DX = float(os.environ.get('PAN_DX', '85')); XP = CB[0] + PAN_DX
 RD, WD = 26.0, 2.2           # head drum outer radius, wall
 HW = 36.5                    # head half width (board 66 + walls)
 BX0 = 2.0; LF = BX0 + 17.72  # board back x, lens front x (Waveshare AR0144 drawing: board back to lens front 17.72)
 XF0, XF1 = 19.0, 21.0        # bezel back / front
-YC = -15.35; YH = YC + HW + 2.9   # camera centre y, tilt horn face y (pan frame)
-YL = YC - HW - 11.5; YR = YH + 39.3   # cradle ends (cheek outer, pod cap outer)
+YC = -15.85; YH = YC + HW + 2.9   # camera centre y, tilt horn face y (pan frame)
+YL = YC - HW - 10.5; YR = YH + 39.3   # cradle ends (cheek outer, pod cap outer)
 ZT = LENS0[2] + LF * np.sin(np.radians(40))   # at 40 deg down the lens front sits at today's height
 log('XP', round(XP, 1), 'ZT', round(ZT, 1), 'YC', YC, 'YH', round(YH, 2), 'cradle y', round(YL, 2), round(YR, 2))
 TA = np.array([XP, 0.0, ZT]); PA = np.array([XP, 0.0, 0.0])
@@ -117,9 +117,11 @@ def CYy(r, y0, y1, x=0.0, z=0.0): return cyl(r, y1 - y0, W(x, y0, z), (0, 1, 0))
 def CYx(r, x0, x1, y, z): return cyl(r, x1 - x0, W(x0, y, z), (1, 0, 0))
 def CYz(r, z0, z1, x, y): return cyl(r, z1 - z0, W(x, y, z0), (0, 0, 1))
 HORN = [(7, 0), (-7, 0), (0, 7), (0, -7)]
-M_T = [[0, 0, 1], [0, -1, 0], [1, 0, 0]]            # tilt servo: STEP length -> world z (long end DOWN), horn axis -> -y (output faces the head)
-tilt_servo = (SVV @ np.array(M_T, float).T + [XP, YH + 7.5, ZT], SVF)
-CASE0 = YH + 2.0; CASE1 = YH + 32.5                   # tilt servo case faces (y), from STEP y 5.5 / -25 (checked by the gap report)
+# ST3215 STEP (probed 12-19): output axis at x = -25.5, z = 0 (10.1 from the -35.6 end, long end +9.6); horn disc face y 9.6, case horn-side face y 7.5,
+# case back face y -25.4, idler disc to y -28.2; M3 horn holes on r 7; M2 case holes: horn side u = 8.3 / 29.0, back side u = 8.3 / 32.75 (u = x + 25.5), +-10.25 wide
+M_T = [[0, 0, -1], [0, -1, 0], [-1, 0, 0]]          # tilt servo: long end DOWN, horn axis -> -y (output faces the head)
+tilt_servo = (SVV @ np.array(M_T, float).T + [XP, YH + 9.6, ZT - 25.5], SVF)
+CASE0 = YH + 2.1; CASE1 = YH + 35.0                   # tilt servo case faces (y)
 
 def build(var):
     """-> dict name -> (class, solid-or-mesh, group)"""
@@ -166,45 +168,42 @@ def build(var):
     P['glass'] = ('glass', U(*[CYx(4.5, LF - 0.6, LF, YC + sy, 0) for sy in (-26, 26)]), 'tilt')
     P['plug'] = ('plug', Bw(-7.0, BX0, YC - 6, YC + 6, 6, 13), 'tilt')
     # ---- CRADLE (pan): hood + pod + cheek ----
-    hood = RBw(-22, 22, YL, YR, 10.0, ZHT, 8.0)
+    hood = RBw(-22, 22, YL, YR, 12.7, ZHT, 14.0)
     hood = hood.cut(CYy(RA, YC - HW - 2.5, YC + HW + 2.5))
-    cav = Bw(-19.8, 19.8, YL + 2.5, YR - 2.5, 12.0, ZHT - 2.2).cut(CYy(RA + 2.2, -300, 300))
+    cav = Bw(-19.8, 19.8, YL + 2.5, YR - 2.5, 14.7, ZHT - 2.2).cut(CYy(RA + 2.2, -300, 300))
     hood = hood.cut(cav)
     hood = hood.fuse(CYz(11.0, ZHT - 1, ZH, 0, 0))
     for hx, hy in HORN: hood = hood.cut(CYz(1.7, ZHT - 6, ZH + 1, hx, hy)).cut(CYz(3.0, RA - 3, ZHT - 2.2, hx, hy))   # horn screws + driver access from below
     hood = hood.cut(CYz(3.5, ZHT - 6, ZH + 1, 0, 0))
     hood = hood.cut(CYz(3.5, ZHT - 4, ZHT + 1, 15.0, 0.0))     # cable up into the neck
-    pod = RBw(-15.5, 15.5, YH - 0.4, YR - 3.0, -38.7, 12.0, 5.0, 'y')
-    pod = pod.cut(Bw(-13.0, 13.0, YH + 1.4, YR, -36.2, 10.2))                 # servo pocket, open at the outer end
-    pod = pod.cut(Bw(-13.0, 13.0, YH + 1.4, YH + 27.0, 10.0, 12.5))           # hollow above the servo (opens into the hood cavity)
+    podfull = RBw(-15.5, 15.5, YH - 0.4, YR, -38.2, 13.0, 6.0)
+    pod = podfull.cut(Bw(-60, 60, CASE1 + 0.3, 300, -60, 60))
+    pod = pod.cut(Bw(-13.0, 13.0, CASE0 - 0.6, YR, -35.7, 10.7))             # servo pocket (0.6 clearance), open at the outer end
     pod = pod.cut(CYy(11.5, YH - 2, YH + 2))                                  # horn / hub window
-    blk = Bw(-13.0, 13.0, YH + 27.0, YR - 3.0, 10.2, 12.0)
-    pod = pod.fuse(blk)
-    cheek = RBw(-12.0, 12.0, YL, YL + 9.0, -38.7, 12.0, 5.0, 'y').cut(Bw(-10, 10, YL + 2, YL + 7, -36.7, 14)).cut(CYy(4.5, YL + 6, YL + 10))
+    cheek = RBw(-12.0, 12.0, YL, YL + 8.0, -38.2, 13.0, 3.5).cut(Bw(-10, 10, YL + 2, YL + 6, -36.2, 14)).cut(CYy(4.5, YL + 5, YL + 9))
     cradle = U(hood, pod, cheek)
     for xx in (-10.25, 10.25):   # tilt servo held by 2 case screws through the pod's head-side wall (long-end corner holes, below the drum)
-        cradle = cradle.cut(cyl(1.2, 6, W(xx, YH - 2, -29.0), (0, 1, 0))).cut(cyl(2.3, 1.2, W(xx, YH - 0.5, -29.0), (0, 1, 0)))
+        cradle = cradle.cut(cyl(1.1, 6, W(xx, YH - 2, -29.0), (0, 1, 0))).cut(cyl(2.1, 1.0, W(xx, YH - 0.5, -29.0), (0, 1, 0)))
     if v4:     # pan cage: bottom bar under the drum + forward brim on the hood + forward fins on pod and cheek
-        bar = Bw(-16.0, 6.0, YL + 2, YH + 1.0, -38.7, -RA + 1.0).cut(CYy(RA, -300, 300))
-        brim = RBw(10.0, 34.0, YL + 4, YR - 4, RA + 1.0 if RA + 1.0 < ZHT - 4 else ZHT - 6, ZHT, 6.0)
+        bar = CYy(RA + 3.0, YL + 2, YH + 1.0).cut(CYy(RA, -300, 300)).cut(Bw(-60, -16.0, -300, 300, -60, 60)).cut(Bw(6.0, 60, -300, 300, -60, 60)).cut(Bw(-60, 60, -300, 300, -20, 60))
+        brim = RBw(14.0, 34.0, YL + 4, YR - 4, ZHT - 3.0, ZHT, 6.0).fuse(RBw(31.0, 34.0, YL + 4, YR - 4, ZHT - 9.0, ZHT, 1.4))
         brim = brim.cut(CYy(RA, -300, 300))
-        fins = [RBw(10.0, 28.0, YH - 0.4, YH + 5.6, -20.0, 18.0, 4.0, 'y'), RBw(8.0, 28.0, YL + 3.0, YL + 9.0, -20.0, 18.0, 4.0, 'y')]
+        fins = [RBw(10.0, 28.0, YH - 0.4, YH + 2.6, -20.0, 18.0, 1.4).cut(CYy(12.5, YH - 2, YH + 4)), RBw(8.0, 28.0, YL + 5.0, YL + 8.0, -20.0, 18.0, 1.4)]
         cradle = U(cradle, bar, brim, *fins)
     P['cradle'] = ('print', cradle, 'pan')
-    cap = RBw(-15.5, 15.5, YR - 3.0, YR, -38.7, 12.0, 5.0, 'y')
-    for zz in (-8.3, -29.0):
+    cap = podfull.cut(Bw(-60, 60, -300, CASE1 + 0.3, -60, 60)).cut(Bw(-60, 60, -300, 300, 12.7, 60))
+    for zz in (-8.3, -32.75):     # 4 x M2 into the servo's back-face holes
         for xx in (-10.25, 10.25):
-            cap = cap.fuse(cyl(3.0, (YR - 3.0) - (CASE1 + 0.0), W(xx, CASE1, zz), (0, 1, 0)))
-            cap = cap.cut(cyl(1.2, 40, W(xx, CASE1 - 5, zz), (0, 1, 0)))
-    cap = cap.cut(CYy(11.0, CASE1 + 0.5, YR - 3.0 + 0.01))          # idler disc clearance
+            cap = cap.cut(cyl(1.1, 10, W(xx, CASE1 - 1, zz), (0, 1, 0))).cut(cyl(2.1, 1.2, W(xx, YR - 1.2, zz), (0, 1, 0)))
+    cap = cap.cut(CYy(11.0, CASE1, CASE1 + 3.3))          # blind recess for the idler disc
     P['pod_cap'] = ('print', cap, 'pan')
     P['tilt_servo'] = ('servo', tilt_servo, 'pan')
     # ---- FIXED: pan servo, base (foot + post + neck), lid ----
-    M_P = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]
-    pan_servo = (SVV @ np.array(M_P, float).T + [XP, 0.0, ZT + ZH + 7.5], SVF)   # horn disc face at ZH, long end back
+    M_P = [[-1, 0, 0], [0, 0, -1], [0, -1, 0]]
+    pan_servo = (SVV @ np.array(M_P, float).T + [XP - 25.5, 0.0, ZT + ZH + 9.6], SVF)   # horn disc face at ZH, long end back
     P['pan_servo'] = ('servo', pan_servo, 'fixed')
     ZF0 = ZHT + 2.0                       # neck floor bottom (local)
-    ZNT = ZH + 35.9                       # neck wall top = lid bottom
+    ZNT = ZH + 35.3                       # neck wall top = lid bottom (servo back face at ZH + 35.0)
     neck = RBw(CB[0] - XP - 2.0, 22.0, -21, 21, ZF0, ZNT, 8.0)
     neck = neck.cut(RBw(CB[0] - XP + 0.5, 19.5, -18.5, 18.5, ZF0 + 2.5, ZNT + 1, 6.0))
     neck = neck.cut(CYz(19.5, ZF0 - 1, ZF0 + 3, 0, 0))
@@ -251,11 +250,11 @@ def build(var):
         for z in (-12, 12):
             p = CB + y * np.array([0, 1.0, 0]) + z * eu; basep = basep.cut(cyl(3.2, 60, tuple(p + 2.2 * d0), tuple(d0)))
     P['base'] = ('print', basep, 'fixed')
-    lid = RBw(CB[0] - XP - 2.0, 22.0, -21, 21, ZNT, ZNT + 3.0, 8.0)
-    for cx, cy_ in LIDS: lid = lid.cut(CYz(1.7, ZNT - 1, ZNT + 4, cx, cy_))
-    for xs in (-8.3, -29.0):      # pan servo back-face holes (drawing: 8.3 / 29.0 from the axis, 20.5 apart)
+    lid = RBw(CB[0] - XP - 2.0, 22.0, -21, 21, ZNT, ZNT + 4.0, 8.0).cut(CYz(11.0, ZNT - 1, ZNT + 3.0, 0, 0))   # blind recess for the idler disc
+    for cx, cy_ in LIDS: lid = lid.cut(CYz(1.7, ZNT - 1, ZNT + 5, cx, cy_))
+    for xs in (-8.3, -32.75):     # 4 x M2 into the pan servo's back-face holes (STEP)
         for ys_ in (-10.25, 10.25):
-            lid = lid.fuse(CYz(3.0, ZH + 32.6, ZNT, xs, ys_)); lid = lid.cut(CYz(1.2, ZH + 30, ZNT + 4, xs, ys_))
+            lid = lid.cut(CYz(1.1, ZNT - 1, ZNT + 5, xs, ys_)).cut(CYz(2.1, ZNT + 2.8, ZNT + 5, xs, ys_))
     P['lid'] = ('print', lid, 'fixed')
     for k, g in guards.items(): P[k] = ('print', g, 'fixed')
     return P, dict(RA=RA, ZHT=ZHT, ZH=ZH, RS=RS)
@@ -368,14 +367,16 @@ for side in ('L', 'R'):
         if len(Pa): RAND.append((side, q, Pa))
 [R.TAGS.pop(k) for k in list(R.TAGS) if k not in _tk]
 log('random arm configs near the head', len(RAND), 'of', 2 * NRA)
-for var in VARS:
+SKIP = bool(os.environ.get('SKIP_CHECKS'))
+for var in ([] if SKIP else VARS):
     t0 = time.time(); MESH = VD[var]['MESH']; Gp = GROUPS(var); P = VD[var]['P']
     SPf = {k: sample(*MESH[k], float(os.environ.get('SAMP', '1.5'))) for k in MESH}
     c = {}
     # self: every pair across groups (fixed / pan / tilt), designed joints filtered
-    def horn_free_tilt(Pt): r = np.hypot(Pt[:, 0] - TA[0], Pt[:, 2] - TA[2]); return Pt[(r > 11.5) | (Pt[:, 1] > YH + 2.4)]
-    def horn_free_pan(Pt): r = np.hypot(Pt[:, 0] - XP, Pt[:, 1]); zl = Pt[:, 2] - ZT; return Pt[(r > 11.5) | (zl > VD[var]['lay']['ZH'] + 2.4)]
+    def horn_free_tilt(Pt): r = np.hypot(Pt[:, 0] - TA[0], Pt[:, 2] - TA[2]); return Pt[(r > 10.0) | (Pt[:, 1] > YH + 2.05)]   # horn disc only
+    def horn_free_pan(Pt): r = np.hypot(Pt[:, 0] - XP, Pt[:, 1]); zl = Pt[:, 2] - ZT; return Pt[(r > 10.0) | (zl > VD[var]['lay']['ZH'] + 2.05)]
     pairs = [(a, b) for a, b in itertools.combinations(MESH, 2) if Gp[a] != Gp[b]]
+    OUTER = [k for k in MESH if k not in ('tilt_servo', 'pan_servo', 'board', 'plug')]   # servos/board sit inside the shells: robot checks use the outer parts
     HF_T = horn_free_tilt(SPf['tilt_servo']); HF_P = horn_free_pan(SPf['pan_servo'])
     pm = {}
     for p_, t_ in itertools.product(range(-90, 91, int(os.environ.get('PSTEP', '15'))), list(range(-10, 61, int(os.environ.get('TSTEP', '10')))) + [60]):
@@ -386,7 +387,7 @@ for var in VARS:
                 if k == 'pan_servo' and o == 'cradle': return HF_P
                 return SPf[k]
             A = pose_pts(Gp[a], src(a, b), p_, t_); B = pose_pts(Gp[b], src(b, a), p_, t_)
-            d = float(cKDTree(A).query(B)[0].min())
+            d = float(cKDTree(A).query(B, distance_upper_bound=60)[0].min())
             if d < pm.get((a, b), (1e9,))[0]: pm[(a, b)] = (round(d, 1), p_, t_)
     log(var, 'self pairs done'); c['self_pairs_mm'] = {f'{a}/{b}': v for (a, b), v in sorted(pm.items(), key=lambda kv: kv[1][0])}
     # fit of the tilt servo in its pocket (static, same group)
@@ -398,25 +399,26 @@ for var in VARS:
     # vs the carriage riding with it
     fx = np.concatenate([SPf[k] for k in MESH if Gp[k] == 'fixed']); d, i = rt2.query(fx)
     c['fixed_vs_carriage_except_bracket_mm'] = [round(float(d.min()), 1), RN[nb][i[np.argmin(d)]][:40]]
-    bsdf = sdf(poly(*MESH['base'])); BP = RP[~nb]; near = BP[np.linalg.norm(BP - CB, axis=1) < 100]
-    sd = np.array([bsdf.EvaluateFunction(*p) for p in near]); c['bracket_points_inside_base'] = int((sd < -0.2).sum())
+    log(var, 'carriage (fixed) done'); BP = RP[~nb]; dB = cKDTree(SPf['base']).query(BP)[0]; near = BP[dB < 6.0]
+    bsdf = sdf(poly(*MESH['base'])); sd = np.array([bsdf.EvaluateFunction(*p) for p in near]); c['bracket_points_inside_base'] = int((sd < -0.2).sum()); log(var, 'bracket sdf done', len(near))
     best = (1e9, None)
     for p_, t_ in GRID:
-        G = np.concatenate([pose_pts(Gp[k], SPf[k], p_, t_) for k in MESH if Gp[k] != 'fixed']); d, i = rt.query(G)
+        G = np.concatenate([pose_pts(Gp[k], SPf[k], p_, t_) for k in OUTER if Gp[k] != 'fixed']); d, i = rt.query(G, distance_upper_bound=80)
         if d.min() < best[0]: best = (float(d.min()), (p_, t_, RN[i[np.argmin(d)]][:40]))
-    c['moving_vs_carriage_mm'] = [round(best[0], 1), best[1]]
-    GP = {pt: np.concatenate([pose_pts(Gp[k], SPf[k][::2], *pt) for k in MESH]) for pt in GRID}
+    c['moving_vs_carriage_mm'] = [round(best[0], 1), best[1]]; log(var, 'moving vs carriage done')
+    GP = {pt: np.concatenate([pose_pts(Gp[k], SPf[k][::2], *pt) for k in OUTER]) for pt in GRID}
     wa = (1e9, None); w0 = (1e9, None)
     for lab, Qx, tr in ARMP:
         for pt, G in GP.items():
-            dd = float(tr.query(G)[0].min())
+            dd = float(tr.query(G, distance_upper_bound=min(wa[0], 400.0))[0].min())
             if dd < wa[0]: wa = (dd, f'{lab}, pan {pt[0]} tilt {pt[1]}')
             if 'J1+0' in lab and dd < w0[0]: w0 = (dd, f'{lab}, pan {pt[0]} tilt {pt[1]}')
-    c['arms_named_poses_mm'] = [round(w0[0], 1), w0[1]]; c['arms_with_shoulder_swing_mm'] = [round(wa[0], 1), wa[1]]
+    c['arms_named_poses_mm'] = [round(w0[0], 1), w0[1]]; c['arms_with_shoulder_swing_mm'] = [round(wa[0], 1), wa[1]]; log(var, 'arms done')
     wf = (1e9, None)
     for dz in np.arange(LOW, TOP + 1, 25.0):
         for pt, G in GP.items():
-            d, i = ft.query(G + [0, 0, dz]); j = int(np.argmin(d))
+            d, i = ft.query(G + [0, 0, dz], distance_upper_bound=min(wf[0], 400.0)); j = int(np.argmin(d))
+            if not np.isfinite(d[j]): continue
             if d[j] < wf[0]: wf = (float(d[j]), f'{NF[i[j]][:36]} at lift {dz - LOW:.0f} above low stop, pan {pt[0]} tilt {pt[1]}')
     c['column_crown_over_lift_mm'] = [round(wf[0], 1), wf[1]]; log(var, 'robot checks done')
     # stereo frustum vs every gimbal part
@@ -472,7 +474,7 @@ for var in VARS:
         for mk, ctr in extra: mtot += mk; mom += mk * np.asarray(ctr)
         return mtot, mom / mtot
     mt, ct = com(('head', 'bezel'), [(20.0, (XP + 8, YC, ZT)), (6.0, (XP + 10, YC, ZT))])
-    mp, cpn = com(('cradle', 'pod_cap', 'head', 'bezel'), [(55.0, VD[var]['MESH']['tilt_servo'][0].mean(0)), (20.0, (XP + 8, YC, ZT)), (6.0, (XP + 10, YC, ZT))])
+    mp, cpn = com(('cradle', 'pod_cap', 'head', 'bezel'), [(55.0, (XP, YH + 18.5, ZT - 12.5)), (20.0, (XP + 8, YC, ZT)), (6.0, (XP + 10, YC, ZT))])
     VD[var]['mass'] = dict(printed_cm3=round(pr, 1), printed_g=round(pr * RHO * FILL, 1), guard_only_g=round(guard * RHO * FILL, 1),
                            per_part_g={k: round(g_(k), 1) for k in vols if VD[var]['P'][k][0] in ('print', 'bezel')},
                            old_printed_g_same_basis=round(old_vol * RHO * FILL, 1),
@@ -511,8 +513,8 @@ if FAV in VD:
 NAMES = {'V1': 'V1 fixed visors (brim + saucer)', 'V2': 'V2 fixed cage (top ring + rear arc)', 'V3': 'V3 head shell + bumper lips', 'V4': 'V4 pan-stage cage (bar + brim + fins)'}
 vp = []
 for var in VARS:
-    p = OUT + f'gimbal_variant_{var}.png'; c = VD[var]['checks']; ms = VD[var]['mass']
-    close(items_of(var, 25, 30, dzT), TG_NEW, (1.0, -0.85, 0.5), p, NAMES[var], f"pan 25 / tilt 30 down | printed {ms['printed_g']:.0f} g | view clear {'yes' if c['fov_clear_all'] else 'no'}", dist=700); vp.append(p)
+    p = OUT + f'gimbal_variant_{var}.png'; c = VD[var].get('checks', {}); ms = VD[var]['mass']; vc = {True: 'yes', False: 'no'}.get(c.get('fov_clear_all'), '?')
+    close(items_of(var, 25, 30, dzT), TG_NEW, (1.0, -0.85, 0.5), p, NAMES[var], f"pan 25 / tilt 30 down | printed {ms['printed_g']:.0f} g | view clear {vc}", dist=700); vp.append(p)
 R.sheet(vp, 2, OUT + 'gimbal_variants_sheet.png', 'Protected cantilever stereo head: 4 variants, same view (pan 25 / tilt 30 down)', 'black = printed PLA Matte Charcoal; servos, horns and board are inside')
 # whole robot, favourite
 if FAV in VD:
@@ -521,5 +523,5 @@ if FAV in VD:
     R.cam_parallel(ren, ALL, (1.0, -0.82, 0.45)); p = OUT + 'gimbal_enclosed_robot.png'; R.snap(win, p)
     R.caption(p, f'Robot #1 with the enclosed cantilever stereo head ({NAMES[FAV]})', '3/4 front, lift at the low stop, camera at pan 0 / 40 deg down'); del ren, win, acts
 for var in VARS:
-    INFO['variants'][var] = dict(layout={k: round(v, 2) for k, v in VD[var]['lay'].items()}, volumes_cm3=VD[var]['vols'], valid=VD[var]['valid'], checks=VD[var]['checks'], mass=VD[var]['mass'])
-json.dump(INFO, open(OUT + 'gimbal_variants.json', 'w'), indent=1, default=str); log('done')
+    INFO['variants'][var] = dict(layout={k: round(v, 2) for k, v in VD[var]['lay'].items()}, volumes_cm3=VD[var]['vols'], valid=VD[var]['valid'], checks=VD[var].get('checks'), mass=VD[var]['mass'])
+json.dump(INFO, open(OUT + ('gimbal_variants_renderonly.json' if SKIP else 'gimbal_variants.json'), 'w'), indent=1, default=str); log('done')
