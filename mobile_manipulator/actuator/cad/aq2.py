@@ -304,7 +304,7 @@ rh = rh.union(tube(116.0, 113.0, SHELL_Z0, SHELL_Z0 + 2.0))                    #
 rh = rh.union(tube(34.0, B6803["D"], HUB_END, SHELL_Z0))                       # bearing boss
 rh = rh.cut(tube(27.25, 0.0, HUB_END - 0.1, B3803_Z[0]))                       # M28x0.75 pre-thread bore Ø27.25
 rh = rh.union(tube(B6803["D"] + 0.1, 22.0, B3803_Z[1], SHELL_Z0))              # outer-race shoulder
-BOARD_Z = -19.0                                                                # moteus B.Cu face (MA600 side, toward the rotor)
+BOARD_Z = -19.5                                                                # rev E2: 1.2 mm from the nut to 1.8-tall parts, MA600 gap 2.1                                                                # moteus B.Cu face (MA600 side, toward the rotor)
 h = DRV["hole_sq"] / 2
 drv_pts = [polar(math.hypot(h, h), math.radians(DRV["rot_deg"]) + math.atan2(sy * h, sx * h)) for sx, sy in ((1, 1), (-1, 1), (-1, -1), (1, -1))]
 for x, y in drv_pts:
@@ -324,16 +324,18 @@ rh = rh.cut(cyl(12.0, -9.5, SHELL_Z0 + 2.1, *ENC_C)).cut(radial(43.0, 52.0, 6.0,
 P["rear_housing"] = (rh, "aluminium", BODY)
 
 FCU_Z = BOARD_Z - DRV["t"]
-board = box(0, 0, DRV["w"], DRV["w"], FCU_Z, BOARD_Z)
-ko = box(0, 0, 36.0, 36.0, BOARD_Z, BOARD_Z + 1.5)
-for sx in (-1, 1):
-    for sy in (-1, 1):
-        ko = ko.cut(cyl(7.0, BOARD_Z - 1, BOARD_Z + 3, sx * h, sy * h))         # Ø5.45 mounting pads: no parts
-board = board.union(ko)                                                        # B.Cu parts (MCU, L1, U2, U4, MA600) keep-out
-P["moteus_r5"] = (board.rotate((0, 0, 0), (0, 0, 1), DRV["rot_deg"]), "bought", (0.1, 0.1, 0.35))
-SPR_Z = (FCU_Z - 10.0, FCU_Z)                                                  # mjbots r5 spreader 40 x 40 x 10 over all F.Cu parts
-P["heat_spreader"] = (box(0, 0, 40.0, 40.0, *SPR_Z).rotate((0, 0, 0), (0, 0, 1), DRV["rot_deg"]), "bought", (0.75, 0.75, 0.78))
+VSTEP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "reference", "moteus_r5", "vendor_step")
 
+
+def vendor(fn):
+    """mjbots STEP (B.Cu face at z=0, F.Cu up): flip so B.Cu faces the rotor at BOARD_Z, clock to the boss square."""
+    v = cq.importers.importStep(os.path.join(VSTEP, fn))
+    return v.rotate((0, 0, 0), (1, 0, 0), 180).translate((0, 0, BOARD_Z)).rotate((0, 0, 0), (0, 0, 1), DRV["rot_deg"])
+
+
+P["moteus_r5"] = (vendor("moteus_r5.step"), "bought", (0.1, 0.1, 0.35))      # rev E2: vendor STEP (rotor-side parts 1.8 tall)
+SPR_Z = (FCU_Z - 10.0, FCU_Z)                                                  # vendor spreader: 40 x 40 x 10 on F.Cu
+P["heat_spreader"] = (vendor("heat_spreader_r5.step"), "bought", (0.75, 0.75, 0.78))
 CAP_T = 1.5
 CAP_OD = 108.0
 CAP_IN = FCU_Z - DRV["comp_h"] - 1.0
