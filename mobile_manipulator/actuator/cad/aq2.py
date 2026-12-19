@@ -1,4 +1,4 @@
-"""AQ2 rev G: machined-metal pancake actuator. CubeMars RO100 Lite frameless outrunner, one 9:1 planetary stage nested
+"""AQ2 rev H: machined-metal pancake actuator. CubeMars RO100 Lite frameless outrunner, one 7.5:1 planetary stage (12/33/78, rev H) nested
 inside the stator (Mini Cheetah layout), RB6013 crossed-roller output, moteus-r5 on the back.   Run: python -I aq2.py out2
 Revs B-G = Codex reviews r1-r6 (review/aq2_r*.md) + the DFM pass, each verified (NOTES.md). Threads, fits and blind
 depths are controlled by ../MACHINING_SCHEDULE.md and ../GDT.md, not by the simplified STEP cylinders.
@@ -14,19 +14,21 @@ Layout (Z axis, output toward +Z):
   FLOATING sun: 8.000 AF hex in 8.030 AF, 10-20 um crown per flat (drawing note). Sun axial float 0.2 between the insert face and a hardened thrust button.
 - OUTPUT: 3 planets (20.3 wide, 0.15 end float, ground washers) on HK0810 pairs on Ø8 pins. Pins are pressed in the
   carrier and captured by the blind holes of a 4140 rear plate (Ø54 x 4), which is clamped to the carrier through
-  3 turned Ø8 steel spacer posts (M3). Carrier on the RB6013; 9 mm 7075 presser, Ø24 pilot, 2 x Ø5 dowels into the link.
+  its 3 integral Ø10.5 posts (one 7075 part, M3 x32 FH). Carrier on the RB6013; 9 mm 7075 presser, Ø24 pilot, 2 x Ø5 dowels into the link.
 - ENCODERS: the r5's own Ø6 magnet in the cup hub end, 2.1 mm from the MA600 (B.Cu, facing the rotor). Output: ring
   magnet on the carrier, read side-on by an MA600 board bonded on the R33.05 wall of a 16-wide front pocket.
-- WIRES: phase leads cross over the cup edge (recess), run back in a Ø20 axial scallop (R51) at 180 deg, through
+- WIRES: phase leads cross over the cup edge (recess), run back in a Ø20 axial scallop (R51) at 315 deg (next to the moteus phase terminals), through
   the rear housing into the cap. Leads need extending to 150-180 mm. Encoder cable: two Ø8 crossover cuts in the hub, Ø12 scallop at 90 deg.
 - DRIVER COOLING: moteus FETs (F.Cu) under the bought r5 heat spreader -> 0.5 mm pad (0.40 gap) -> flat cap land -> cap.
 
 Assembly (insertion paths checked against throats):
-1. Ring insert into hub from the rear; ream + fit the 3 keys; ring retainer from the rear.
-   The planets don't need it out of the way: its bore is Ø66 > Ø64.9.
+1. Ring insert into hub from the rear; ream + fit the 3 keys; ring retainer from the rear (Ø66 bore).
 2. Stator onto the hub (fixture, bond). Encoder board into its slot from the front.
-3. Carrier + RB6013 + presser from the FRONT (throat Ø62 > carrier Ø58); front housing over it (8 x M3, 2 dowels).
-4. From the REAR (rotor not in yet): pins pressed into the carrier (matched set with the plate); washers, needles, planets; posts; rear plate (3 x M3).
+3. Gearbox cartridge on the bench (supplied as a matched set: carrier with pins fitted + rear bridge):
+   washers, needles, planets; rear bridge with integral posts (3 x M3x32 FH). Check end float and free rotation.
+4. Cartridge into the hub from the FRONT (planet sweep Ø63.2 < throat Ø64.4), planets mesh into the ring; RB6013
+   onto the carrier, presser (8 x M3); front housing over it (8 x M3, 2 dowels). The crossed roller never sees
+   the pin press force.
 5. Rotor: coupling insert + 2 dowels into the cup, cure, verify/grind the Ø17 journal WITH the insert in; 3803 into
    the rear housing (M28 ring); cup journal into it (M16 nut); sun into the insert.
    The rotor module slides in from the back (sun into the planets); rear housing to shell (6 x M3).
@@ -101,7 +103,7 @@ P = {}
 BODY, FACE, TRIM = (0.24, 0.24, 0.26), (0.07, 0.07, 0.08), (0.62, 0.63, 0.65)
 STEEL, ALU, COPPER, MAGNET, PCB = (0.72, 0.73, 0.76), (0.80, 0.81, 0.83), (0.72, 0.45, 0.20), (0.35, 0.35, 0.40), (0.10, 0.40, 0.20)
 WIRE = (0.85, 0.15, 0.10)
-A_PH, A_ENC = math.pi, math.pi / 2              # phase-lead route / encoder-cable route angles
+A_PH, A_ENC = -math.pi / 4, math.pi / 2       # rev H: phase route at 315 deg, next to the moteus phase terminals              # phase-lead route / encoder-cable route angles
 
 # ================= motor (bought) =================
 lam = tube(ST_LAM_OD, ST_BORE, *ST_LAM_Z)
@@ -119,13 +121,13 @@ RET_Z = (0.0, RING_INS_Z[0])                                                   #
 hub = tube(ST_BORE - 0.15, RING_OD, RET_Z[0], 24.5)                            # rev F: Ø77.85 nominal: bond gap, finish to measured stator bore                                   # stator seat around the ring insert
 hub = hub.cut(tube(73.0, RING_OD - 1, RET_Z[0] - 0.1, RET_Z[1]))              # M74x1 thread, drawn at pre-thread bore Ø73 (minor 72.92 > ring Ø71)
 hub = hub.union(tube(79.0, RING_OD, ST_LAM_Z[1], RING_INS_Z[1]))               # lip: axial stop for the lamination stack
-hub = hub.union(tube(79.0, 62.0, RING_INS_Z[1], FL_Z[0]))                      # shoulder the ring is clamped against
-hub = hub.union(tube(104.0, 62.0, FL_Z[0], 33.0))                              # flange: throat Ø62 (carrier Ø58 passes)
+hub = hub.union(tube(79.0, 64.4, RING_INS_Z[1], FL_Z[0]))                      # shoulder the ring is clamped against
+hub = hub.union(tube(104.0, 64.4, FL_Z[0], 33.0))                              # rev H: throat Ø64.4 > planet sweep Ø63.2: gearbox cartridge goes in from the front
 hub = hub.union(tube(104.0, 67.0, 33.0, 34.5))                                 # 0.5 mm labyrinth around the carrier shoulder
 hub = hub.union(tube(104.0, CRB["out_sh"], 34.5, FL_Z[1]))                     # relief: outer-race shoulder ID >= 82
 # rev D: no stator pins (12:1 half-holes). Stator bonded on a fixtured 0.05-0.10 radial bondline; torque 12 N.m -> 0.06 MPa shear.
 KEY_A = [30 * DEG, 150 * DEG, 270 * DEG]
-KEYS = [polar(35.1, a) for a in KEY_A]                                         # Ø2.5 keys at R35.1: drill envelope R36.35 < thread minor R36.46
+KEYS = [polar(34.3, a) for a in KEY_A]                                         # Ø2.5 keys at R35.1: drill envelope R36.35 < thread minor R36.46
 KEY_Z = (RING_INS_Z[0], RING_INS_Z[0] + 14.0)
 hub = holes(hub, KEYS, 2.5, KEY_Z[0] - 0.1, KEY_Z[1])
 FH_SCREWS = ring_at(8, 48.5, 22.5 * DEG)
@@ -147,7 +149,7 @@ ring_ins = holes(ring_ins, KEYS, 2.5, KEY_Z[0] - 0.1, KEY_Z[1])
 P["ring_gear"] = (ring_ins, "steel, nitrided", STEEL)
 for i, (x, y) in enumerate(KEYS):
     P[f"ring_key_{i}"] = (cyl(2.5, KEY_Z[0] + 0.2, KEY_Z[1], x, y), "bought", STEEL)   # 0.2 below the ring rear face
-rr = tube(73.0, 66.0, RET_Z[0], RET_Z[1] - 0.5).union(tube(70.6, 66.0, RET_Z[1] - 0.5, RET_Z[1]))   # rev E: Ø70.6 nose clamps the ring, body 0.5 short of the step
+rr = tube(73.0, 66.0, RET_Z[0], RET_Z[1] - 0.5).union(tube(69.0, 66.0, RET_Z[1] - 0.5, RET_Z[1]))   # rev E: Ø70.6 nose clamps the ring, body 0.5 short of the step
 rr = holes(rr, [polar(34.8, math.pi / 2), polar(34.8, -math.pi / 2)], 1.8, RET_Z[0] - 0.1, RET_Z[0] + 1.5)   # face-spanner holes
 P["ring_retainer"] = (rr, "steel", STEEL)
 
@@ -157,14 +159,14 @@ FRONT_Z1 = CRB_Z[1] + 7.0                                                      #
 SHELL_Z0 = -5.5
 NOSE_OD = 108.0
 fh = tube(REAR_OD, 116.0, SHELL_Z0, 0.0)                                       # rear band Ø130, continuous turned Ø116 bore (no bosses)
-fh = fh.union(tube(SHELL_OD, 116.0, 0.0, 3.0)).union(tube(SHELL_OD, SHELL_ID, 3.0, FL_Z[0]))
+fh = fh.union(tube(SHELL_OD, 116.0, 0.0, 3.0)).union(tube(SHELL_OD, SHELL_ID, 3.0, 4.0)).union(tube(SHELL_OD, 120.0, 4.0, FL_Z[0]))   # rev H: Ø120 bore mid-shell (-35 g)
 fh = fh.union(tube(SHELL_OD, 104.0, *FL_Z))                                    # register on the hub flange Ø104 H7/g6
 fh = fh.union(tube(NOSE_OD, CRB["D"], *CRB_Z))                                 # stepped nose around the RB6013
 fh = fh.union(tube(NOSE_OD, CRB["out_sh"], CRB_Z[1], FRONT_Z1, 0, 1.0, 0, 0.6))
 fh = holes(fh, FH_SCREWS, 3.4, CRB_Z[0] - 0.1, FRONT_Z1 + 0.1)
 fh = holes(fh, FH_SCREWS, 6.2, FRONT_Z1 - 4.2, FRONT_Z1 + 0.1)                 # M3x22: 6.2 mm full engagement
 fh = holes(fh, DOWELS_FH, 4.0, CRB_Z[0] - 0.1, CRB_Z[0] + 4.5)
-RH_SCREWS = ring_at(6, 60.5, 15 * DEG)
+RH_SCREWS = ring_at(6, 60.5, 0.0)                                            # rev H: reclocked clear of the 315 deg phase route
 fh = holes(fh, RH_SCREWS, 2.60, SHELL_Z0 - 0.1, SHELL_Z0 + 8.0)
 MOUNT = ring_at(6, 60.5, 45 * DEG)
 # rev E: no tip relief in the shell (was a 0.25 crescent): link M4 length set for 7-7.5 mm in the 8.5 rim
@@ -173,7 +175,7 @@ fh = fh.cut(cyl(12.0, SHELL_Z0 - 0.1, 31.0, *ENC_C))                           #
 P["front_housing"] = (fh, "aluminium", BODY)
 
 # ================= rotor =================
-CUP_OD = 111.5                                                                 # 1.6 mm wall around the back iron
+CUP_OD = 111.0                                                                 # 1.6 mm wall around the back iron
 CUP_Z = (-4.5, RO_Z[0])
 B3803_Z = (-13.5, -6.5)
 HUB_END = -16.5                                                                # rev D: 3 mm nut + retainer (was 2)
@@ -208,7 +210,7 @@ P["rotor_magnet"] = (cyl(MAG_ROTOR["d"], HUB_END, HUB_END + MAG_ROTOR["h"]), "bo
 SUN_G_Z = (3.5, 24.0)
 sun = cq.Workplane("XY").workplane(offset=-9.4).polygon(6, HEX_AF / math.cos(math.pi / 6)).extrude(-1.95 + 9.4)   # crowned (barrel) hex
 sun = sun.union(cyl(10.0, -1.95, -0.5))                                        # shoulder: rear axial stop on the insert (0.05)
-sun = sun.union(cyl(6.4, -0.5, SUN_G_Z[0]))                                   # hob runout neck below root Ø6.70
+sun = sun.union(cyl(7.6, -0.5, SUN_G_Z[0]))                                   # hob runout neck below root Ø8.40
 SUN_PHASE = 180.0 / ZS if ZP % 2 == 0 else 0.0
 sun = sun.union(gears.spur(ZS, M, SUN_G_Z[1] - SUN_G_Z[0], x=XS, bl=BL, ra=SUN_TIP_R).rotate((0, 0, 0), (0, 0, 1), SUN_PHASE).translate((0, 0, SUN_G_Z[0])))
 sun = sun.union(cyl(3.0, SUN_G_Z[1], SUN_G_Z[1] + 0.35))                       # nose: front stop on the thrust button (0.15)
@@ -218,8 +220,8 @@ P["sun"] = (sun, "steel, case-hardened", STEEL)
 pins = ring_at(N, A)
 posts = ring_at(N, POST_R, math.pi / 3)
 CAR_Z0 = 24.5
-PLATE_Z = (-0.95, 3.05)
-PL_FLOOR = 0.9                                                                 # rev D: 0.9 floor (was 0.5)
+PLATE_Z = (-1.25, 3.05)                                                        # rev H: 7075 bridge, 4.3 thick
+PL_FLOOR = 1.2                                                                 # pocket floor stays at Z -0.05
 car = cyl(MAG_OUT["id"] - 0.1, CAR_Z0, MAG_Z[1])                               # magnet seat Ø49.9 (bond gap)
 car = car.union(cyl(58.0, MAG_Z[1], 33.5))
 car = car.union(cyl(CRB["in_sh"], 33.5, CRB_Z[0]))                             # inner-race shoulder Ø66 (<= 67)
@@ -242,13 +244,11 @@ P["thrust_button"] = (cyl(5.0, CAR_Z0, CAR_Z0 + 4.0), "bought", STEEL)          
 pl8 = tube(54.0, 14.0, *PLATE_Z)
 pl8 = holes(pl8, pins, PIN_D, PLATE_Z[0] + PL_FLOOR, PLATE_Z[1] + 0.1)              # blind: the plate floor captures the pins
 pl8 = holes(pl8, pins, 4.0, PLATE_Z[0] - 0.1, PLATE_Z[1])
-pl8 = holes(pl8, posts, 6.05, PLATE_Z[1] - 1.5, PLATE_Z[1] + 0.1)
-pl8 = holes(pl8, posts, 3.4, PLATE_Z[0] - 0.1, PLATE_Z[1] + 0.1)
+for x, y in posts:                                                             # rev H: posts integral (3 turned spacers deleted)
+    pl8 = pl8.union(cyl(10.5, PLATE_Z[1] - 0.1, CAR_Z0, x, y)).union(cyl(6.0, CAR_Z0, CAR_Z0 + 1.25, x, y))
+pl8 = holes(pl8, posts, 3.4, PLATE_Z[0] - 0.1, CAR_Z0 + 1.35)
 pl8 = csk(pl8, posts, PLATE_Z[0], 6.8, 3.4, +1)                                  # Ø6.8: ISO 10642 M3 head max 6.72
-P["carrier_plate"] = (pl8, "steel 4140 QT", STEEL)
-for i, (x, y) in enumerate(posts):
-    po = cyl(POST_D, PLATE_Z[1], CAR_Z0, x, y).union(cyl(6.0, PLATE_Z[1] - 1.25, PLATE_Z[1], x, y)).union(cyl(6.0, CAR_Z0, CAR_Z0 + 1.25, x, y))   # pilots 1.25 in 1.5 pockets
-    P[f"post_{i}"] = (po.cut(cyl(3.4, PLATE_Z[1] - 2, CAR_Z0 + 2, x, y)), "steel, turned spacer", STEEL)
+P["carrier_plate"] = (pl8, "aluminium 7075, hard anodised, integral posts", ALU)
 
 OF_Z = (CRB_Z[1], CRB_Z[1] + 9.0)                                             # 9 mm 7075 presser (review r2 #7)
 of = cyl(CRB["in_sh"], *OF_Z).cut(cyl(16.0, OF_Z[0] - 1, OF_Z[1] + 1))
@@ -268,7 +268,7 @@ for k, (x, y) in enumerate(pins):
     rot = math.degrees(ang) * (1 - ZR / ZP)
     W = P_Z[1] - P_Z[0]
     pl = gears.spur(ZP, M, W, bore=HK["D"], x=XP, bl=BL)
-    pl = pl.cut(tube(22.0, 16.0, -0.1, 2.5)).cut(tube(22.0, 16.0, W - 2.5, W + 0.1))
+    pl = pl.cut(tube(20.0, 16.0, -0.1, 2.5)).cut(tube(20.0, 16.0, W - 2.5, W + 0.1))
     P[f"planet_{k}"] = (pl.rotate((0, 0, 0), (0, 0, 1), rot).translate((x, y, P_Z[0])), "steel, case-hardened", STEEL)
     P[f"pin_{k}"] = (cyl(PIN_D, PLATE_Z[0] + PL_FLOOR + 0.2, PLATE_Z[0] + PL_FLOOR + 0.2 + PIN_LEN, x, y), "bought", STEEL)   # 0.2 off the plate floor
     for j, z0 in enumerate((P_Z[0] + 0.15, P_Z[0] + 0.15 + HK["w"])):
@@ -398,11 +398,11 @@ print("CLASHES:", sum(1 for r in bad if r[3] == "CLASH"))
 
 # running clearances between parts that move relative to each other (target >= 0.3 mm, wires >= 1 mm)
 ROT = ["rotor_cup", "coupling_insert", "rotor_nut", "rotor_magnet", "rotor_ring", "sun"]
-OUTP = ["carrier", "carrier_plate", "output_flange", "output_magnet", "thrust_button", "post_0", "post_1", "post_2"]
+OUTP = ["carrier", "carrier_plate", "output_flange", "output_magnet", "thrust_button"]
 STAT = ["stator", "stator_hub", "front_housing", "rear_housing", "ring_retainer", "bearing_retainer", "phase_leads",
         "encoder_cable", "output_encoder_board", "moteus_r5", "rear_cap", "ring_gear", "heat_spreader"]
 pairs = [(a_, b_) for a_ in ROT for b_ in STAT + OUTP] + [(a_, b_) for a_ in OUTP for b_ in STAT]
-pairs += [(f"planet_{k}", b_) for k in range(N) for b_ in ("carrier", "carrier_plate", "sun", "ring_gear", "ring_retainer", "output_encoder_board", "post_0", "post_1", "post_2")]
+pairs += [(f"planet_{k}", b_) for k in range(N) for b_ in ("carrier", "carrier_plate", "sun", "ring_gear", "ring_retainer", "output_encoder_board")]
 skip = {("rotor_cup", "rotor_ring"), ("rotor_magnet", "rotor_cup"), ("rotor_cup", "sun"), ("coupling_insert", "sun")}
 print("\nrunning clearances (mm), closest first:")
 cl = []

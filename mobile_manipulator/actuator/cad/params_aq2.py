@@ -16,16 +16,16 @@ RO_OD, RO_ID = 108.3, 100.0
 RO_Z = (-1.0, 27.0)       # full 28 mm back-iron envelope (review r1 #1); 0.5 mm behind the stack centre [E: check on the part]
 
 # ---- gear stage (calc/aq2_sizing.py rev B)
-M, ZS, ZP, ZR, N = 0.8, 10, 35, 80, 3
-XS, XP = 0.435, -0.435
-SUN_TIP_R, RING_TIP_R = 5.03, 31.15
+M, ZS, ZP, ZR, N = 0.8, 12, 33, 78, 3        # rev H: 7.5:1 (Codex r8): 60 N.m LPSTC 1208 MPa at Kg 1.5
+XS, XP = 0.50, -0.50
+SUN_TIP_R, RING_TIP_R = 5.96, 30.40
 FACE = 20.0
 A = M * (ZS + ZP) / 2     # 18.0
 RATIO = 1 + ZR / ZS
 BL = 0.02
 P_Z = (3.7, 24.0)         # planets 20.3 wide (needle cups recessed 0.15), 0.15 end float
 RING_Z = (3.5, 24.5)      # ring teeth (steel insert Ø70 OD, Z 3.0..25.0)
-RING_OD = 71.0            # 1.2 mm steel between the root and the Ø2.5 keys at R35.1
+RING_OD = 69.4            # rev H: 1.25 mm steel between the root (R31.8) and the Ø2.5 keys at R34.3
 POST_R, POST_D = 21.0, 8.0   # turned steel spacer tubes, Ø6 pilots (review r2 #4)
 
 # ---- bought parts
