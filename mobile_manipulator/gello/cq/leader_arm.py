@@ -708,6 +708,7 @@ def H(shape):
 # carries it, the nose seat stops +x, and an open-side rear stop behind the boat stops -x (the cable runs along the C side, kept free).
 # Superseded (rev6b-6m): PARK = {'J2': 85, 'J3': -150, 'J4': -25}, tool line down, cradle on the C's side post.
 PARK = {'J2': 96, 'J3': -176, 'J4': 80}       # rev6n park_search3: boat bottom z ~44, x ~310..388; J3 3.5 and J4 8 from their stops
+REST_RELIEF = ((325.5, 334.0), (8.5, 14.0), (43.3, 54.0))   # world x / |y| / z at PARK: seat front-corner relief pockets (12-18, K-COPYCOINCIDE1)
 PARK_SWEEP = 4.0                             # deg of J2 lift swept into the seat (~22 mm rise at the boat)
 SEAT_C, SEAT_W, SEAT_D, SEAT_REAR = 1.0, 4.0, 9.0, 6.0   # clearance, wall, wall height above the boat bottom, rear stop length
 BASE_X1 = 110.0                              # rev6n: base foot front end (was the old cradle column at x ~ 250)
@@ -760,6 +761,12 @@ def rest_parts():
     stand = blkw.fuse(pl).fuse(plate).cut(cut)
     for x in xm:
         stand = stand.cut(cyl(M5_CLR, Z_MOUNT - 1, Z_MOUNT + REST_PLATE_T + 1, x, 0).val())
+    # 12-18 (K-COPYCOINCIDE1): the y-shifted copies slide the cup foot's R3 rounds along themselves, and with the nose tori they leave
+    # 0.5 mm2 sliver faces at the seat's front-lower corners (STEP invalid, open mesh edges). Two relief pockets remove those corners.
+    for sg in (1, -1):
+        y0, y1 = sorted((sg * REST_RELIEF[1][0], sg * REST_RELIEF[1][1]))
+        rx, rz = REST_RELIEF[0], REST_RELIEF[2]
+        stand = stand.cut(box(rx[1] - rx[0], y1 - y0, rz[1] - rz[0], ((rx[0] + rx[1]) / 2, (y0 + y1) / 2, (rz[0] + rz[1]) / 2)).val())
     stand = stand.clean()
     assert stand.isValid() and len(stand.Solids()) == 1, 'rest stand (K-FUSE1): %d solids' % len(stand.Solids())
     inf = dict(park=PARK, sweep_deg=PARK_SWEEP, x=[round(bw.xmin - 21.0, 1), round(bw.xmax + 21.0, 1)], M5_x=[round(x, 1) for x in xm],
