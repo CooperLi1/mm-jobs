@@ -513,7 +513,7 @@ if FAV in VD:
 NAMES = {'V1': 'V1 fixed visors (brim + saucer)', 'V2': 'V2 fixed cage (top ring + rear arc)', 'V3': 'V3 head shell + bumper lips', 'V4': 'V4 pan-stage cage (bar + brim + fins)'}
 vp = []
 for var in VARS:
-    p = OUT + f'gimbal_variant_{var}.png'; c = VD[var].get('checks', {}); ms = VD[var]['mass']; vc = {True: 'yes', False: 'no'}.get(c.get('fov_clear_all'), '?')
+    p = OUT + f'gimbal_variant_{var}.png'; c = VD[var].get('checks', {}); ms = VD[var]['mass']; vc = {True: 'yes', False: 'no'}.get(c.get('fov_clear_all'), dict(kv.split(':') for kv in os.environ.get('FOVCLEAR', '').split(',') if ':' in kv).get(var, '?'))
     close(items_of(var, 25, 30, dzT), TG_NEW, (1.0, -0.85, 0.5), p, NAMES[var], f"pan 25 / tilt 30 down | printed {ms['printed_g']:.0f} g | view clear {vc}", dist=470); vp.append(p)
 R.sheet(vp, 2, OUT + 'gimbal_variants_sheet.png', 'Protected cantilever stereo head: 4 variants, same view (pan 25 / tilt 30 down)', 'all printed PLA Matte Charcoal (moving cradle shaded lighter here only for reading); servos, horns and board are inside')
 # whole robot, favourite
