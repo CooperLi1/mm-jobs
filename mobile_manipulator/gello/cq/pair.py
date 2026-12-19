@@ -11,7 +11,7 @@ RIGHT ARM = the y-mirror of the left (the follower's right arm is a y-mirror, SC
 
 PAIR BASE (one per pair; robot left arm at +y):
 - J1 spacing 476 (follower, SCOPE 1), so the arms sit at y +-238.
-- Each arm keeps its own foot on its own 2020 bar along x (300 long, the existing 3 x M5 hammer-nut pattern), x -105 .. 195.
+- Each arm keeps its own foot on its own 2020 bar along x (rev6n: 500 long, x -105 .. 395, so the separate rest stand sits on it too; was 300), 3 x M5 hammer nuts + 2 for the stand.
 - One 2020 cross bar along y (600), x -125 .. -105, under the rear ends.
 - Each T-joint gets a flat 2020 T joining plate (3 mm, 3 + 2 M5 hammer nuts) on top.
 - 2 C-clamps at the cross bar's outboard ends hold it to the desk. Desk = the bars' underside, z = Z_MOUNT - 20.
@@ -100,15 +100,18 @@ def place(side, q):
 ZB0, ZB1 = LA.Z_MOUNT - 20.0, LA.Z_MOUNT
 def box(dx, dy, dz, c): return cq.Workplane().box(dx, dy, dz).translate(c).val()
 XC0 = -125.0
-base = {'base_xbar_L': box(300, 20, 20, (XC0 + 20 + 150, YJ1, (ZB0 + ZB1) / 2)),
-        'base_xbar_R': box(300, 20, 20, (XC0 + 20 + 150, -YJ1, (ZB0 + ZB1) / 2)),
+BAR_L = 500.0      # rev6n: was 300; the rest stand needs x up to ~395
+base = {'base_xbar_L': box(BAR_L, 20, 20, (XC0 + 20 + BAR_L / 2, YJ1, (ZB0 + ZB1) / 2)),
+        'base_xbar_R': box(BAR_L, 20, 20, (XC0 + 20 + BAR_L / 2, -YJ1, (ZB0 + ZB1) / 2)),
         'base_ybar': box(20, 600, 20, (XC0 + 10, 0, (ZB0 + ZB1) / 2))}
 for s in (1, -1):
     tp = box(20, 80, 3, (XC0 + 10, s * YJ1, ZB1 + 1.5)).fuse(box(40, 20, 3, (XC0 + 20 + 20, s * YJ1, ZB1 + 1.5)))     # flat T plate
     base['base_tplate_%s' % ('L' if s > 0 else 'R')] = tp
     base['base_clamp_%s' % ('L' if s > 0 else 'R')] = box(30, 26, 40, (XC0 + 10, s * 275.0, ZB1 + 20))               # C-clamp frame + pad above the bar
 foot_x = LA.info['base']['foot_x']
-assert XC0 + 20 + 300 >= foot_x[1] and XC0 + 20 <= foot_x[0] - 20, ('foot not on the bar', foot_x)
+assert XC0 + 20 + BAR_L >= foot_x[1] and XC0 + 20 <= foot_x[0] - 20, ('foot not on the bar', foot_x)
+rest_x = LA.info['base']['rest_stand']['x']
+assert XC0 + 20 <= rest_x[0] and rest_x[1] <= XC0 + 20 + BAR_L, ('rest stand not on the bar', rest_x)
 
 def allowed(a, b):
     a, b = a[2:], b[2:]
@@ -128,7 +131,7 @@ def check(placed, pairs_filter=None):
         if v > 1.0: res.append((a, b, round(v, 1), bb))
     return res
 
-report = {'qR_rule': 'q_R = (-J1, J2, J3, J4, -J5, -J6)', 'J1_spacing': 2 * YJ1, 'base_x_bars': [XC0 + 20, XC0 + 320], 'foot_x': foot_x}
+report = {'qR_rule': 'q_R = (-J1, J2, J3, J4, -J5, -J6)', 'J1_spacing': 2 * YJ1, 'base_x_bars': [XC0 + 20, XC0 + 20 + BAR_L], 'rest_x': rest_x, 'foot_x': foot_x}
 BOARD_FITS = ('_m2_',)       # M2 self-tappers go through the board's clearance holes (modelled in the clearance) - none expected
 # 1. right arm alone (all pairs incl. board / own module), left board pairs for reference
 for p in ('zero', 'ready', 'reach', 'fold', 'side', 'park'):
@@ -182,7 +185,7 @@ hand = {}
 printed = dict(links)
 for k, f in [('shared_cover_frame', LA.cover_frame), ('shared_cover_lid', LA.cover_lid), ('shared_magnet_cap', LA.magnet_cap), ('shared_outer_spacer', LA.outer_spacer)]:
     printed[k] = val(f())
-printed['handle_clamp'] = val(LA.EXTRA[6]['handle_clamp']); printed['handle_cbody'] = val(LA.EXTRA[6]['handle_cbody']); (printed.__setitem__('cable_keeper', LA.cable_keeper(LA.NECK)[0]) if not LA.ZIPTIE else None)
+printed['rest_stand'] = val(LA.EXTRA[0]['rest_stand']); printed['handle_clamp'] = val(LA.EXTRA[6]['handle_clamp']); printed['handle_cbody'] = val(LA.EXTRA[6]['handle_cbody']); (printed.__setitem__('cable_keeper', LA.cable_keeper(LA.NECK)[0]) if not LA.ZIPTIE else None)
 for k, s in printed.items():
     if ONLY and not any(k.startswith(t) for t in ONLY): continue
     r = principal_mirror_overlap(s)

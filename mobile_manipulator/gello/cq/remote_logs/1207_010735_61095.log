@@ -1,0 +1,4 @@
+  File "/Users/yl526/helpfulcad/mobile_manipulator/cad/gello/cq/check_arm.py", line 153
+    global ZOOM, TITLE
+    ^^^^^^^^^^^^^^^^^^
+SyntaxError: name 'ZOOM' is assigned to before global declaration

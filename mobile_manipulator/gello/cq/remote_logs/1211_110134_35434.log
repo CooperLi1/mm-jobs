@@ -1,0 +1,7 @@
+rc=0
+/Users/yl526/Documents/ChatGPT/cad/products/cadquery-workshop/.venv/lib/python3.11/site-packages/cadquery/utils.py:82: FutureWarning: save will be removed in the next release.
+  warn(f"{f.__name__} will be removed in the next release.", FutureWarning)
+ready {'turret': 4.0, 'upper arm': 3.5, 'forearm': 3.5, 'wrist': 3.5, 'guard': 4.5, 'cup foot': 2.55}
+/Users/yl526/helpfulcad/mobile_manipulator/cad/gello/cq/render_pretty.py:12: DeprecationWarning: Call to deprecated method SetCells. (Use ImportLegacyFormat or SetData instead.) -- Deprecated since version 9.6.0.
+  ca = vtk.vtkCellArray(); ca.SetCells(len(F), numpy_to_vtkIdTypeArray(np.hstack([np.full((len(F), 1), 3), F]).astype(np.int64).ravel(), deep=True)); pd.SetPolys(ca)
+done

@@ -498,7 +498,14 @@ GR1, GR2, GE = 40.0, 40.0, 4.5
 # top arm from the hub stub out over the thumb to y = YS, side post down OUTSIDE the back of the hand (+y = outboard on the left arm),
 # bottom arm back under the cup into the cup foot. Section CW (in plane) x CT (along x).
 XP, YS, CW, CT, CR = -24.0, 58.0, 18.0, 18.0, 20.0   # rev6d: CW 16 -> 18 = stub / foot height, no steps (12-14 review)
-LAPT, LAP_Y = 16.0, (7.0, 19.0)   # rev6h: lap x -49..-33, y -9..26; nuts in SIDE-ENTRY slots at x -42..-39.4 from the lap's +z face (the y 6 back-face pocket of rev6g sat sealed under the neck: review 12-14 #1); M3x25   # rev6g: lap 7 -> 14 thick (torsion), screws in toward the neck, M3x30 heads counterbored 3 into the C (review 12-14 #2).   # rev6d: C body screwed to the hub stub's lap plate, 2 x M3x25 along x at z 0 (12-14 review: prints apart, both on their best face)   # YS 52 -> 58 (12-14 Astra: hand cleared the rest cradle's inner wall by 0.17 mm)  # rev5: top / bottom bend radius of the guard's centreline, edge rounding (12 thick -> nearly oval)
+C_SIDE = -1                  # rev6n (user 12-18: "itd be more intuitive for u to put ur hand on the open side"): the C (top arm, side post,
+                             # bottom arm), the lap and the cable route move to the INBOARD side (-y on the left arm, i.e. the fingertip side);
+                             # the back of the hand now faces the open side. Applied as a y-mirror of those parts (cup / clamp / Nunchuk stay).
+def _MY(sh):
+    return sh.mirror('XZ') if (C_SIDE < 0 and sh is not None) else sh
+LAPT, LAP_Y0 = 16.0, (7.0, 19.0)
+LAP_Y = tuple(C_SIDE * y for y in LAP_Y0)
+LAPT_UNUSED = None   # rev6h: lap x -49..-33, y -9..26; nuts in SIDE-ENTRY slots at x -42..-39.4 from the lap's +z face (the y 6 back-face pocket of rev6g sat sealed under the neck: review 12-14 #1); M3x25   # rev6g: lap 7 -> 14 thick (torsion), screws in toward the neck, M3x30 heads counterbored 3 into the C (review 12-14 #2).   # rev6d: C body screwed to the hub stub's lap plate, 2 x M3x25 along x at z 0 (12-14 review: prints apart, both on their best face)   # YS 52 -> 58 (12-14 Astra: hand cleared the rest cradle's inner wall by 0.17 mm)  # rev5: top / bottom bend radius of the guard's centreline, edge rounding (12 thick -> nearly oval)
 XF = 68.0                    # rev6: front post centre, inner face 59 = 24 ahead of C / Z (finger room 22). rev3-5: 76 (inner face 65: ~30 in front of the C / Z buttons, which reach H x ~35)
 CUP_U, CUP_W = 22.0, 3.0     # cup height up the tail, wall
 CUP_C, CUP_GAP = 0.75, 2.0   # radial clearance on the scanned section; half the take-up gap at the split (slack 1.5 < gap 4)
@@ -607,7 +614,7 @@ def handle_parts():
     # rev6g: the 12 x 18 stub is gone: a round d20 neck from the hub face (r 10.3, on its flat) into a 14 mm lap (review 12-14 #2)
     neck = (cq.Workplane('XZ').moveTo(0, 0).lineTo(0, 10.3).spline([(2.5, 9.4), (xl0 - HX0 - 2.5, 8.3), (xl0 - HX0, 9.0)], tangents=[(0.3, -1), (0.35, 1)], includeCurrent=True).lineTo(xl0 + 1.0 - HX0, 9.0)   # rev6h: waist d16.6, flares into the lap (built-in root blend, d18 = lap height)
             .lineTo(xl0 + 1.0 - HX0, 0).close().revolve(360, (0, 0, 0), (1, 0, 0)).translate((HX0, 0, 0)).val())
-    lap = box(LAPT, 26.0 + CW / 2, FS, (xl0 + LAPT / 2, (26.0 - CW / 2) / 2, 0.0)).edges('|X').fillet(8.5).edges('#X').fillet(1.5).val()   # y -9..26
+    lap = _MY(box(LAPT, 26.0 + CW / 2, FS, (xl0 + LAPT / 2, (26.0 - CW / 2) / 2, 0.0)).edges('|X').fillet(8.5).edges('#X').fillet(1.5).val())   # y -9..26 (rev6n: mirrored by C_SIDE)
     holes = [cq.Workplane('YZ').center(y, 0.0).circle(M3_CLR / 2).extrude(LAPT + CT + 2.0).translate((xl0 - 1.0, 0, 0)).val() for y in LAP_Y]
     XN0 = XP - CT / 2 - 9.0                                                    # nut slot x -42..-39.4 (2.6), clear of the neck root fillet (x < -46)
     pockets = [box(2.6, NUT_AF, 12.6, (XN0 + 1.3, y, 2.705)).val() for y in LAP_Y]   # 12-15 Astra #5: floor -3.005 -> -3.595 (nut corner at -3.175)                 # AF 5.7 slot from z +9 down to z -3: the nut drops in from the top
@@ -628,7 +635,7 @@ def handle_parts():
         if r_.isValid() and r_.Volume() > 0.98 * cb.Volume(): cb = r_; ROUND['C top-arm end'] = 1.5
         else: ROUND['C top-arm end'] = 'sharp (fillet invalid)'
     except Exception: ROUND['C top-arm end'] = 'sharp (fillet failed)'
-    guard = cb
+    guard = _MY(cb)                                                           # rev6n C_SIDE
     # cup foot along x under the cup (widens 12 -> 24 in plan), from just behind the C's bottom arm to the cup front
     # pad: web from the bottom bar up the cup's FRONT half (x_N > XC + CUP_GAP), 24 wide (|y_N| <= 12: clear of the lug nut pockets
     # at |y| 14.8..21), from below the bar to the cup top. 12-08 cut-face renders: a pad only to u -4 / u 2 left the cup's curved front
@@ -657,7 +664,7 @@ def handle_parts():
     zpk = -40.0                                                               # rev6f: above the park cradle (fork top z -61.5)
     k2 = [tm(sh, ((0, 1, 0), (0, 0, 1), (1, 0, 0)), (XP - CT / 2, YS, zpk)) for sh in cable_keeper(CW, CT)]       # x -> +z, y -> +x, z -> +y: screw into the outer face
     k3 = [tm(sh, ((0, 1, 0), (1, 0, 0), (0, 0, -1)), (XP - CT / 2, 30.0, zbar)) for sh in cable_keeper(CW, CT)]   # rev6h keeper 3: bottom arm back face, screw into the bottom face (review #4)
-    cbody = guard.fuse(boat).fuse(_N(front)).fuse(padH).cut(_N(cav)).cut(_N(cyl(8.0, -30.0, 0.1, cx0, 0).val())).cut(k1[2]).cut(k2[2]).cut(k3[2])
+    cbody = guard.fuse(boat).fuse(_N(front)).fuse(padH).cut(_N(cav)).cut(_N(cyl(8.0, -30.0, 0.1, cx0, 0).val())).cut(_MY(k1[2])).cut(_MY(k2[2])).cut(_MY(k3[2]))
     for h in holes: cbody = cbody.cut(h)
     for y in LAP_Y:                                                           # M3x30 heads counterbored 3 into the C's front face
         cbody = cbody.cut(cq.Workplane('YZ').center(y, 0.0).circle(3.3).extrude(4.0).translate((XP + CT / 2 - 3.0, 0, 0)).val())
@@ -691,60 +698,73 @@ def handle_parts():
 def H(shape):
     return shape.translate(cq.Vector(XS, 0, ZJ4))
 
-# ------------------------------------------------------------------ rest: the D-guard's front post lies in a cradle on a post in front of the base
-# PARK (park_search2.py): tool line pointing DOWN (J2 + J3 + J4 = -90). The D-guard then stands in the xz plane with its front
-# post horizontal at the bottom (world z ~ 37..59, x ~ 48..240); the Nunchuk lies above it, pointing back at the base.
-PARK = {'J2': 85, 'J3': -150, 'J4': -25}     # rev6b: lowest cradle for the C's side post (park search 12-14: cradle z 67, was 197 with the old pose). rev3-6: 100 / -135 / -55
-FORK_L, FORK_C, FORK_W, FORK_D = 30.0, 1.5, 4.0, 14.0    # cradle length along the post, clearance, wall, wall height (post is 22)
-HEEL_Z = 75.0    # rev6d: heel below the fork along the post, seats the C's bottom bend (12-14 review: J4 was held by friction only)
-def _rest_cutter():
-    """H frame: the C's outline grown FORK_C, as a prism along x through the cradle (open toward -x = up at PARK), clipped to the cradle."""
-    zbar = ZB - 4.0 - FS / 2 - 1.0; xo = XP + CT / 2; zm = zbar / 2
-    e, _c, _s = ribbon((-CW / 2, 0.0), 0, [('L', YS - CR + CW / 2), ('A', CR, -90), ('L', -zbar - 2 * CR), ('A', CR, -90), ('L', YS - CR)], [(0, CW / 2 + FORK_C)])
-    tc = FORK_D + FORK_C + 1.0
-    c = cq.Solid.extrudeLinear(cq.Wire.assembleEdges(e), [], cq.Vector(0, 0, tc)).translate(cq.Vector(0, 0, -tc / 2))
-    c = c.rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), 90).rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), 90).translate(cq.Vector(xo + FORK_C - tc / 2, 0, 0))
-    # rev6g lead-in (review 12-14 #8, LESSONS C8): 4 x 45 deg chamfer round the mouth (H x = xo - FORK_D, up at PARK), fork + heel seat
-    e2, _c, _s = ribbon((-CW / 2, 0.0), 0, [('L', YS - CR + CW / 2), ('A', CR, -90), ('L', -zbar - 2 * CR), ('A', CR, -90), ('L', YS - CR)], [(0, CW / 2 + FORK_C + 4.5)])
-    e3, _c, _s = ribbon((-CW / 2, 0.0), 0, [('L', YS - CR + CW / 2), ('A', CR, -90), ('L', -zbar - 2 * CR), ('A', CR, -90), ('L', YS - CR)], [(0, CW / 2 + FORK_C)])
-    w3 = cq.Wire.assembleEdges(e3).translate(cq.Vector(0, 0, 4.5))
-    li = cq.Solid.makeLoft([cq.Wire.assembleEdges(e2), w3], True)                                      # local z -> H x; 45 deg ruled
-    li = li.rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), 90).rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), 90).translate(cq.Vector(xo - FORK_D - 0.5, 0, 0))
-    assert li.isValid() and li.Volume() > 1000, 'fork lead-in taper'
-    c = c.fuse(li)
-    clip = box(tc + 2.0, 40.0, FORK_L + HEEL_Z + 4.0, (xo + FORK_C - tc / 2, YS + 5.0, zm + FORK_L / 2 - (FORK_L + HEEL_Z) / 2)).val()
-    return c.intersect(clip)
+# ------------------------------------------------------------------ rest rev6n (user 12-18: "make it so the rest is with the wrist straight forward,
+# rather than off to the side"): tool line LEVEL (J2 + J3 + J4 = 0), J5 = J6 = 0, so the handle stands upright the way it is held and points +x.
+# A level tool line puts the handle >= ~290 ahead of J1 (J4 can't come back past x ~125 with the elbow over the base; park_search3), past
+# the base print (bed 340) and the old 300 bar. So the cradle is a SEPARATE print, the 'rest stand', on the arm's own 2020 bar (now 500
+# long, x -105 .. 395) with 2 x M5x12 into hammer nuts. The old cradle / heel / column on the base are gone (base foot shortened to x 110).
+# Seat = a block under the cup foot ('boat', in the J5 / J6 plane y 0, K-PARKREST1) cut by the handle's lower part swept over the last
+# PARK_SWEEP deg of J2 (the park procedure lowers J2 only), grown 1.0 in x / y: the handle drops straight in along its own arc, the floor
+# carries it, the nose seat stops +x, and an open-side rear stop behind the boat stops -x (the cable runs along the C side, kept free).
+# Superseded (rev6b-6m): PARK = {'J2': 85, 'J3': -150, 'J4': -25}, tool line down, cradle on the C's side post.
+PARK = {'J2': 96, 'J3': -176, 'J4': 80}       # rev6n park_search3: boat bottom z ~44, x ~310..388; J3 3.5 and J4 8 from their stops
+PARK_SWEEP = 4.0                             # deg of J2 lift swept into the seat (~22 mm rise at the boat)
+SEAT_C, SEAT_W, SEAT_D, SEAT_REAR = 1.0, 4.0, 9.0, 6.0   # clearance, wall, wall height above the boat bottom, rear stop length
+BASE_X1 = 110.0                              # rev6n: base foot front end (was the old cradle column at x ~ 250)
+REST_PLATE_T = 8.0                           # rest stand foot plate on the bar
+
+def _seat_piece():
+    """H frame: the handle's lower part (C-body + clamp + Nunchuk tail) below the boat's mid-height + SEAT_D + 2."""
+    hp = handle_parts(); zbar = ZB - 4.0 - FS / 2 - 1.0
+    lim = box(400.0, 300.0, 40.0, (0, 0, zbar - FS / 2 + SEAT_D + 2.0 - 20.0)).val()
+    sh = [hp['handle_cbody'], hp['handle_clamp'], hp['nunchuk_clone_envelope']]
+    out = None
+    for v in sh:
+        try:
+            c = v.intersect(lim)
+            if c.Volume() > 1.0: out = c if out is None else out.fuse(c)
+        except Exception: pass
+    return out.clean(), zbar
 
 def rest_parts():
-    """cradle (H frame around the C's side post, open toward the hub) + heel under the bottom bend, moved to PARK, + a column to the foot.
-    rev6d: at PARK the post runs along world x and J4's gravity torque (with the J2 / J3 floor reaction, ~0.5 N.m) slides the post along
-    the slot toward its bottom bend; the heel's concave seat (the bend's outer R28 + FORK_C) stops it. Entry is still a straight drop:
-    the heel is a prism along H x, and lowering J2 brings the bend toward the seat from the far side."""
-    zbar = ZB - 4.0 - FS / 2 - 1.0; xo = XP + CT / 2; zm = zbar / 2              # rev6b: the C's side post (CW wide in y) at y = YS
-    fork = box(FORK_D + FORK_C + FORK_W, CW + 2 * (FORK_C + FORK_W), FORK_L, (xo + (FORK_C + FORK_W - FORK_D) / 2, YS, zm)).edges().fillet(3.0).val()
-    y0h = YS - CW / 2 + 2.0; y1h = YS + CW / 2 + FORK_C + FORK_W                  # heel: post's inner face + 2 .. outer wall
-    heel = box(FORK_D + FORK_C + FORK_W, y1h - y0h, HEEL_Z + 3.0, (xo + (FORK_C + FORK_W - FORK_D) / 2, (y0h + y1h) / 2, zm - FORK_L / 2 - HEEL_Z / 2 + 1.5)).edges().fillet(3.0).val()
-    fork = fork.fuse(heel).cut(_rest_cutter())
-    fork = fork.clean()
-    assert len(fork.Solids()) == 1, 'cradle + heel (K-FUSE1)'
+    """rest stand (world, at PARK): seat block + plinth + foot plate on the bar, cut by the swept handle. Returns (stand, M5 x list, info)."""
+    piece, zbar = _seat_piece()
+    x0f = XP - CT / 2; bb = piece.BoundingBox()
+    zb = zbar - FS / 2                                                         # boat bottom (H)
+    xn = bb.xmax                                                              # nose front (H)
+    # seat block in H: under the boat, |y| <= 12 + C + W, from the rear stop to the nose + wall, up to the boat bottom + SEAT_D
+    yw = 12.0 + SEAT_C + SEAT_W
+    blk = box(xn + SEAT_C + SEAT_W - (x0f - SEAT_C - SEAT_REAR), 2 * yw, SEAT_D + 12.0,
+              ((xn + SEAT_C + SEAT_W + x0f - SEAT_C - SEAT_REAR) / 2, 0, zb + SEAT_D / 2 - 6.0)).edges('|Z').fillet(3.0).val()
+    # cable side: no rear stop where the cable leaves the cup floor and runs along the C's bottom-arm back face (C_SIDE side of y 3)
+    cab = box(40.0, 40.0, 60.0, (x0f - 20.0 + 0.01, C_SIDE * (20.0 - 3.0), zb))
+    blk = blk.cut(cab.val())
     loc = pose_locs(PARK)[6]
-    forkw = H(fork).moved(loc)
-    pf = cq.Vertex.makeVertex(XS + xo + FORK_C + FORK_W, YS, ZJ4 + zm).moved(loc); P = (pf.X, pf.Y, pf.Z)
-    zf, zt = Z_MOUNT + FOOT_T - 1.0, P[2] + 1.0; h = zt - zf                      # rev5: turned column, wide at the foot
-    post = (cq.Workplane('XZ').moveTo(0, zf).lineTo(16.5, zf).spline([(11.6, zf + 0.5 * h), (11.0, zt)], tangents=[(-0.8, 0.6), (0, 1)], includeCurrent=True)
-            .lineTo(0, zt).close().revolve(360, (0, 0, 0), (0, 1, 0)).translate((P[0], P[1], 0)).val())
-    # rev6g heel gusset (review 12-14 #5): 6 thick web in world x-z under the heel's outer half, from the foot up to the heel's underside;
-    # rev6h: full heel width, up to 4 mm from the heel tip; free edge ~44 deg (base prints foot down)
-    fb = forkw.BoundingBox(); zh = fb.zmin + 1.0
-    gw = fb.ymax - (P[1] - CW / 2 + 2.0) - 1.0; gy = fb.ymax - 0.5 - gw / 2                    # rev6h: the heel's full width (review #3), not a 6 mm web
-    g = (cq.Workplane('XZ').polyline([(P[0] + 4.0, zf), (P[0] - 10.0, zf), (fb.xmin + 4.0, zh), (P[0] + 4.0, zh)]).close()
-         .extrude(gw / 2, both=True).edges('|Y').fillet(2.0).translate((0, gy, 0)).val())
-    post = post.fuse(g)
-    return forkw, post, P
-
-def rest_slot():
-    """the cradle's open slot + heel seat at PARK, cut again after the column is fused under it."""
-    return H(_rest_cutter()).moved(pose_locs(PARK)[6])
+    blkw = H(blk).moved(loc)
+    # swept cutter: the handle piece at J2 = PARK .. PARK + PARK_SWEEP, copies shifted +-SEAT_C in world x / y (clearance), not in z (it sits on the floor)
+    cut = None
+    n = int(PARK_SWEEP / 0.25) + 1
+    for i in range(n):
+        q = dict(PARK); q['J2'] = PARK['J2'] + 0.25 * i
+        w = H(piece).moved(pose_locs(q)[6])
+        for dx, dy in ((0, 0), (SEAT_C, 0), (-SEAT_C, 0), (0, SEAT_C), (0, -SEAT_C)):
+            c = w.translate(cq.Vector(dx, dy, 0))
+            cut = c if cut is None else cut.fuse(c)
+    cut = cut.clean()
+    # plinth: from the block's underside down to the bar, + foot plate along the bar with 2 x M5 (bar top = Z_MOUNT, bar centred on y 0)
+    bw = blkw.BoundingBox()
+    zt = bw.zmin + 2.0
+    pl = box(bw.xlen - 6.0, bw.ylen - 6.0, zt - (Z_MOUNT + REST_PLATE_T) + 0.0, (bw.center.x, 0, (zt + Z_MOUNT + REST_PLATE_T) / 2)).edges('|Z').fillet(4.0).val()
+    xm = (bw.xmin - 14.0, bw.xmax + 14.0)
+    plate = box(xm[1] - xm[0] + 14.0, 30.0, REST_PLATE_T, ((xm[0] + xm[1]) / 2, 0, Z_MOUNT + REST_PLATE_T / 2)).edges('|Z').fillet(6.0).val()
+    stand = blkw.fuse(pl).fuse(plate).cut(cut)
+    for x in xm:
+        stand = stand.cut(cyl(M5_CLR, Z_MOUNT - 1, Z_MOUNT + REST_PLATE_T + 1, x, 0).val())
+    stand = stand.clean()
+    assert stand.isValid() and len(stand.Solids()) == 1, 'rest stand (K-FUSE1): %d solids' % len(stand.Solids())
+    inf = dict(park=PARK, sweep_deg=PARK_SWEEP, x=[round(bw.xmin - 21.0, 1), round(bw.xmax + 21.0, 1)], M5_x=[round(x, 1) for x in xm],
+               seat_floor_z=round(cq.Vertex.makeVertex(XS, 0, ZJ4 + zb).moved(loc).Z, 1))
+    return stand, list(xm), inf
 
 # ------------------------------------------------------------------ cable keepers (rev3): one printed C-clip + 1 screw each
 # The 12-way 1.27 ribbon (15.2 wide) and the Nunchuk's round cable (~3.5) lie flat on a beam's SIDE face (22 tall); the clip hooks
@@ -791,12 +811,14 @@ def build_links():
     O1z = J['J1']['O'][2]
     # mounting face Z_MOUNT sits below the J1 lid so the IDC plug + ribbon fit under it (the J1-axis offset is kinematically free)
     zw1 = O1z - HZ0                                      # wall top = J1 housing hub-side face
-    cup, post, P_floor = rest_parts()                 # rev3: a cradle under the D-guard's front post
+    stand, rest_m5x, rest_inf = rest_parts()           # rev6n: separate rest stand on the bar (EXTRA[0]), no cradle on the base
+    EXTRA[0]['rest_stand'] = stand
+    P_floor = (BASE_X1 - 16.0, 0.0, 0.0)              # rev6n: only sets the base outline's front end now
     xf1 = P_floor[0] + 16.0
     # rev5: plan outline = one closed spline, wide round J1, waist, small round end under the cradle
-    yc = P_floor[1]                                                       # rev6b: the cradle sits at the C's side post (y = YS at park)
+    yc = 0.0                                                              # rev6n: symmetric front end (no cradle)
     half = [(-40.0, 26.0), (-15.0, 30.0), (15.0, 30.0), (40.0, 26.5), (78.0, 17.5)]
-    endp = [(P_floor[0] - 34.0, 15.5, 0.55), (P_floor[0] - 4.0, 18.0, 1.0)]
+    endp = [(BASE_X1 - 12.0, 14.0, 0.0)]                                  # rev6n: short round front end (no cradle column)
     outl = [(-58.0, 0.0)] + half + [(x, h + k * yc) for x, h, k in endp] + [(xf1 + 2.0, yc)] + [(x, -h) for x, h, k in reversed(endp)] + [(x, -y) for x, y in reversed(half)]
     plan = lambda z0, z1: cq.Workplane().spline(outl, periodic=True).close().extrude(z1 - z0).translate((0, 0, z0))
     foot = plan(Z_MOUNT, Z_MOUNT + FOOT_T).faces('>Z').edges().fillet(3.0)
@@ -808,10 +830,9 @@ def build_links():
                                                                       # (the 38 frame and the 43.9 lid lugs pass through with 0.4 / 1.05 a side)
     M5X = [-42.0, 38.0, P_floor[0] - 26.0]; M5Y = [0.0, 0.0, 0.0]          # all three on the 2020 rail at y 0 (12-14 Astra: y 36 missed it)
     foot = foot.cut(cq.Workplane().pushPoints(list(zip(M5X, M5Y))).circle(M5_CLR / 2).extrude(FOOT_T + 2).translate((0, 0, Z_MOUNT - 1))).val()
-    info['base'] = dict(M5_x=M5X, M5_y=M5Y, rest_floor=[round(v, 1) for v in P_floor], foot_x=(-58.0, round(xf1, 1)))
-    forkcut = rest_slot()
+    info['base'] = dict(M5_x=M5X, M5_y=M5Y, foot_x=(-58.0, round(xf1, 1)), rest_stand=rest_inf)
     frame_gap = box(46.0, SQ + 0.8, O1z - (Z_MOUNT - 1.0), (0, 0, (O1z + Z_MOUNT - 1.0) / 2))   # rev6m #8: walls 0.4 clear of the J1 frame below the housing face
-    L['link0_base'] = one('link0', fuse(h1, *walls, foot, cup, post).cut(W(module_relief(), 'J1')).cut(forkcut).cut(frame_gap.val()))
+    L['link0_base'] = one('link0', fuse(h1, *walls, foot).cut(W(module_relief(), 'J1')).cut(frame_gap.val()))
     # ---- link 1: turret = J1 hub (+ stop tab) + post up to the J2 housing (inboard of the upper arm plane)
     h2, info['J2'] = housing_for('J2', (1, 0, 0))
     hub1 = W(hub_disc(info['J1']['a0']), 'J1')
@@ -947,7 +968,8 @@ def main():
     for k, f in [('cover_frame', cover_frame), ('cover_lid', cover_lid), ('magnet_cap', magnet_cap), ('outer_spacer', outer_spacer)]:
         cq.exporters.export(f(), os.path.join(OUT, 'parts', 'shared_' + k + '.step'))
     cq.exporters.export(cq.Workplane().add(EXTRA[6]['handle_clamp']), os.path.join(OUT, 'parts', 'handle_clamp.step'))
-    cq.exporters.export(cq.Workplane().add(EXTRA[6]['handle_cbody']), os.path.join(OUT, 'parts', 'handle_cbody.step'))   # rev6d: prints back face (x -33) down
+    cq.exporters.export(cq.Workplane().add(EXTRA[6]['handle_cbody']), os.path.join(OUT, 'parts', 'handle_cbody.step'))
+    cq.exporters.export(cq.Workplane().add(EXTRA[0]['rest_stand']), os.path.join(OUT, 'parts', 'rest_stand.step'))   # rev6n: separate print, plate down
     if not ZIPTIE: cq.exporters.export(cq.Workplane().add(cable_keeper(NECK)[0]), os.path.join(OUT, 'parts', 'cable_keeper.step'))   # x4 per arm (links 2 / 3, 22 tall)
     if not ZIPTIE: cq.exporters.export(cq.Workplane().add(cable_keeper(FS)[0]), os.path.join(OUT, 'parts', 'cable_keeper_18.step'))   # x1 per arm (handle hub stub, 18 tall; 12-14 Astra)
     locs = pose_locs(POSES[pose])

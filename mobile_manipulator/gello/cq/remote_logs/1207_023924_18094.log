@@ -1,0 +1,12 @@
+zero interferences: []
+ready interferences: []
+reach interferences: []
+fold interferences: []
+side interferences: []
+module interferences: []
+done
+  pod top fillet skipped: There are no suitable edges for chamfer or fillet
+zero leader-vs-follower distance (mm): {'J2': 0.0, 'J3': 0.0, 'J4': 0.0, 'J5': 0.0, 'grip': 0.0}
+ready leader-vs-follower distance (mm): {'J2': 0.0, 'J3': 0.0, 'J4': 0.0, 'J5': 0.0, 'grip': 0.0}
+reach leader-vs-follower distance (mm): {'J2': 0.0, 'J3': 0.0, 'J4': 0.0, 'J5': 0.0, 'grip': 0.0}
+done

@@ -1,0 +1,22 @@
+/Users/yl526/Documents/ChatGPT/cad/products/cadquery-workshop/.venv/lib/python3.11/site-packages/cadquery/utils.py:82: FutureWarning: save will be removed in the next release.
+  warn(f"{f.__name__} will be removed in the next release.", FutureWarning)
+zero interferences: [('link1_turret', 'link2_upper', 23.4, [9.0, 10.2, 47.0, 11.8, 22.2, 48.4]), ('link2_upper', 'link3_forearm', 195.0, [162.9, 26.4, 69.6, 168.7, 38.4, 74.5]), ('link4_wrist', 'link5_roll', 61.2, [344.0, 49.2, 125.0, 355.0, 65.0, 125.8]), ('link5_roll', 'link6_handle', 24.8, [398.8, 48.9, 79.9, 399.8, 75.1, 84.9])]
+Traceback (most recent call last):
+  File "/Users/yl526/helpfulcad/mobile_manipulator/cad/gello/cq/check_arm.py", line 141, in <module>
+    render(placed, p, views=(('iso', 25, -60), ('side', 0, -90)) if p != 'zero' else (('iso', 25, -60), ('side', 0, -90), ('top', 90, -90)))
+  File "/Users/yl526/helpfulcad/mobile_manipulator/cad/gello/cq/check_arm.py", line 125, in render
+    ax.add_collection3d(Poly3DCollection([V[list(f)] for f in F], facecolors=[col], edgecolors='none', alpha=1.0,
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yl526/Documents/ChatGPT/cad/products/cadquery-workshop/.venv/lib/python3.11/site-packages/mpl_toolkits/mplot3d/art3d.py", line 1296, in __init__
+    kwargs['edgecolors'] = _shade_colors(
+                           ^^^^^^^^^^^^^^
+  File "/Users/yl526/Documents/ChatGPT/cad/products/cadquery-workshop/.venv/lib/python3.11/site-packages/mpl_toolkits/mplot3d/art3d.py", line 1752, in _shade_colors
+    colors = norm(shade)[:, np.newaxis] * color
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+  File "/Users/yl526/Documents/ChatGPT/cad/products/cadquery-workshop/.venv/lib/python3.11/site-packages/numpy/ma/core.py", line 4343, in __mul__
+    return multiply(self, other)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yl526/Documents/ChatGPT/cad/products/cadquery-workshop/.venv/lib/python3.11/site-packages/numpy/ma/core.py", line 1060, in __call__
+    result = self.f(da, db, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: operands could not be broadcast together with shapes (1280,1) (0,4) 

@@ -1,0 +1,9 @@
+/Users/yl526/Documents/ChatGPT/cad/products/cadquery-workshop/.venv/lib/python3.11/site-packages/cadquery/utils.py:82: FutureWarning: save will be removed in the next release.
+  warn(f"{f.__name__} will be removed in the next release.", FutureWarning)
+zero interferences: []
+ready interferences: []
+reach interferences: []
+fold interferences: []
+side interferences: []
+module interferences: []
+done

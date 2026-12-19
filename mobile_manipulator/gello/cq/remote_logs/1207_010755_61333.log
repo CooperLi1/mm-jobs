@@ -1,0 +1,24 @@
+/Users/yl526/Documents/ChatGPT/cad/products/cadquery-workshop/.venv/lib/python3.11/site-packages/cadquery/utils.py:82: FutureWarning: save will be removed in the next release.
+  warn(f"{f.__name__} will be removed in the next release.", FutureWarning)
+zero interferences: []
+ready interferences: []
+reach interferences: []
+fold interferences: []
+side interferences: []
+module interferences: [('housing', 'hw_m3nut_0', 20.54, [11.9, 3.5, 41.1, 16.9, 6.0, 46.1]), ('housing', 'hw_m3nut_1', 20.54, [11.9, 3.5, 69.9, 16.9, 6.0, 74.9]), ('housing', 'hw_m3nut_2', 20.54, [-16.9, 3.5, 69.9, -11.9, 6.0, 74.9]), ('housing', 'hw_m3nut_3', 20.54, [-16.9, 3.5, 41.1, -11.9, 6.0, 46.1])]
+Traceback (most recent call last):
+  File "/Users/yl526/helpfulcad/mobile_manipulator/cad/gello/cq/check_arm.py", line 160, in <module>
+    c = v.intersect(keep)
+        ^^^^^^^^^^^^^^^^^
+  File "/Users/yl526/Documents/ChatGPT/cad/products/cadquery-workshop/.venv/lib/python3.11/site-packages/cadquery/occ_impl/shapes.py", line 4937, in intersect
+    return tcast(Compound, self._bool_op(self, toIntersect, intersect_op))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yl526/Documents/ChatGPT/cad/products/cadquery-workshop/.venv/lib/python3.11/site-packages/cadquery/occ_impl/shapes.py", line 1412, in _bool_op
+    return Shape.cast(op.Shape())
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yl526/Documents/ChatGPT/cad/products/cadquery-workshop/.venv/lib/python3.11/site-packages/cadquery/occ_impl/shapes.py", line 477, in cast
+    t = shapetype(obj)
+        ^^^^^^^^^^^^^^
+  File "/Users/yl526/Documents/ChatGPT/cad/products/cadquery-workshop/.venv/lib/python3.11/site-packages/cadquery/occ_impl/shapes.py", line 399, in shapetype
+    raise ValueError("Null TopoDS_Shape object")
+ValueError: Null TopoDS_Shape object

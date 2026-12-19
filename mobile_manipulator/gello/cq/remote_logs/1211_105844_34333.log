@@ -1,0 +1,13 @@
+rc=1
+    links = build_links()
+            ^^^^^^^^^^^^^
+  File "/Users/yl526/helpfulcad/mobile_manipulator/cad/gello/cq/leader_arm.py", line 635, in build_links
+    col = xz(slab('turret', e, 19.2, 4.0), yp)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yl526/helpfulcad/mobile_manipulator/cad/gello/cq/leader_arm.py", line 138, in slab
+    w = cq.Wire.assembleEdges(edges); assert w.IsClosed(), name
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yl526/Documents/ChatGPT/cad/products/cadquery-workshop/.venv/lib/python3.11/site-packages/cadquery/occ_impl/shapes.py", line 2982, in assembleEdges
+    return cls(wire_builder.Wire())
+               ^^^^^^^^^^^^^^^^^^^
+OCP.OCP.Standard.Standard_Failure: BRep_API: command not done

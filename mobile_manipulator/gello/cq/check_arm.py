@@ -86,9 +86,21 @@ def module_check():
         if frozenset((a, b)) in FITS or not overlap(bbs[a], bbs[b]):
             continue
         v = common_vol(parts[a], parts[b])
-        if v > 0.5:
+        if v > 0.5 and not thread_fit(a, b, v):
             res.append((a, b, round(v, 2), LAST_BB[0]))
     return res
+
+# rev6m: a screw modelled at full OD in its printed pilot overlaps it by the thread engagement only:
+# M3 (d 3.0) in a d2.5 pilot = pi*(1.5^2 - 1.25^2) = 2.16 mm2 x engaged length. Accept ONLY that pair (screw vs the part it threads into) and only
+# up to that volume + 5 %; anything larger is a real clash and is still reported (main 12-18, cloud gello_r6m stage A).
+THREAD_ENG = {'hubset': 2.16 * 6.0, 'brake_m3x8': 2.16 * 5.0}      # M3x6 set screw full length in the hub; M3x8 brake screw 5 engaged in the ear
+THREAD_OK = []
+def thread_fit(a, b, v):
+    for tag, lim in THREAD_ENG.items():
+        for s_, o_ in ((a, b), (b, a)):
+            if tag in s_ and (o_.startswith('link') or o_ in ('hub', 'housing')) and v <= lim * 1.05:
+                THREAD_OK.append((s_, o_, round(v, 2))); return True
+    return False
 
 def pose_check(placed):
     keys = sorted(placed)
@@ -99,7 +111,7 @@ def pose_check(placed):
             continue
         # only links vs links / links vs foreign modules / foreign module vs module
         v = common_vol(placed[a][0], placed[b][0])
-        if v > 1.0:
+        if v > 1.0 and not thread_fit(a, b, v):
             res.append((a, b, round(v, 1), LAST_BB[0]))
     return res
 
@@ -157,6 +169,8 @@ report['hand_vs_handle'] = {k: round(common_vol(_he, v), 1) for k, v in [('guard
 print('hand vs own handle parts (fingers inside the guard; want ~0):', report['hand_vs_handle'])
 report['module'] = module_check()                     # needs info{} from a build
 print('module interferences:', report['module'])
+report['thread_engagement_accepted'] = sorted(set(THREAD_OK))
+print('ACCEPTED thread engagement (screw vs its pilot, <= engagement volume):', report['thread_engagement_accepted'])
 # half-section of the J2 module (cut at world x > 0 keeps the -x half), viewed along +x
 ZOOM, TITLE = 1.0, 'J2 joint module, half section %s %s %s'
 O = LA.J['J2']['O']

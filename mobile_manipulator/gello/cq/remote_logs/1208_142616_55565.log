@@ -1,0 +1,5 @@
+handed? shared_magnet_cap {'self_mirror_overlap': 0.9142, 'handed': True}
+handed? shared_outer_spacer {'self_mirror_overlap': 1.0, 'handed': False}
+handed? handle_clamp {'self_mirror_overlap': 1.0001, 'handed': False}
+handed? cable_keeper {'self_mirror_overlap': 1.0, 'handed': False}
+done

@@ -1,0 +1,16 @@
+rc=1
+  File "/Users/yl526/helpfulcad/mobile_manipulator/cad/gello/cq/leader_arm.py", line 621, in <listcomp>
+    walls = [side.extrude(WALL_T / 2, both=True).translate((0, s * (HALF + WALL_T / 2), 0)).intersect(plan(Z_MOUNT, zw1)).val() for s in (-1, 1)]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yl526/Documents/ChatGPT/cad/products/cadquery-workshop/.venv/lib/python3.11/site-packages/cadquery/cq.py", line 3080, in extrude
+    r = self._extrude(until, both=both, taper=taper, upToFace=None)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yl526/Documents/ChatGPT/cad/products/cadquery-workshop/.venv/lib/python3.11/site-packages/cadquery/cq.py", line 3737, in _extrude
+    faces = self._getFaces()
+            ^^^^^^^^^^^^^^^^
+  File "/Users/yl526/Documents/ChatGPT/cad/products/cadquery-workshop/.venv/lib/python3.11/site-packages/cadquery/cq.py", line 3668, in _getFaces
+    rv.extend(wiresToFaces(self.ctx.popPendingWires()))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yl526/Documents/ChatGPT/cad/products/cadquery-workshop/.venv/lib/python3.11/site-packages/cadquery/cq.py", line 118, in popPendingWires
+    raise ValueError("No pending wires present")
+ValueError: No pending wires present

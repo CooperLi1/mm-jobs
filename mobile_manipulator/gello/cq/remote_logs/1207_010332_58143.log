@@ -1,0 +1,5 @@
+/Users/yl526/Documents/ChatGPT/cad/products/cadquery-workshop/.venv/lib/python3.11/site-packages/cadquery/utils.py:82: FutureWarning: save will be removed in the next release.
+  warn(f"{f.__name__} will be removed in the next release.", FutureWarning)
+zero interferences: []
+module interferences: [('board', 'pr_cover_lid', 0.76, [-11.0, -40.1, 43.0, -6.0, -40.0, 73.0]), ('housing', 'hw_m3nut_0', 20.7, [12.2, 3.5, 41.0, 17.8, 6.0, 46.2]), ('housing', 'hw_m3nut_1', 20.7, [12.2, 3.5, 69.8, 17.8, 6.0, 75.0]), ('housing', 'hw_m3nut_2', 20.7, [-17.8, 3.5, 69.8, -12.2, 6.0, 75.0]), ('housing', 'hw_m3nut_3', 20.7, [-17.8, 3.5, 41.0, -12.2, 6.0, 46.2])]
+done
