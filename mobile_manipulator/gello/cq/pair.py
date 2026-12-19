@@ -112,6 +112,17 @@ foot_x = LA.info['base']['foot_x']
 assert XC0 + 20 + BAR_L >= foot_x[1] and XC0 + 20 <= foot_x[0] - 20, ('foot not on the bar', foot_x)
 rest_x = LA.info['base']['rest_stand']['x']
 assert XC0 + 20 <= rest_x[0] and rest_x[1] <= XC0 + 20 + BAR_L, ('rest stand not on the bar', rest_x)
+# rev6n+ (SCOPE 21.10): hub tray + hub r2c.2 + 2 Nunchuk breakouts on the cross bar at y 0, and their connector / antenna
+# keep-outs. The keep-outs go into the pair check as base parts, so an arm part entering one is a hit like any other.
+import hub_tray as HT
+assert abs(HT.XB - (XC0 + 10)) < 1e-6 and abs(HT.Z_TOP_BAR - ZB1) < 1e-6, 'hub tray not on the cross bar'
+_ht = HT.parts()
+hub_tray_problems = HT.keepout_check(_ht)
+assert not hub_tray_problems, hub_tray_problems
+_hb = bbox(_ht['hub_tray'])
+assert _hb[2] >= ZB1 - 0.01 and max(abs(_hb[1]), abs(_hb[4])) < YJ1 - 40, ('hub tray off the bar top / too close to the T plates', _hb)
+for k, v in _ht.items(): base['base_hub_' + k] = v
+for k, v in HT.keepouts().items(): base['base_hubkeep_' + k] = v
 
 def allowed(a, b):
     a, b = a[2:], b[2:]
@@ -131,7 +142,8 @@ def check(placed, pairs_filter=None):
         if v > 1.0: res.append((a, b, round(v, 1), bb))
     return res
 
-report = {'qR_rule': 'q_R = (-J1, J2, J3, J4, -J5, -J6)', 'J1_spacing': 2 * YJ1, 'base_x_bars': [XC0 + 20, XC0 + 20 + BAR_L], 'rest_x': rest_x, 'foot_x': foot_x}
+report_hub = {'hub_tray_keepout_problems': hub_tray_problems, 'hub_tray_bbox': [round(v, 1) for v in _hb]}
+report = {'qR_rule': 'q_R = (-J1, J2, J3, J4, -J5, -J6)', 'J1_spacing': 2 * YJ1, 'base_x_bars': [XC0 + 20, XC0 + 20 + BAR_L], 'rest_x': rest_x, 'foot_x': foot_x, **report_hub}
 BOARD_FITS = ('_m2_',)       # M2 self-tappers go through the board's clearance holes (modelled in the clearance) - none expected
 # 1. right arm alone (all pairs incl. board / own module), left board pairs for reference
 for p in ('zero', 'ready', 'reach', 'fold', 'side', 'park'):
@@ -198,18 +210,24 @@ report['handedness'] = hand
 # 5. renders
 def tess(shape, tol=0.8):
     vs, fs = shape.tessellate(tol, 0.5); return np.array([[v.x, v.y, v.z] for v in vs]), fs
+# colours (user 12-18 via main): black = Bambu PLA Matte Charcoal 11101 #2B2B2D for every link / handle / clamp / rest stand / hub tray;
+# silver = PLA Matte Ash Gray 11102 #9B9EA0 for the encoder pods (cover frame + lid, magnet cap, outer spacer); both arms alike
+BLACK, SILVER = (0x2B / 255, 0x2B / 255, 0x2D / 255), (0x9B / 255, 0x9E / 255, 0xA0 / 255)
+POD = ('cover_frame', 'cover_lid', 'magnet_cap', 'outer_spacer', 'cover')
 def colour(k):
+    if k.startswith('base_hub_'):
+        return BLACK if 'tray' in k else (0.1, 0.5, 0.2) if 'board' in k else (0.15, 0.3, 0.75) if 'nk_' in k else (0.8, 0.8, 0.82)
     if k.startswith('base'): return (0.55, 0.55, 0.6) if 'clamp' not in k else (0.8, 0.2, 0.2)
     k2 = k[2:]
-    if k2.startswith('link'): return (0.15, 0.35, 0.85) if k[0] == 'L' else (0.85, 0.35, 0.15)
     if 'nunchuk' in k2: return (0.9, 0.9, 0.88)
     if 'board' in k2: return (0.1, 0.5, 0.2)
-    if any(t in k2 for t in ('bolt', 'nyloc', 'bearing', 'm3', 'm2', 'washer')): return (0.8, 0.8, 0.82)
-    return (0.95, 0.6, 0.1)
+    if any(t in k2 for t in ('bolt', 'nyloc', 'bearing', 'm3', 'm2', 'm5', 'washer', 'nut', 'magnet_', 'felt', 'setscrew')) and 'magnet_cap' not in k2: return (0.8, 0.8, 0.82)
+    if any(t in k2 for t in POD): return SILVER
+    return BLACK
 def render(placed, name, views, zoom=0.62, title=''):
     meshes = []
     for k, (s, li) in placed.items():
-        if any(t in k for t in ('m2_', 'washer', 'hand_env')): continue
+        if any(t in k for t in ('m2_', 'washer', 'hand_env', 'hubkeep')): continue
         V, F = tess(s, 1.0 if 'link' in k or k.startswith('base') else 0.5)
         if len(F): meshes.append((V, F, colour(k)))
     allv = np.vstack([m[0] for m in meshes]); lo, hi = allv.min(0), allv.max(0); c = (lo + hi) / 2; r = (hi - lo).max() / 2 * zoom
@@ -226,7 +244,7 @@ def render(placed, name, views, zoom=0.62, title=''):
         fig.savefig(os.path.join(OUT, 'pair_%s_%s_%s.png' % (LA.TAG, name, vn)), bbox_inches='tight'); plt.close(fig)
 for p in ('park', 'zero'):
     render(pairs[p]['_render'], p, (('iso', 25, -60), ('top', 90, -90)),
-           title='GELLO leader pair (L blue, R orange), J1 476 apart, base 2020, pose=%s' % p)
+           title='GELLO leader pair (black links, silver encoder pods), J1 476 apart, base 2020, pose=%s' % p)
 # right-arm J3 module close-up (board side), zero pose
 Rz = place('R', LA.POSES['zero'])
 O3 = LA.J['J3']['O']; cen = (O3[0], -(O3[1]) - YJ1, O3[2])
