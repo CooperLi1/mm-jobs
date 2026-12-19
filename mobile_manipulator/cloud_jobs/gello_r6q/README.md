@@ -1,0 +1,1 @@
+GELLO r6q (12-19): new PARK (J2 180 / J3 -178 / J4 -2, arm folded back level like the V2 follower's rest) + rest post behind the base + handle stand moved in front of the base; arm saddle removed; cross bar moved to x -170..-150. run_A build + check_arm + check_assembly + pk.py + park renders; run_B / run_C sweep halves; run_D pair.py.
