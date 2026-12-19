@@ -1,0 +1,1666 @@
+{
+ "module": {
+  "parts": {
+   "motor bracket (.187)": 0.519,
+   "bearing bracket (.135)": 0.69,
+   "hub adapter (3 steel discs + 2 pilot rings)": 0.288,
+   "RS02": 0.38,
+   "wheel (Dualie)": 1.0,
+   "KFL001": 0.08,
+   "axle screw + spacer": 0.125,
+   "screws (20) + washers": 0.11
+  },
+  "total": 3.192
+ },
+ "plate_outline": {
+  "octagon_area_cm2": 3822.4,
+  "rectangle_cm2": 5091.2,
+  "saving_pct": 24.9,
+  "main_bbox": [
+   798.0,
+   638.0
+  ],
+  "mass": {
+   "steel_375": {
+    "main": 28.6
+   },
+   "steel_500": {
+    "main": 38.11
+   }
+  },
+  "slab_kg": 5.57
+ },
+ "base": {
+  "steel_375, 0 slab(s)": {
+   "mass": 63.77,
+   "cg": [
+    -95.5,
+    0.1,
+    117.8
+   ]
+  },
+  "steel_375, 1 slab(s)": {
+   "mass": 69.34,
+   "cg": [
+    -95.5,
+    0.1,
+    117.8
+   ]
+  },
+  "steel_375, 2 slab(s)": {
+   "mass": 74.9,
+   "cg": [
+    -95.5,
+    0.1,
+    117.8
+   ]
+  },
+  "steel_500, 0 slab(s)": {
+   "mass": 73.28,
+   "cg": [
+    -95.5,
+    0.1,
+    117.8
+   ]
+  },
+  "steel_500, 1 slab(s)": {
+   "mass": 78.85,
+   "cg": [
+    -95.5,
+    0.1,
+    117.8
+   ]
+  },
+  "steel_500, 2 slab(s)": {
+   "mass": 84.41,
+   "cg": [
+    -95.5,
+    0.1,
+    117.8
+   ]
+  }
+ },
+ "base_items": {
+  "base_plate": {
+   "kg": 28.595,
+   "cg": [
+    -0.5,
+    0.3,
+    46.2
+   ]
+  },
+  "ballast_slab_0": {
+   "kg": 5.567,
+   "cg": [
+    -258.2,
+    0.0,
+    57.3
+   ]
+  },
+  "rear_panel": {
+   "kg": 0.803,
+   "cg": [
+    -387.9,
+    7.2,
+    129.7
+   ]
+  },
+  "wheel modules (4)": {
+   "kg": 13.276,
+   "cg": [
+    -0.0,
+    0.0,
+    95.1
+   ]
+  },
+  "battery_zone": {
+   "kg": 13.2,
+   "cg": [
+    -250.0,
+    -0.0,
+    323.2
+   ]
+  },
+  "elec_zone_L": {
+   "kg": 2.0,
+   "cg": [
+    -232.5,
+    0.0,
+    113.7
+   ]
+  },
+  "aux_zone_L": {
+   "kg": 0.95,
+   "cg": [
+    -95.0,
+    268.0,
+    80.9
+   ]
+  },
+  "aux_zone_R": {
+   "kg": 0.95,
+   "cg": [
+    -95.0,
+    -268.0,
+    80.9
+   ]
+  },
+  "breaker_zone": {
+   "kg": 0.21,
+   "cg": [
+    -359.9,
+    -68.0,
+    139.9
+   ]
+  },
+  "dock_contact_zone_0": {
+   "kg": 0.08,
+   "cg": [
+    -379.4,
+    34.9,
+    119.5
+   ]
+  },
+  "battery_shelf": {
+   "kg": 0.664,
+   "cg": [
+    -250.1,
+    -0.0,
+    188.4
+   ]
+  },
+  "battery_bracket_L": {
+   "kg": 1.271,
+   "cg": [
+    -227.5,
+    57.4,
+    124.4
+   ]
+  },
+  "battery_bracket_R": {
+   "kg": 1.271,
+   "cg": [
+    -227.5,
+    -57.4,
+    124.4
+   ]
+  },
+  "fasteners + wiring (assumed)": {
+   "kg": 0.5,
+   "cg": [
+    -120.0,
+    0.0,
+    66.0
+   ]
+  }
+ },
+ "robot": {
+  "stowed_kg": 136.6,
+  "stowed_cg": [
+   49.2,
+   -0.4,
+   304.6
+  ],
+  "with_slab_kg": 136.6,
+  "without_slab_kg": 131.0,
+  "lift_fixed_kg": 26.79,
+  "lift_moving_kg": 12.15,
+  "lift_kg": 38.94,
+  "lift_cg_bottom": [
+   73.4,
+   -1.6,
+   444.2
+  ],
+  "arm_each_kg": 14.15,
+  "arm_stowed_cg": [
+   370.6,
+   239.5,
+   570.1
+  ],
+  "kg_500_plate": 146.1
+ },
+ "stiffener": {
+  "flat": [
+   111.8,
+   376.0
+  ],
+  "I_mm4": 367515,
+  "EI": 73503032032.23857,
+  "hole_edge_to_bend": 8.7,
+  "kg": 1.54,
+  "min_flange": 19.84,
+  "flange_ok": true,
+  "fitted": false
+ },
+ "wheel_loads": {
+  "with slab": {
+   "2 kg": {
+    "max": 561.0,
+    "pct_rating": 106.0,
+    "min": 128.0,
+    "arms_forward": [
+     492.0,
+     196.0,
+     197.0,
+     493.0
+    ]
+   },
+   "3 kg": {
+    "max": 595.0,
+    "pct_rating": 112.0,
+    "min": 104.0,
+    "arms_forward": [
+     516.0,
+     182.0,
+     183.0,
+     518.0
+    ]
+   },
+   "stowed": [
+    393.0,
+    276.0,
+    277.0,
+    394.0
+   ],
+   "4 kg max": 629.0,
+   "margin_on_rating": {
+    "2 kg": 0.94,
+    "3 kg": 0.89,
+    "4 kg": 0.84,
+    "stowed": 1.34
+   }
+  },
+  "no slab": {
+   "2 kg": {
+    "max": 560.0,
+    "pct_rating": 106.0,
+    "min": 102.0,
+    "arms_forward": [
+     491.0,
+     170.0,
+     171.0,
+     492.0
+    ]
+   },
+   "3 kg": {
+    "max": 594.0,
+    "pct_rating": 112.0,
+    "min": 78.0,
+    "arms_forward": [
+     515.0,
+     156.0,
+     157.0,
+     516.0
+    ]
+   },
+   "stowed": [
+    391.0,
+    250.0,
+    251.0,
+    393.0
+   ],
+   "4 kg max": 628.0,
+   "margin_on_rating": {
+    "2 kg": 0.95,
+    "3 kg": 0.89,
+    "4 kg": 0.84,
+    "stowed": 1.35
+   }
+  },
+  ".500 plate (option)": {
+   "2 kg": {
+    "max": 585.0,
+    "pct_rating": 110.0,
+    "min": 152.0,
+    "arms_forward": [
+     515.0,
+     219.0,
+     221.0,
+     517.0
+    ]
+   },
+   "3 kg": {
+    "max": 619.0,
+    "pct_rating": 117.0,
+    "min": 127.0,
+    "arms_forward": [
+     540.0,
+     205.0,
+     206.0,
+     541.0
+    ]
+   },
+   "stowed": [
+    416.0,
+    299.0,
+    301.0,
+    417.0
+   ],
+   "4 kg max": 653.0,
+   "margin_on_rating": {
+    "2 kg": 0.91,
+    "3 kg": 0.86,
+    "4 kg": 0.81,
+    "stowed": 1.27
+   }
+  },
+  "order": "FL, RL, RR, FR",
+  "rating_N": 530.0,
+  "rating_kg": 54.0
+ },
+ "tipping": {
+  "with the 5 kg rear slab": {
+   "2 kg": {
+    "min_factor": 2.89,
+    "at_psi_L_R": [
+     0,
+     0
+    ],
+    "tip_accel": 2.74,
+    "mass": 140.6,
+    "cg": [
+     121.2,
+     -0.4,
+     564.9
+    ]
+   },
+   "3 kg": {
+    "min_factor": 2.54,
+    "at_psi_L_R": [
+     0,
+     0
+    ],
+    "tip_accel": 2.45,
+    "mass": 142.6,
+    "cg": [
+     135.1,
+     -0.4,
+     577.1
+    ]
+   },
+   "4 kg": {
+    "min_factor": 2.26,
+    "at_psi_L_R": [
+     0,
+     0
+    ],
+    "tip_accel": 2.17,
+    "mass": 144.6,
+    "cg": [
+     148.7,
+     -0.4,
+     589.0
+    ]
+   },
+   "2 kg, both arms same azimuth": 2.89,
+   "2 kg, both straight ahead": 2.89
+  },
+  "no slab": {
+   "2 kg": {
+    "min_factor": 2.64,
+    "at_psi_L_R": [
+     0,
+     0
+    ],
+    "tip_accel": 2.38,
+    "mass": 135.0,
+    "cg": [
+     136.9,
+     -0.4,
+     585.8
+    ]
+   },
+   "3 kg": {
+    "min_factor": 2.32,
+    "at_psi_L_R": [
+     0,
+     0
+    ],
+    "tip_accel": 2.1,
+    "mass": 137.0,
+    "cg": [
+     151.1,
+     -0.4,
+     598.2
+    ]
+   },
+   "4 kg": {
+    "min_factor": 2.07,
+    "at_psi_L_R": [
+     0,
+     0
+    ],
+    "tip_accel": 1.83,
+    "mass": 139.0,
+    "cg": [
+     165.0,
+     -0.4,
+     610.3
+    ]
+   },
+   "2 kg, both arms same azimuth": 2.64,
+   "2 kg, both straight ahead": 2.64
+  },
+  "20 Ah battery (7 kg), no slab": {
+   "2 kg": {
+    "min_factor": 2.36,
+    "at_psi_L_R": [
+     0,
+     0
+    ],
+    "tip_accel": 2.02,
+    "mass": 128.8,
+    "cg": [
+     155.5,
+     -0.5,
+     599.3
+    ]
+   },
+   "3 kg": {
+    "min_factor": 2.08,
+    "at_psi_L_R": [
+     0,
+     0
+    ],
+    "tip_accel": 1.74,
+    "mass": 130.8,
+    "cg": [
+     170.1,
+     -0.4,
+     612.1
+    ]
+   },
+   "4 kg": {
+    "min_factor": 1.85,
+    "at_psi_L_R": [
+     0,
+     0
+    ],
+    "tip_accel": 1.48,
+    "mass": 132.8,
+    "cg": [
+     184.3,
+     -0.4,
+     624.5
+    ]
+   },
+   "2 kg, both arms same azimuth": 2.36,
+   "2 kg, both straight ahead": 2.36
+  },
+  "20 Ah battery + slab": {
+   "2 kg": {
+    "min_factor": 2.62,
+    "at_psi_L_R": [
+     0,
+     0
+    ],
+    "tip_accel": 2.39,
+    "mass": 134.4,
+    "cg": [
+     138.4,
+     -0.4,
+     576.8
+    ]
+   },
+   "3 kg": {
+    "min_factor": 2.3,
+    "at_psi_L_R": [
+     0,
+     0
+    ],
+    "tip_accel": 2.1,
+    "mass": 136.4,
+    "cg": [
+     152.7,
+     -0.4,
+     589.4
+    ]
+   },
+   "4 kg": {
+    "min_factor": 2.05,
+    "at_psi_L_R": [
+     0,
+     0
+    ],
+    "tip_accel": 1.83,
+    "mass": 138.4,
+    "cg": [
+     166.5,
+     -0.4,
+     601.7
+    ]
+   },
+   "2 kg, both arms same azimuth": 2.62,
+   "2 kg, both straight ahead": 2.62
+  },
+  ".500 plate, no slab (option)": {
+   "2 kg": {
+    "min_factor": 2.86,
+    "at_psi_L_R": [
+     0,
+     0
+    ],
+    "tip_accel": 2.7,
+    "mass": 144.5,
+    "cg": [
+     127.9,
+     -0.4,
+     550.3
+    ]
+   },
+   "3 kg": {
+    "min_factor": 2.52,
+    "at_psi_L_R": [
+     0,
+     0
+    ],
+    "tip_accel": 2.41,
+    "mass": 146.5,
+    "cg": [
+     141.3,
+     -0.4,
+     562.4
+    ]
+   },
+   "4 kg": {
+    "min_factor": 2.24,
+    "at_psi_L_R": [
+     0,
+     0
+    ],
+    "tip_accel": 2.13,
+    "mass": 148.5,
+    "cg": [
+     154.4,
+     -0.4,
+     574.2
+    ]
+   },
+   "2 kg, both arms same azimuth": 2.86,
+   "2 kg, both straight ahead": 2.86
+  },
+  ".500 plate + slab (option)": {
+   "2 kg": {
+    "min_factor": 3.12,
+    "at_psi_L_R": [
+     0,
+     0
+    ],
+    "tip_accel": 3.06,
+    "mass": 150.1,
+    "cg": [
+     113.5,
+     -0.4,
+     532.0
+    ]
+   },
+   "3 kg": {
+    "min_factor": 2.74,
+    "at_psi_L_R": [
+     0,
+     0
+    ],
+    "tip_accel": 2.75,
+    "mass": 152.1,
+    "cg": [
+     126.7,
+     -0.4,
+     543.9
+    ]
+   },
+   "4 kg": {
+    "min_factor": 2.44,
+    "at_psi_L_R": [
+     0,
+     0
+    ],
+    "tip_accel": 2.47,
+    "mass": 154.1,
+    "cg": [
+     139.5,
+     -0.4,
+     555.5
+    ]
+   },
+   "2 kg, both arms same azimuth": 3.12,
+   "2 kg, both straight ahead": 3.12
+  }
+ },
+ "push": {
+  "no slab": {
+   "1.0": {
+    "max_J2_factor_1": 1.582,
+    "max_J2_factor_1p5": 1.055,
+    "factor_at_top": 1.17,
+    "factor_at_1p2": 1.32,
+    "factor_at_1p15": 1.38
+   },
+   "0.7": {
+    "max_J2_factor_1": 1.988,
+    "max_J2_factor_1p5": 1.325,
+    "factor_at_top": 1.48,
+    "factor_at_1p2": 1.66,
+    "factor_at_1p15": 1.73
+   },
+   "0.5": {
+    "max_J2_factor_1": 2.216,
+    "max_J2_factor_1p5": 1.477,
+    "factor_at_top": 1.65,
+    "factor_at_1p2": 1.85,
+    "factor_at_1p15": 1.93
+   },
+   "0.0": {
+    "max_J2_factor_1": 2.597,
+    "max_J2_factor_1p5": 1.731,
+    "factor_at_top": 1.93,
+    "factor_at_1p2": 2.16,
+    "factor_at_1p15": 2.26
+   },
+   "1.0 @ 3 kg": {
+    "max_J2_factor_1": 1.462,
+    "max_J2_factor_1p5": 0.975,
+    "factor_at_top": 1.09,
+    "factor_at_1p2": 1.22,
+    "factor_at_1p15": 1.27
+   },
+   "0.7 @ 3 kg": {
+    "max_J2_factor_1": 1.927,
+    "max_J2_factor_1p5": 1.285,
+    "factor_at_top": 1.43,
+    "factor_at_1p2": 1.61,
+    "factor_at_1p15": 1.68
+   }
+  },
+  "with slab": {
+   "1.0": {
+    "max_J2_factor_1": 1.693,
+    "max_J2_factor_1p5": 1.129,
+    "factor_at_top": 1.26,
+    "factor_at_1p2": 1.41,
+    "factor_at_1p15": 1.47
+   },
+   "0.7": {
+    "max_J2_factor_1": 2.098,
+    "max_J2_factor_1p5": 1.399,
+    "factor_at_top": 1.56,
+    "factor_at_1p2": 1.75,
+    "factor_at_1p15": 1.82
+   },
+   "0.5": {
+    "max_J2_factor_1": 2.327,
+    "max_J2_factor_1p5": 1.551,
+    "factor_at_top": 1.73,
+    "factor_at_1p2": 1.94,
+    "factor_at_1p15": 2.02
+   },
+   "0.0": {
+    "max_J2_factor_1": 2.707,
+    "max_J2_factor_1p5": 1.805,
+    "factor_at_top": 2.01,
+    "factor_at_1p2": 2.26,
+    "factor_at_1p15": 2.35
+   },
+   "1.0 @ 3 kg": {
+    "max_J2_factor_1": 1.573,
+    "max_J2_factor_1p5": 1.049,
+    "factor_at_top": 1.17,
+    "factor_at_1p2": 1.31,
+    "factor_at_1p15": 1.37
+   },
+   "0.7 @ 3 kg": {
+    "max_J2_factor_1": 2.038,
+    "max_J2_factor_1p5": 1.358,
+    "factor_at_top": 1.51,
+    "factor_at_1p2": 1.7,
+    "factor_at_1p15": 1.77
+   }
+  },
+  "J2_top_m": 1.3467,
+  "column_top_push_parked": 2.17
+ },
+ "accel_cap_1p5": {
+  "0.55": {
+   "arms_out_2kg": 2.54,
+   "arms_out_3kg": 2.29,
+   "parked": 4.31
+  },
+  "0.80": {
+   "arms_out_2kg": 2.02,
+   "arms_out_3kg": 1.81,
+   "parked": 3.45
+  },
+  "1.05": {
+   "arms_out_2kg": 1.67,
+   "arms_out_3kg": 1.5,
+   "parked": 2.88
+  },
+  "1.20": {
+   "arms_out_2kg": 1.52,
+   "arms_out_3kg": 1.36,
+   "parked": 2.62
+  },
+  "1.35": {
+   "arms_out_2kg": 1.39,
+   "arms_out_3kg": 1.24,
+   "parked": 2.41
+  }
+ },
+ "traction": {
+  "stowed": {
+   "0": 3.49,
+   "45": 2.47,
+   "90": 3.49
+  },
+  "arms fwd 2 kg": {
+   "0": 3.08,
+   "45": 2.17,
+   "90": 2.77
+  }
+ },
+ "twist": {
+  "flat plate": {
+   "C_mm_per_N": 0.01292,
+   "stowed": {
+    "loads": [
+     393.0,
+     276.0,
+     277.0,
+     394.0
+    ],
+    "twist_window_mm": 7.14,
+    "seesaw_restoring_Nm": 38.0
+   },
+   "arms forward 2 kg, J2 mid": {
+    "loads": [
+     492.0,
+     196.0,
+     197.0,
+     493.0
+    ],
+    "twist_window_mm": 5.08,
+    "seesaw_restoring_Nm": 96.9
+   },
+   "arms sideways 2 kg, J2 mid": {
+    "loads": [
+     395.0,
+     293.0,
+     295.0,
+     396.0
+    ],
+    "twist_window_mm": 7.59,
+    "seesaw_restoring_Nm": 33.0
+   }
+  },
+  "with angles (option)": {
+   "C_mm_per_N": 0.00956,
+   "stowed": {
+    "loads": [
+     393.0,
+     276.0,
+     277.0,
+     394.0
+    ],
+    "twist_window_mm": 5.29,
+    "seesaw_restoring_Nm": 38.0
+   },
+   "arms forward 2 kg, J2 mid": {
+    "loads": [
+     492.0,
+     196.0,
+     197.0,
+     493.0
+    ],
+    "twist_window_mm": 3.76,
+    "seesaw_restoring_Nm": 96.9
+   },
+   "arms sideways 2 kg, J2 mid": {
+    "loads": [
+     395.0,
+     293.0,
+     295.0,
+     396.0
+    ],
+    "twist_window_mm": 5.62,
+    "seesaw_restoring_Nm": 33.0
+   }
+  }
+ },
+ "budget": {
+  "flat .375 (as built)": {
+   "4 kg, k 550": {
+    "M_foot": 247.75,
+    "lift": 2.26,
+    "plate": 1.49,
+    "structure": 3.76,
+    "tyre": 1.9,
+    "total": 5.66,
+    "f_pitch": 4.2,
+    "f_roll": 3.51
+   },
+   "4 kg, k 600": {
+    "M_foot": 247.75,
+    "lift": 2.26,
+    "plate": 1.49,
+    "structure": 3.76,
+    "tyre": 1.74,
+    "total": 5.5,
+    "f_pitch": 4.27,
+    "f_roll": 3.59
+   },
+   "2 kg, k 550": {
+    "M_foot": 204.1,
+    "lift": 1.85,
+    "plate": 1.23,
+    "structure": 3.08,
+    "tyre": 1.57,
+    "total": 4.65,
+    "f_pitch": 4.41,
+    "f_roll": 3.68
+   },
+   "2 kg, k 600": {
+    "M_foot": 204.1,
+    "lift": 1.85,
+    "plate": 1.23,
+    "structure": 3.08,
+    "tyre": 1.44,
+    "total": 4.52,
+    "f_pitch": 4.48,
+    "f_roll": 3.76
+   }
+  },
+  "with the 2 angles (option)": {
+   "4 kg, k 550": {
+    "M_foot": 247.75,
+    "lift": 2.26,
+    "plate": 0.54,
+    "structure": 2.8,
+    "tyre": 1.9,
+    "total": 4.7,
+    "f_pitch": 4.64,
+    "f_roll": 3.69
+   },
+   "4 kg, k 600": {
+    "M_foot": 247.75,
+    "lift": 2.26,
+    "plate": 0.54,
+    "structure": 2.8,
+    "tyre": 1.74,
+    "total": 4.55,
+    "f_pitch": 4.72,
+    "f_roll": 3.78
+   },
+   "2 kg, k 550": {
+    "M_foot": 204.1,
+    "lift": 1.85,
+    "plate": 0.45,
+    "structure": 2.3,
+    "tyre": 1.57,
+    "total": 3.86,
+    "f_pitch": 4.87,
+    "f_roll": 3.87
+   },
+   "2 kg, k 600": {
+    "M_foot": 204.1,
+    "lift": 1.85,
+    "plate": 0.45,
+    "structure": 2.3,
+    "tyre": 1.44,
+    "total": 3.73,
+    "f_pitch": 4.96,
+    "f_roll": 3.96
+   }
+  },
+  ".500 plate (option)": {
+   "4 kg, k 550": {
+    "M_foot": 247.75,
+    "lift": 2.26,
+    "plate": 0.75,
+    "structure": 3.01,
+    "tyre": 1.9,
+    "total": 4.91,
+    "f_pitch": 4.53,
+    "f_roll": 3.74
+   },
+   "4 kg, k 600": {
+    "M_foot": 247.75,
+    "lift": 2.26,
+    "plate": 0.75,
+    "structure": 3.01,
+    "tyre": 1.74,
+    "total": 4.75,
+    "f_pitch": 4.62,
+    "f_roll": 3.84
+   },
+   "2 kg, k 550": {
+    "M_foot": 204.1,
+    "lift": 1.85,
+    "plate": 0.61,
+    "structure": 2.47,
+    "tyre": 1.57,
+    "total": 4.03,
+    "f_pitch": 4.76,
+    "f_roll": 3.92
+   },
+   "2 kg, k 600": {
+    "M_foot": 204.1,
+    "lift": 1.85,
+    "plate": 0.61,
+    "structure": 2.47,
+    "tyre": 1.44,
+    "total": 3.9,
+    "f_pitch": 4.85,
+    "f_roll": 4.02
+   }
+  }
+ },
+ "stop": {
+  "0.55": {
+   "v_max": 1.0,
+   "ramp_arms_out": 2.54,
+   "stop_time_s": 0.39,
+   "stop_dist_m": 0.2,
+   "factor_at_ramp": 1.5,
+   "power_cut_braked_at_traction_limit_factor": 1.76,
+   "parked_factor_at_traction_limit": 2.62
+  },
+  "0.80": {
+   "v_max": 1.0,
+   "ramp_arms_out": 2.02,
+   "stop_time_s": 0.5,
+   "stop_dist_m": 0.25,
+   "factor_at_ramp": 1.5,
+   "power_cut_braked_at_traction_limit_factor": 1.39,
+   "parked_factor_at_traction_limit": 2.09
+  },
+  "1.05": {
+   "v_max": 1.0,
+   "ramp_arms_out": 1.67,
+   "stop_time_s": 0.6,
+   "stop_dist_m": 0.3,
+   "factor_at_ramp": 1.5,
+   "power_cut_braked_at_traction_limit_factor": 1.16,
+   "parked_factor_at_traction_limit": 1.75
+  },
+  "1.20": {
+   "v_max": 1.0,
+   "ramp_arms_out": 1.52,
+   "stop_time_s": 0.66,
+   "stop_dist_m": 0.33,
+   "factor_at_ramp": 1.5,
+   "power_cut_braked_at_traction_limit_factor": 1.05,
+   "parked_factor_at_traction_limit": 1.59
+  },
+  "1.35": {
+   "v_max": 1.0,
+   "ramp_arms_out": 1.39,
+   "stop_time_s": 0.72,
+   "stop_dist_m": 0.36,
+   "factor_at_ramp": 1.5,
+   "power_cut_braked_at_traction_limit_factor": 0.96,
+   "parked_factor_at_traction_limit": 1.46
+  }
+ },
+ "forces": {
+  "static": {
+   "wheel_load": 595.0,
+   "rs02_radial": 311.0,
+   "bearing_radial": 284.0
+  },
+  "threshold x2": {
+   "wheel_load": 1190.0,
+   "rs02_radial": 621.9,
+   "bearing_radial": 568.1
+  },
+  "side_impact": {
+   "axial_on_rs02": 500.0,
+   "radial_couple_each_support": 564.3,
+   "bearing_radial_total": 848.3,
+   "rs02_radial_total": 875.3
+  },
+  "split": {
+   "span": 89.45,
+   "a": 42.7,
+   "rs02_share": 0.523,
+   "bearing_share": 0.477
+  },
+  "bearing_margin_static_rating": 2.25,
+  "bearing_bracket": {
+   "span": 226.0,
+   "leg_height": 68.1,
+   "peak_load_N": 848.3,
+   "beam_stress_MPa": 13.1,
+   "margin_beam": 19.13,
+   "tab_lever": 17.07,
+   "tab_stress_MPa": 74.1,
+   "margin_tab": 3.38,
+   "note": "tab stress: cantilever from the screw, free end (conservative: the leg guides the tab)"
+  },
+  "axle": {
+   "M10_engaged_mm": 8.83,
+   "shoulder_gap_mm": 7.17,
+   "spacer_stack_mm": 60.15,
+   "cantilever": 72.15,
+   "peak_radial_N": 848.3,
+   "moment_Nm": 61.21,
+   "spacer_stress_MPa": 92.0,
+   "margin_spacer": 2.61,
+   "clamp_load_N": 12500.0,
+   "joint_opening_moment_Nm": 43.5,
+   "opening_margin_threshold": 1.06,
+   "ultimate_moment_Nm": 180.6,
+   "margin_ultimate": 2.95,
+   "M10_strip_in_adapter_N": 18058.0,
+   "strip_margin_vs_clamp": 1.44
+  },
+  "axle_rings": {
+   "note": "wheel -> 2 pilot rings (both hub pockets) -> axle shoulder -> base disc / KFL001; all load through the rings (M5 clamp share ignored)",
+   "span_mm": 84.69,
+   "ring_spacing_mm": 46.05,
+   "static": {
+    "ring_motor_N": 298.0,
+    "ring_outboard_N": 298.0,
+    "rs02_side_radial_N": 328.0,
+    "kfl_radial_N": 267.0,
+    "axle_moment_Nm": 6.32,
+    "axle_stress_MPa": 37.3,
+    "axle_margin_yield": 23.1,
+    "kfl_margin_C0": 7.15,
+    "ring_bearing_MPa_in_pc": 2.2
+   },
+   "threshold_x2": {
+    "ring_motor_N": 1731.0,
+    "ring_outboard_N": -541.0,
+    "rs02_side_radial_N": 1275.0,
+    "kfl_radial_N": 85.0,
+    "axle_moment_Nm": 19.01,
+    "axle_stress_MPa": 112.0,
+    "axle_margin_yield": 7.7,
+    "kfl_margin_C0": 22.47,
+    "ring_bearing_MPa_in_pc": 12.8
+   },
+   "abuse_500N_plus_weight": {
+    "ring_motor_N": 1394.0,
+    "ring_outboard_N": -799.0,
+    "rs02_side_radial_N": 924.0,
+    "kfl_radial_N": 329.0,
+    "axle_moment_Nm": 13.78,
+    "axle_stress_MPa": 81.3,
+    "axle_margin_yield": 10.6,
+    "kfl_margin_C0": 5.78,
+    "ring_bearing_MPa_in_pc": 10.3
+   },
+   "tubes": {
+    "inner_mm": 41.3,
+    "outer_mm": 14.1,
+    "material": "MISUMI FNCA-V12.5-D20-L41.3 / -L14.1, 2017 Al (Sy >= 6061-T6 240 used), L 0/-0.1 (5.1h-4)"
+   },
+   "kfl_axial_preload": "none by design: the axle clamp passes through the KFL001 INNER ring only (head -> ring -> outer tube); the housing floats on the bearing-bracket slots (+-1.5) while the axle is torqued, and the bracket tab screws are tightened last",
+   "printed_adapter": "rejected: the M10 axle needs a steel thread (0.88-0.95 D already), the 4 x M4 clamp (~3.5 kN each) would creep a print and leave the 17 N.m peak on bolt bearing in plastic (354 N per M4 on 4 mm x 9.5 mm = 9 MPa, reversing), so the laser discs stay"
+  },
+  "torque_path": {
+   "peak_Nm": 17.0,
+   "M4_rs02_to_adapter": {
+    "n": 4,
+    "r": 12.0,
+    "shear_per_screw_N": 354.0,
+    "shear_stress_MPa": 40.3,
+    "shear_margin": 9.52,
+    "friction_capacity_Nm": 25.7,
+    "slip_margin": 1.51
+   },
+   "stator_M3": {
+    "n": 7,
+    "r": 36.5,
+    "shear_per_screw_N": 67.0,
+    "shear_stress_MPa": 13.2,
+    "shear_margin": 29.03,
+    "friction_capacity_Nm": 78.3,
+    "slip_margin": 4.6
+   }
+  },
+  "hub_clamp": {
+   "screw": "M5x60 ISO 4762 8.8",
+   "washer": "ISO 7093-1 M5 large, 15 x 1.2",
+   "grip_mm": 55.02,
+   "tapped_disc_mm": 4.75,
+   "engaged_nominal_mm": 4.75,
+   "engaged_xd": 0.95,
+   "tip_proud_mm": 0.23,
+   "engaged_effective_mm": 3.95,
+   "engaged_effective_worst_tolerance_mm": 3.35,
+   "strip_in_187_A36_kN": 4.01,
+   "strip_worst_kN": 3.4,
+   "torque_Nm": 1.5,
+   "preload_N": 1500.0,
+   "strip_margin": 2.67,
+   "strip_margin_worst": 2.27,
+   "screw_stress_pct_proof": 18.0,
+   "washer_bearing_area_mm2": 121.3,
+   "pc_bearing_MPa": 12.4,
+   "pc_sustained_limit_MPa": 15.0,
+   "pc_margin": 1.21,
+   "bare_head_in_counterbore": {
+    "area_mm2": 35.7,
+    "MPa": 42.1,
+    "verdict": "too high for polycarbonate under sustained load: the large washer is required"
+   },
+   "torque_limit_Nm": 1.82,
+   "stiffness_screw_kN_mm": 49.5,
+   "stiffness_hub_kN_mm": 8.2,
+   "preload_after_30pct_pc_relaxation_N": 1050.0,
+   "friction_torque_Nm": 21.4,
+   "friction_margin_on_peak": 1.26,
+   "friction_margin_relaxed": 0.88,
+   "shank_load_if_slipping_N": 238.0,
+   "shank_bearing_on_pc_MPa": 1.17,
+   "shank_shear_MPa": 16.8,
+   "radial_load_path": "pilot ring (28.3 in the 28.55 pocket) -> axle shoulder / spacer; the M5 only clamp and drive",
+   "M4": {
+    "spec": "M4x20 ISO 7380 + ISO 7092 washer",
+    "engaged_mm": 5.22,
+    "bottoming_margin_mm": 0.78
+   },
+   "notes": "thread-locker on the steel thread only (anaerobic thread-lockers stress-crack polycarbonate); re-torque once after the first hours (creep); wheel fitted with its flat face (own nylocs) to the motor"
+  },
+  "kfl_screws": {
+   "spec": "ISO 4762 M5x12 8.8 + 2 x ISO 7089 M5 (10 x 1.0) from OUTBOARD into SCS-tapped M5 in the bearing bracket",
+   "engaged_mm": 4.5,
+   "engaged_xd": 0.9,
+   "tip_past_wheel_face_mm": -0.25,
+   "torque_Nm": 3.0,
+   "preload_N": 3000.0,
+   "screw_pct_proof": 36.0,
+   "strip_N": 3756.0,
+   "strip_worst_thin_sheet_N": 3624.0,
+   "strip_margin": 1.25,
+   "strip_margin_worst": 1.21,
+   "slip_capacity_N_mu015": 1800.0,
+   "kfl_radial_peak_N": 1080.0,
+   "slip_margin_mu015": 1.67,
+   "slip_margin_mu020": 2.22,
+   "after_slip": "4 screws clamp: mu 0.15 x 4 x 3.0 kN = 1.8 kN vs 1.08 kN peak; if it ever slipped the housing bears on the retainer bore (positive stop at <= 0.25 + body tolerance)",
+   "rule": "LESSONS F7: KFL M5 0.90 D (4.5 of 4.75; tip must stay inside the bracket), retainer M5 full sheet 0.95 D. Both pass strip >= 1.2 by the project formula; no Loctite credit taken",
+   "slip_margin_KFL_screws_alone_mu015": 0.83,
+   "retainer": {
+    "part": "KFL retainer, SCS laser A36 .187, 100 x 52, bore d38.5 (housing body d38: 0.25 radial play)",
+    "screws": "2 x ISO 4762 M5x12 8.8 + 1 x ISO 7089 M5 (same parts as the KFL001 screws) into M5 SCS taps in the bracket at y +-42 (r 42 > 31.5 swept by the wheel M5 heads)",
+    "engaged_mm": 4.75,
+    "engaged_worst_mm": 4.37,
+    "tip_past_wheel_face_mm": 1.5,
+    "torque_Nm": 3.0,
+    "preload_N": 3000.0,
+    "strip_N": 4010.0,
+    "strip_worst_N": 3624.0,
+    "strip_margin": 1.34,
+    "strip_margin_worst": 1.21,
+    "creep_limit": "the housing moves at most the 0.25 bore play (laser +-0.13 on the bore, cast body tolerance unknown: measure the bought part, open the bore to suit) before it bears on the retainer"
+   }
+  },
+  "plate_screws": {
+   "M8_strip_in_plate_kN": 15.52,
+   "engagement_xd": 1.19,
+   "motor_bracket_flange_M8_tension_N": 652.0,
+   "bearing_tab_tension_N": 424.0,
+   "margin": 23.8,
+   "lift_worst_M8_N": 2500.0,
+   "margin_lift": 6.2
+  }
+ },
+ "bracket_fe": {
+  "loads": {
+   "worst static wheel load 595 N": {
+    "N": 595.0
+   },
+   "side load at the traction limit (0.7 x 595 N along the axle)": {
+    "N": 595.0,
+    "A": 416.5
+   },
+   "15 mm threshold at 45 deg, dynamic factor 2 (1190 N up, 518 N along the axle)": {
+    "N": 1190.0,
+    "A": 518.3658265087238
+   },
+   "abuse: 500 N side impact on a roller (old design case)": {
+    "N": 595.0,
+    "A": 500.0
+   }
+  },
+  "step_H_over_V": 0.616,
+  "variants": {
+   "A. as built before: both brackets .135": {
+    "label": "A. as built before: both brackets .135",
+    "t_motor": 3.43,
+    "t_bearing": 3.43,
+    "rib": 0.0,
+    "fe_nodes": 2586,
+    "leg_C": {
+     "u_per_N": 0.000956,
+     "th_mrad_per_Nm": 0.791,
+     "foot_share_pct": 33.0
+    },
+    "k_axial_motor_leg_alone_N_mm": 1047.0,
+    "k_axial_bearing_leg_N_mm": 322.0,
+    "k_vertical_kfl_N_mm": 3748.0,
+    "k_axial_system_at_contact_N_mm": 4020.0,
+    "cases": {
+     "worst static wheel load 595 N": {
+      "axial_at_contact_mm": -0.056,
+      "axial_at_axle_mm": 0.0256,
+      "camber_mrad": 0.808,
+      "vertical_at_wheel_mm": 0.0745,
+      "leg_root_stress_MPa": 6.8,
+      "margin_yield": 36.78,
+      "kfl_axial_N": 8.2,
+      "kfl_vertical_N": 569.5,
+      "rs02_axial_N": -8.2,
+      "rs02_tilt_moment_Nm": 1.29,
+      "flange_M8_tension_N": 30.0
+     },
+     "side load at the traction limit (0.7 x 595 N along the axle)": {
+      "axial_at_contact_mm": 0.0476,
+      "axial_at_axle_mm": 0.0412,
+      "camber_mrad": -0.063,
+      "vertical_at_wheel_mm": 0.041,
+      "leg_root_stress_MPa": 127.6,
+      "margin_yield": 1.96,
+      "kfl_axial_N": 13.3,
+      "kfl_vertical_N": 270.0,
+      "rs02_axial_N": 403.2,
+      "rs02_tilt_moment_Nm": -13.28,
+      "flange_M8_tension_N": 566.0
+     },
+     "15 mm threshold at 45 deg, dynamic factor 2 (1190 N up, 518 N along the axle)": {
+      "axial_at_contact_mm": 0.017,
+      "axial_at_axle_mm": 0.0706,
+      "camber_mrad": 0.531,
+      "vertical_at_wheel_mm": 0.1003,
+      "leg_root_stress_MPa": 153.7,
+      "margin_yield": 1.63,
+      "kfl_axial_N": 22.8,
+      "kfl_vertical_N": 766.2,
+      "rs02_axial_N": 495.6,
+      "rs02_tilt_moment_Nm": -15.55,
+      "flange_M8_tension_N": 681.0
+     },
+     "abuse: 500 N side impact on a roller (old design case)": {
+      "axial_at_contact_mm": 0.0684,
+      "axial_at_axle_mm": 0.0444,
+      "camber_mrad": -0.238,
+      "vertical_at_wheel_mm": 0.0489,
+      "leg_root_stress_MPa": 154.6,
+      "margin_yield": 1.62,
+      "kfl_axial_N": 14.3,
+      "kfl_vertical_N": 209.9,
+      "rs02_axial_N": 485.7,
+      "rs02_tilt_moment_Nm": -16.2,
+      "flange_M8_tension_N": 685.0
+     }
+    },
+    "upper_bound_k_axial_system (RS02 flange rigid over its whole annulus, foot clamped)": 10182.0,
+    "torque_reaction": {
+     "peak_Nm": 17.0,
+     "traction_at_contact_N": 168.0,
+     "M3_shear_each_N": 67.0,
+     "leg_in_plane_deflection_mm": 0.00056,
+     "leg_in_plane_stress_MPa": 1.0,
+     "toe_mrad": 0.0069
+    }
+   },
+   "B. motor bracket .187, bearing bracket .135": {
+    "label": "B. motor bracket .187, bearing bracket .135",
+    "t_motor": 4.75,
+    "t_bearing": 3.43,
+    "rib": 0.0,
+    "fe_nodes": 2523,
+    "leg_C": {
+     "u_per_N": 0.00032,
+     "th_mrad_per_Nm": 0.286,
+     "foot_share_pct": 33.0
+    },
+    "k_axial_motor_leg_alone_N_mm": 3125.0,
+    "k_axial_bearing_leg_N_mm": 322.0,
+    "k_vertical_kfl_N_mm": 3748.0,
+    "k_axial_system_at_contact_N_mm": 5783.0,
+    "cases": {
+     "worst static wheel load 595 N": {
+      "axial_at_contact_mm": -0.0527,
+      "axial_at_axle_mm": 0.0236,
+      "camber_mrad": 0.756,
+      "vertical_at_wheel_mm": 0.0711,
+      "leg_root_stress_MPa": 6.9,
+      "margin_yield": 36.42,
+      "kfl_axial_N": 7.6,
+      "kfl_vertical_N": 547.5,
+      "rs02_axial_N": -7.6,
+      "rs02_tilt_moment_Nm": 2.88,
+      "flange_M8_tension_N": 56.0
+     },
+     "side load at the traction limit (0.7 x 595 N along the axle)": {
+      "axial_at_contact_mm": 0.0194,
+      "axial_at_axle_mm": 0.0117,
+      "camber_mrad": -0.076,
+      "vertical_at_wheel_mm": 0.041,
+      "leg_root_stress_MPa": 65.8,
+      "margin_yield": 3.8,
+      "kfl_axial_N": 3.8,
+      "kfl_vertical_N": 263.6,
+      "rs02_axial_N": 412.7,
+      "rs02_tilt_moment_Nm": -13.31,
+      "flange_M8_tension_N": 533.0
+     },
+     "15 mm threshold at 45 deg, dynamic factor 2 (1190 N up, 518 N along the axle)": {
+      "axial_at_contact_mm": -0.0157,
+      "axial_at_axle_mm": 0.0324,
+      "camber_mrad": 0.476,
+      "vertical_at_wheel_mm": 0.0963,
+      "leg_root_stress_MPa": 76.7,
+      "margin_yield": 3.26,
+      "kfl_axial_N": 10.4,
+      "kfl_vertical_N": 741.7,
+      "rs02_axial_N": 507.9,
+      "rs02_tilt_moment_Nm": -14.39,
+      "flange_M8_tension_N": 622.0
+     },
+     "abuse: 500 N side impact on a roller (old design case)": {
+      "axial_at_contact_mm": 0.0338,
+      "axial_at_axle_mm": 0.0093,
+      "camber_mrad": -0.243,
+      "vertical_at_wheel_mm": 0.0484,
+      "leg_root_stress_MPa": 80.3,
+      "margin_yield": 3.11,
+      "kfl_axial_N": 3.0,
+      "kfl_vertical_N": 206.7,
+      "rs02_axial_N": 497.0,
+      "rs02_tilt_moment_Nm": -16.56,
+      "flange_M8_tension_N": 652.0
+     }
+    },
+    "upper_bound_k_axial_system (RS02 flange rigid over its whole annulus, foot clamped)": 13768.0,
+    "torque_reaction": {
+     "peak_Nm": 17.0,
+     "traction_at_contact_N": 168.0,
+     "M3_shear_each_N": 67.0,
+     "leg_in_plane_deflection_mm": 0.0004,
+     "leg_in_plane_stress_MPa": 0.7,
+     "toe_mrad": 0.005
+    }
+   },
+   "C. both brackets .187": {
+    "label": "C. both brackets .187",
+    "t_motor": 4.75,
+    "t_bearing": 4.75,
+    "rib": 0.0,
+    "fe_nodes": 2523,
+    "leg_C": {
+     "u_per_N": 0.00032,
+     "th_mrad_per_Nm": 0.286,
+     "foot_share_pct": 33.0
+    },
+    "k_axial_motor_leg_alone_N_mm": 3125.0,
+    "k_axial_bearing_leg_N_mm": 891.0,
+    "k_vertical_kfl_N_mm": 4622.0,
+    "k_axial_system_at_contact_N_mm": 6720.0,
+    "cases": {
+     "worst static wheel load 595 N": {
+      "axial_at_contact_mm": -0.0434,
+      "axial_at_axle_mm": 0.0189,
+      "camber_mrad": 0.618,
+      "vertical_at_wheel_mm": 0.0579,
+      "leg_root_stress_MPa": 7.3,
+      "margin_yield": 34.27,
+      "kfl_axial_N": 16.9,
+      "kfl_vertical_N": 549.6,
+      "rs02_axial_N": -16.9,
+      "rs02_tilt_moment_Nm": 2.69,
+      "flange_M8_tension_N": 59.0
+     },
+     "side load at the traction limit (0.7 x 595 N along the axle)": {
+      "axial_at_contact_mm": 0.0186,
+      "axial_at_axle_mm": 0.0117,
+      "camber_mrad": -0.068,
+      "vertical_at_wheel_mm": 0.0335,
+      "leg_root_stress_MPa": 64.7,
+      "margin_yield": 3.87,
+      "kfl_axial_N": 10.4,
+      "kfl_vertical_N": 261.0,
+      "rs02_axial_N": 406.1,
+      "rs02_tilt_moment_Nm": -13.07,
+      "flange_M8_tension_N": 524.0
+     },
+     "15 mm threshold at 45 deg, dynamic factor 2 (1190 N up, 518 N along the axle)": {
+      "axial_at_contact_mm": -0.0097,
+      "axial_at_axle_mm": 0.0289,
+      "camber_mrad": 0.382,
+      "vertical_at_wheel_mm": 0.0779,
+      "leg_root_stress_MPa": 75.0,
+      "margin_yield": 3.33,
+      "kfl_axial_N": 25.7,
+      "kfl_vertical_N": 740.0,
+      "rs02_axial_N": 492.6,
+      "rs02_tilt_moment_Nm": -14.23,
+      "flange_M8_tension_N": 608.0
+     },
+     "abuse: 500 N side impact on a roller (old design case)": {
+      "axial_at_contact_mm": 0.031,
+      "axial_at_axle_mm": 0.0103,
+      "camber_mrad": -0.205,
+      "vertical_at_wheel_mm": 0.0396,
+      "leg_root_stress_MPa": 79.1,
+      "margin_yield": 3.16,
+      "kfl_axial_N": 9.1,
+      "kfl_vertical_N": 203.1,
+      "rs02_axial_N": 490.9,
+      "rs02_tilt_moment_Nm": -16.23,
+      "flange_M8_tension_N": 641.0
+     }
+    },
+    "upper_bound_k_axial_system (RS02 flange rigid over its whole annulus, foot clamped)": 15892.0,
+    "torque_reaction": {
+     "peak_Nm": 17.0,
+     "traction_at_contact_N": 168.0,
+     "M3_shear_each_N": 67.0,
+     "leg_in_plane_deflection_mm": 0.0004,
+     "leg_in_plane_stress_MPa": 0.7,
+     "toe_mrad": 0.005
+    }
+   },
+   "D. .135 + 15 mm return flange on both vertical edges of the motor leg (2 more bends)": {
+    "label": "D. .135 + 15 mm return flange on both vertical edges of the motor leg (2 more bends)",
+    "t_motor": 3.43,
+    "t_bearing": 3.43,
+    "rib": 15.0,
+    "fe_nodes": 2586,
+    "leg_C": {
+     "u_per_N": 0.00055,
+     "th_mrad_per_Nm": 0.33,
+     "foot_share_pct": 78.0
+    },
+    "k_axial_motor_leg_alone_N_mm": 1819.0,
+    "k_axial_bearing_leg_N_mm": 322.0,
+    "k_vertical_kfl_N_mm": 3748.0,
+    "k_axial_system_at_contact_N_mm": 5377.0,
+    "cases": {
+     "worst static wheel load 595 N": {
+      "axial_at_contact_mm": -0.0487,
+      "axial_at_axle_mm": 0.0284,
+      "camber_mrad": 0.764,
+      "vertical_at_wheel_mm": 0.0725,
+      "leg_root_stress_MPa": 12.6,
+      "margin_yield": 19.79,
+      "kfl_axial_N": 9.2,
+      "kfl_vertical_N": 554.5,
+      "rs02_axial_N": -9.2,
+      "rs02_tilt_moment_Nm": 2.67,
+      "flange_M8_tension_N": 56.0
+     },
+     "side load at the traction limit (0.7 x 595 N along the axle)": {
+      "axial_at_contact_mm": 0.0288,
+      "axial_at_axle_mm": 0.0294,
+      "camber_mrad": 0.006,
+      "vertical_at_wheel_mm": 0.0385,
+      "leg_root_stress_MPa": 137.4,
+      "margin_yield": 1.82,
+      "kfl_axial_N": 9.5,
+      "kfl_vertical_N": 294.0,
+      "rs02_axial_N": 407.0,
+      "rs02_tilt_moment_Nm": -15.48,
+      "flange_M8_tension_N": 609.0
+     },
+     "15 mm threshold at 45 deg, dynamic factor 2 (1190 N up, 518 N along the axle)": {
+      "axial_at_contact_mm": -0.001,
+      "axial_at_axle_mm": 0.0581,
+      "camber_mrad": 0.585,
+      "vertical_at_wheel_mm": 0.1027,
+      "leg_root_stress_MPa": 161.4,
+      "margin_yield": 1.55,
+      "kfl_axial_N": 18.7,
+      "kfl_vertical_N": 784.8,
+      "rs02_axial_N": 499.6,
+      "rs02_tilt_moment_Nm": -17.25,
+      "flange_M8_tension_N": 716.0
+     },
+     "abuse: 500 N side impact on a roller (old design case)": {
+      "axial_at_contact_mm": 0.0443,
+      "axial_at_axle_mm": 0.0296,
+      "camber_mrad": -0.145,
+      "vertical_at_wheel_mm": 0.0447,
+      "leg_root_stress_MPa": 167.5,
+      "margin_yield": 1.49,
+      "kfl_axial_N": 9.5,
+      "kfl_vertical_N": 241.8,
+      "rs02_axial_N": 490.5,
+      "rs02_tilt_moment_Nm": -19.12,
+      "flange_M8_tension_N": 742.0
+     }
+    },
+    "upper_bound_k_axial_system (RS02 flange rigid over its whole annulus, foot clamped)": 17961.0,
+    "torque_reaction": {
+     "peak_Nm": 17.0,
+     "traction_at_contact_N": 168.0,
+     "M3_shear_each_N": 67.0,
+     "leg_in_plane_deflection_mm": 0.00056,
+     "leg_in_plane_stress_MPa": 1.0,
+     "toe_mrad": 0.0069
+    }
+   }
+  }
+ },
+ "stiffness_fe": {
+  "flat .375 (AS BUILT), lift foot per cad/params.py (uprights +-80)": {
+   "c_pitch_mrad_per_Nm": 0.00432,
+   "c_pitch_plate_only": 0.00405,
+   "c_roll_mrad_per_Nm": 0.00491,
+   "c_vert_mm_per_N": 0.00033,
+   "twist_mm_per_N": 0.00584
+  },
+  ".375 + 2 angles (bolt-on option)": {
+   "c_pitch_mrad_per_Nm": 0.00135,
+   "c_pitch_plate_only": 0.00107,
+   "c_roll_mrad_per_Nm": 0.00265,
+   "c_vert_mm_per_N": 0.00016,
+   "twist_mm_per_N": 0.00248
+  },
+  ".375 + 2 angles also screwed to the lift foot": {
+   "c_pitch_mrad_per_Nm": 0.00113,
+   "c_pitch_plate_only": 0.00086,
+   "c_roll_mrad_per_Nm": 0.00239,
+   "c_vert_mm_per_N": 0.00016,
+   "twist_mm_per_N": 0.00248
+  },
+  "flat .500": {
+   "c_pitch_mrad_per_Nm": 0.00199,
+   "c_pitch_plate_only": 0.00171,
+   "c_roll_mrad_per_Nm": 0.00207,
+   "c_vert_mm_per_N": 0.00014,
+   "twist_mm_per_N": 0.00247
+  },
+  "flat .375, generic narrow foot +-90 (pre-publication guess)": {
+   "c_pitch_mrad_per_Nm": 0.00423,
+   "c_pitch_plate_only": 0.00395,
+   "c_roll_mrad_per_Nm": 0.00469,
+   "c_vert_mm_per_N": 0.00032,
+   "twist_mm_per_N": 0.00584
+  },
+  "flat .375, wide foot as lift rev 4d (uprights +-157)": {
+   "c_pitch_mrad_per_Nm": 0.00362,
+   "c_pitch_plate_only": 0.00334,
+   "c_roll_mrad_per_Nm": 0.00317,
+   "c_vert_mm_per_N": 0.00027,
+   "twist_mm_per_N": 0.00584
+  }
+ },
+ "lift_foot_compliance": {
+  "pitch_mrad_per_Nm": 0.00432,
+  "roll_mrad_per_Nm": 0.00491,
+  "vertical_mm_per_N": 0.00033,
+  "with_optional_angles": {
+   "pitch": 0.00135,
+   "roll": 0.00265
+  },
+  "note": "flat .375 plate, rigid four-wheel X base, lift foot = the 10 M8 + upright ends of cad/params.py; pitch includes the foot joint (LIFT_FOOT_STIFFNESS); wheel modules add ~0.0003 pitch; roller (tyre) compliance separate"
+ },
+ "fe_mesh": {
+  "h": 6.0,
+  "nodes": 10987
+ },
+ "tyre": {
+  "300": {
+   "pitch_mrad_per_Nm": 0.01044,
+   "roll_mrad_per_Nm": 0.02032,
+   "shoulder_mm_per_100Nm_pitch": 1.41
+  },
+  "500": {
+   "pitch_mrad_per_Nm": 0.00627,
+   "roll_mrad_per_Nm": 0.01219,
+   "shoulder_mm_per_100Nm_pitch": 0.84
+  },
+  "550": {
+   "pitch_mrad_per_Nm": 0.0057,
+   "roll_mrad_per_Nm": 0.01108,
+   "shoulder_mm_per_100Nm_pitch": 0.77
+  },
+  "600": {
+   "pitch_mrad_per_Nm": 0.00522,
+   "roll_mrad_per_Nm": 0.01016,
+   "shoulder_mm_per_100Nm_pitch": 0.7
+  }
+ },
+ "assumptions": {
+  "SHOULDER_X": 299.0,
+  "F_SIDE": 500.0,
+  "BUMP": 2.0,
+  "battery": {
+   "size": [
+    180.0,
+    260.0,
+    265.0
+   ],
+   "x0": -340.0,
+   "z0": 190.75,
+   "mass": 13.2
+  },
+  "elec_mass": 2.0,
+  "aux": {
+   "x0": -175.0,
+   "x1": -15.0,
+   "y0": 228.0,
+   "y1": 308.0,
+   "h": 60.0,
+   "mass": 1.9
+  },
+  "lift_and_arm": {
+   "lift_fixed_kg": 26.785,
+   "lift_moving_kg": 12.151,
+   "arm_kg": 14.149,
+   "arm_spring_kg": 0.0,
+   "stroke": 800.0,
+   "source": "cad/lift/out/kinematics.json, cad/arm/out/kinematics.json on the reach-study point clouds"
+  },
+  "wheel": "AndyMark am-0463a 8 in. Dualie omni",
+  "polycarbonate": {
+   "E": 2300.0,
+   "Sy_comp": 70.0,
+   "sustained_limit": 15.0,
+   "mu_steel": 0.2
+  }
+ }
+}
