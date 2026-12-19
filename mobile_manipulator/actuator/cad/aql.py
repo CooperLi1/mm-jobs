@@ -310,7 +310,7 @@ CAP_T = 1.0
 CAP_OD = 106.0
 CAP_IN = FCU_Z - DRV["comp_h"] - 1.0
 CAP_Z0 = CAP_IN - 1.5
-cap = tube(CAP_OD, CAP_OD - 2 * CAP_T, CAP_Z0, RH_PLATE[0], 1.0, 0)
+cap = tube(CAP_OD, CAP_OD - 2 * CAP_T, CAP_Z0, RH_PLATE[0], 0.5, 0)
 cap = cap.union(cyl(CAP_OD - 1.0, CAP_Z0, CAP_IN))
 cap = cap.union(cyl(36.0, CAP_IN - 0.1, SPR_Z[0] - 0.4))
 for x, y in CAP_SCREWS:
