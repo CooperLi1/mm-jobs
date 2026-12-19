@@ -1,0 +1,1 @@
+GELLO rev6n + arm saddle (12-18): second rest under the J4 encoder pod. run_A build + check_arm + check_assembly + pk.py (entry path, hold probes, load split) + park renders; run_B / run_C sweep_check halves; run_D pair.py. Sources in src/ (copied over gello/cq at run time), frozen inputs in inputs/.
