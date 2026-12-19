@@ -370,7 +370,7 @@ for side in ('L', 'R'):
 log('random arm configs near the head', len(RAND), 'of', 2 * NRA)
 for var in VARS:
     t0 = time.time(); MESH = VD[var]['MESH']; Gp = GROUPS(var); P = VD[var]['P']
-    SPf = {k: sample(*MESH[k], 1.5) for k in MESH}
+    SPf = {k: sample(*MESH[k], float(os.environ.get('SAMP', '1.5'))) for k in MESH}
     c = {}
     # self: every pair across groups (fixed / pan / tilt), designed joints filtered
     def horn_free_tilt(Pt): r = np.hypot(Pt[:, 0] - TA[0], Pt[:, 2] - TA[2]); return Pt[(r > 11.5) | (Pt[:, 1] > YH + 2.4)]
@@ -378,7 +378,7 @@ for var in VARS:
     pairs = [(a, b) for a, b in itertools.combinations(MESH, 2) if Gp[a] != Gp[b]]
     HF_T = horn_free_tilt(SPf['tilt_servo']); HF_P = horn_free_pan(SPf['pan_servo'])
     pm = {}
-    for p_, t_ in itertools.product(range(-90, 91, 15), range(-10, 61, 10)):
+    for p_, t_ in itertools.product(range(-90, 91, int(os.environ.get('PSTEP', '15'))), list(range(-10, 61, int(os.environ.get('TSTEP', '10')))) + [60]):
         for a, b in pairs:
             if {a, b} == {'tilt_servo', 'cradle'} or {a, b} == {'tilt_servo', 'pod_cap'}: continue   # servo in its pocket (fit, reported below)
             def src(k, o):
@@ -388,7 +388,7 @@ for var in VARS:
             A = pose_pts(Gp[a], src(a, b), p_, t_); B = pose_pts(Gp[b], src(b, a), p_, t_)
             d = float(cKDTree(A).query(B)[0].min())
             if d < pm.get((a, b), (1e9,))[0]: pm[(a, b)] = (round(d, 1), p_, t_)
-    c['self_pairs_mm'] = {f'{a}/{b}': v for (a, b), v in sorted(pm.items(), key=lambda kv: kv[1][0])}
+    log(var, 'self pairs done'); c['self_pairs_mm'] = {f'{a}/{b}': v for (a, b), v in sorted(pm.items(), key=lambda kv: kv[1][0])}
     # fit of the tilt servo in its pocket (static, same group)
     c['tilt_servo_in_pod_fit_mm'] = round(float(cKDTree(SPf['tilt_servo']).query(SPf['cradle'])[0].min()), 2)
     c['tilt_servo_vs_cap_mm'] = round(float(cKDTree(horn_free_tilt(SPf['tilt_servo'])).query(SPf['pod_cap'])[0].min()), 2)
@@ -418,7 +418,7 @@ for var in VARS:
         for pt, G in GP.items():
             d, i = ft.query(G + [0, 0, dz]); j = int(np.argmin(d))
             if d[j] < wf[0]: wf = (float(d[j]), f'{NF[i[j]][:36]} at lift {dz - LOW:.0f} above low stop, pan {pt[0]} tilt {pt[1]}')
-    c['column_crown_over_lift_mm'] = [round(wf[0], 1), wf[1]]
+    c['column_crown_over_lift_mm'] = [round(wf[0], 1), wf[1]]; log(var, 'robot checks done')
     # stereo frustum vs every gimbal part
     fov = {}
     for p_ in (-90, -45, 0, 45, 90):
@@ -433,7 +433,7 @@ for var in VARS:
                 if obb.IntersectWithLine(o_.tolist(), (o_ + 2000 * d_).tolist(), pts, None) != 0: hit += 1
             fov[f'{p_},{t_}'] = round(100.0 * hit / len(O), 1)
     c['fov_blocked_pct'] = fov; c['fov_worst'] = max(fov.items(), key=lambda kv: kv[1])
-    c['fov_clear_all'] = all(v == 0 for v in fov.values())
+    c['fov_clear_all'] = all(v == 0 for v in fov.values()); log(var, 'fov done', c['fov_worst'])
     # random arm reach: which part classes an arm touches (< 4 mm) with the head at pan 0 / tilt 40 and pan +-60 / tilt 20
     cls = {'face': ('bezel', 'lenses', 'glass'), 'head': ('head', 'plug', 'board'), 'guard': tuple(k for k in MESH if k not in ('bezel', 'lenses', 'glass', 'head', 'plug', 'board'))}
     reach = {}
